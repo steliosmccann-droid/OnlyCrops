@@ -75,7 +75,7 @@ function attachAnimalCenter(picker,after){
  const layoutLabel=add('label','Διάταξη εικόνας');
  layoutLabel.style.gridColumn='1 / -1';
  const layout=document.createElement('select');layout.setAttribute('aria-label','Διάταξη sprite sheet');
- for(const [value,label] of [['1x1','Μία εικόνα'],['2x2','4 καρέ · 2 × 2 (αγελάδα)'],['4x1','4 καρέ · μία σειρά'],['custom','Άλλη διάταξη']]){
+ for(const [value,label] of [['1x1','Μία εικόνα'],['2x2','4 καρέ · 2 × 2'],['4x1','4 καρέ · μία σειρά'],['custom','Άλλη διάταξη']]){
   const option=document.createElement('option');option.value=value;option.textContent=label;option.disabled=value==='custom';layout.append(option);
  }
  layoutLabel.append(layout);

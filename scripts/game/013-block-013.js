@@ -1495,6 +1495,7 @@ const FarmImages=(()=>{
   placements.set(key,next);dirty=true;
   try{if(pt)localStorage.setItem(key,JSON.stringify(next));else localStorage.removeItem(key);return true}catch{return false}
  }
+ const installedSheetRevisions=new Map();
  const frameAnchors=new WeakMap();
  function groundAnchor(id,img,sx,sy,w,h){
   return centered.has(id)?measureGround(img,sx,sy,w,h):null;
@@ -1552,6 +1553,17 @@ const FarmImages=(()=>{
   let count=0;
   for(const row of pack.images){
    if(!allowed.includes(row.name)||typeof row.src!=='string'||!(row.src.startsWith('data:image/')||row.src.startsWith('assets/sprites/')))continue;
+   if(row.sheetRevision&&animalKinds.has(row.name)){
+    const key='onlycrops.sheet-revision.'+row.name;
+    let previous=installedSheetRevisions.get(row.name);
+    try{previous=previous||localStorage.getItem(key)}catch{}
+    if(previous!==row.sheetRevision){
+     // Old single-image anchors refer to different pixels. Reset once only.
+     setManualAnchor(row.name,'sprite',0,null);setCentered(row.name,true);
+     installedSheetRevisions.set(row.name,row.sheetRevision);
+     try{localStorage.setItem(key,row.sheetRevision)}catch{}
+    }
+   }
    const img=new Image();img.onload=()=>{dirty=true};img.onerror=()=>{console.warn('Sprite image failed',row.name)};
    assets.set(row.name,{img,blob:null,conf:settings(row.conf),inlineSrc:row.src});
    img.src=row.src;count++;
@@ -2193,7 +2205,19 @@ function v32FilteredMarket(){return V32_MARKET_ALL.filter(item=>{
 function v32MarketThumb(item){
  const icon=document.createElement('div');icon.className='market-thumb';
  const visual=item.seed?null:FarmImages.get(item.id);
- if(visual?.img?.src){const img=document.createElement('img');img.src=visual.img.src;img.alt='';img.loading='lazy';icon.append(img)}
+ if(visual?.img?.src){
+  const img=document.createElement('img');img.alt='';
+  if(visual.conf.cols>1||visual.conf.rows>1){
+   const paint=()=>{
+    const frame=document.createElement('canvas');
+    frame.width=visual.img.naturalWidth/visual.conf.cols;frame.height=visual.img.naturalHeight/visual.conf.rows;
+    frame.getContext('2d').drawImage(visual.img,0,0,frame.width,frame.height,0,0,frame.width,frame.height);
+    img.src=frame.toDataURL();
+   };
+   if(visual.img.complete&&visual.img.naturalWidth)paint();else visual.img.addEventListener('load',paint,{once:true});
+  }else{img.src=visual.img.src;img.loading='lazy'}
+  icon.append(img);
+ }
  else icon.textContent=item.icon||V32_ICONS[item.category]||'🌾';
  return icon;
 }
