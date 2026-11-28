@@ -1519,6 +1519,30 @@ const FarmImages=(()=>{
  function groundAnchor(id,img,sx,sy,w,h){
   return centered.has(id)?measureGround(img,sx,sy,w,h):null;
  }
+ // CP20.53: center the footprint between ground contacts, not at the frontmost toe.
+ const footCenterCache=new WeakMap();
+ function measureFootCenter(img,sx,sy,w,h){
+  let cache=footCenterCache.get(img);if(!cache){cache=new Map();footCenterCache.set(img,cache)}
+  const key=[sx,sy,w,h].join(',');if(cache.has(key))return cache.get(key);
+  const base=measureGround(img,sx,sy,w,h);let result=base;
+  try{
+   const W=192,H=192,c=document.createElement('canvas');c.width=W;c.height=H;
+   const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,sx,sy,w,h,0,0,W,H);
+   const a=g.getImageData(0,0,W,H).data,lowest=new Array(W).fill(-1);
+   let top=H,bottom=-1;
+   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(a[(y*W+x)*4+3]>=96){lowest[x]=y;top=Math.min(top,y);bottom=Math.max(bottom,y)}
+   if(bottom>=0){
+    const span=bottom-top+1,cut=bottom-Math.max(3,Math.round(span*.20)),contacts=[];
+    let run=[];
+    const finish=()=>{if(run.length>=2){const xs=run.map(p=>p.x),ys=run.map(p=>p.y).sort((a,b)=>a-b);contacts.push({x:(xs[0]+xs[xs.length-1]+1)/2,y:ys[Math.floor(ys.length*.75)]+1});}run=[]};
+    for(let x=0;x<W;x++){if(lowest[x]>=cut)run.push({x,y:lowest[x]});else finish()}finish();
+    if(contacts.length){const xs=contacts.map(p=>p.x),ys=contacts.map(p=>p.y);
+     result={x:(Math.min(...xs)+Math.max(...xs))/(2*W),y:Math.max(cut/H,(Math.min(...ys)+Math.max(...ys))/(2*H)-span*.035/H)};
+    }
+   }
+  }catch(e){}
+  cache.set(key,result);return result;
+ }
  function measureGround(img,sx,sy,w,h){
   let cache=frameAnchors.get(img);
   if(!cache){cache=new Map();frameAnchors.set(img,cache)}
@@ -1609,9 +1633,8 @@ const FarmImages=(()=>{
    if(!correction?.ok){row=0;col=0;correction={dx:0,dy:0};}
   }
   const manual=manualAnchor(name,'sprite',row*conf.cols+col);
-  const reference=stableCow?groundAnchor(name,img,0,0,fw,fh):null;
-  const measured=normalized?measureGround(img,col*fw,row*fh,fw,fh):null;
-  const anchor=manual||(reference&&correction?{x:reference.x+correction.dx,y:measured?.y??reference.y+correction.dy}:groundAnchor(name,img,col*fw,row*fh,fw,fh));
+  const reference=stableCow?measureFootCenter(img,0,0,fw,fh):null;
+  const anchor=manual||(reference&&correction?{x:reference.x+correction.dx,y:reference.y+correction.dy}:groundAnchor(name,img,col*fw,row*fh,fw,fh));
   ctx.save();
   ctx.translate(cx+(anchor?0:conf.offsetX*zoom),groundY+(anchor?0:conf.offsetY*zoom));
   if(conf.flipX)ctx.scale(-1,1);
