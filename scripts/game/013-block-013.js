@@ -201,15 +201,6 @@ function drawMoveFootprint(){
   }
   // Front/back art may be identical or symmetrical: distinguish orientation
   // without distorting the 2.5D sprite or fabricating a rear-facing image.
-  const heading=preview===1?'↻ 90°':'↻ 0°';
-  const origin=iso(a.x+a.w/2,a.y+a.h/2);
-  ctx.save();ctx.font='bold '+Math.max(12,13*zoom)+'px system-ui';
-  ctx.textAlign='center';ctx.textBaseline='middle';
-  const tWidth=ctx.measureText(heading).width;
-  ctx.fillStyle='#2a4c27e8';
-  ctx.fillRect(origin.x-tWidth/2-7,origin.y+8*zoom-10,tWidth+14,20);
-  ctx.fillStyle='#fff';ctx.fillText(heading,origin.x,origin.y+8*zoom);
-  ctx.restore();
  }
  // Clearly distinguish the full proposed footprint and the original position.
  const a=currentCandidate();
@@ -217,16 +208,6 @@ function drawMoveFootprint(){
  const reason=validatePlacement(a,selected.kind,selected.id);
  const poly=polygon(a.x,a.y,a.w,a.h);
  shape(poly,reason?'#ec444b5a':'#42db6958',reason?'#e3263c':'#1baf4b',Math.max(2.2,2.8*zoom));
- const center=iso(a.x+a.w/2,a.y+a.h/2);
- const labelText=reason?'✕ Δεν χωράει':'✓ Ελεύθερο';
- ctx.save();
- ctx.font='bold '+Math.max(11,Math.min(17,13*zoom))+'px system-ui';
- ctx.textAlign='center';ctx.textBaseline='middle';
- const tw=ctx.measureText(labelText).width,py=center.y+Math.max(10,11*zoom);
- ctx.fillStyle=reason?'#6b2224e6':'#1f6534e6';
- ctx.beginPath();ctx.roundRect(center.x-tw/2-8,py-11,tw+16,22,6);ctx.fill();
- ctx.fillStyle='#ffffff';ctx.fillText(labelText,center.x,py);
- ctx.restore();
 }
 function tree(o){const d=dims(o),p=iso(o.x+d.w/2,o.y+d.h/2),z=zoom;ellipse(p.x,p.y+2*z,12*z,4*z,'#37592d66');ctx.strokeStyle='#805028';ctx.lineWidth=5*z;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x,p.y-23*z);ctx.stroke();ellipse(p.x-9*z,p.y-25*z,12*z,11*z,'#39813a');ellipse(p.x+8*z,p.y-29*z,13*z,12*z,'#337934');ellipse(p.x,p.y-39*z,15*z,14*z,'#4e9842');for(const [a,b]of [[-7,-35],[7,-33],[1,-44]])ellipse(p.x+a*z,p.y+b*z,2.8*z,2.8*z,'#cf4931')}
 function bale(o){const p=iso(o.x+.5,o.y+.5),z=zoom,x=p.x,y=p.y;ellipse(x,y+3*z,10*z,3*z,'#38552677');shape([{x:x-10*z,y:y-8*z},{x,y:y-13*z},{x:x+11*z,y:y-8*z},{x,y:y-3*z}],'#f0cf68','#a57b2e');shape([{x:x-10*z,y:y-8*z},{x,y:y-3*z},{x,y:y+4*z},{x:x-10*z,y:y-1*z}],'#bf8b37','#9b6b29');shape([{x,y:y-3*z},{x:x+11*z,y:y-8*z},{x:x+11*z,y:y-1*z},{x,y:y+4*z}],'#dbac4d','#a77b31')}
@@ -1521,6 +1502,8 @@ const FarmImages=(()=>{
  }
  // CP20.53: center the footprint between ground contacts, not at the frontmost toe.
  const footCenterCache=new WeakMap();
+ // Per-species corrections in units of visible body width; zero retains automatic alignment.
+ const groundTrim={cow:[0,0],'brown-cow':[0,0],horse:[0,0],sheep:[0,0],'black-sheep':[0,0],pig:[-.025,-.105],goat:[0,0],chicken:[0,0],duck:[0,0],rabbit:[0,0]};
  function measureFootCenter(img,sx,sy,w,h){
   let cache=footCenterCache.get(img);if(!cache){cache=new Map();footCenterCache.set(img,cache)}
   const key=[sx,sy,w,h].join(',');if(cache.has(key))return cache.get(key);
@@ -1634,7 +1617,8 @@ const FarmImages=(()=>{
   }
   const manual=manualAnchor(name,'sprite',row*conf.cols+col);
   const reference=stableCow?measureFootCenter(img,0,0,fw,fh):null;
-  const anchor=manual||(reference&&correction?{x:reference.x+correction.dx,y:reference.y+correction.dy}:groundAnchor(name,img,col*fw,row*fh,fw,fh));
+  const trim=groundTrim[name]||[0,0],visible=normalized?visibleFrameWidth(img,fw,fh):0;
+  const anchor=manual||(reference&&correction?{x:reference.x+correction.dx+trim[0]*visible,y:reference.y+correction.dy+trim[1]*visible*fw/fh}:groundAnchor(name,img,col*fw,row*fh,fw,fh));
   ctx.save();
   ctx.translate(cx+(anchor?0:conf.offsetX*zoom),groundY+(anchor?0:conf.offsetY*zoom));
   if(conf.flipX)ctx.scale(-1,1);
