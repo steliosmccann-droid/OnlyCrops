@@ -50,11 +50,22 @@ function gridCell(px,py){
 }
 function pick(px,py){const p=gridCell(px,py);return p.x>=-1&&p.y>=-1&&p.x<=N&&p.y<=N?p:null}
 const animalSprites=[];
+const animalVisualBounds=new Map(),spriteBoundsCache=new WeakMap();
+function spriteVisibleBounds(img,sx,sy,sw,sh){
+ let cache=spriteBoundsCache.get(img);if(!cache){cache=new Map();spriteBoundsCache.set(img,cache)}
+ const key=[sx,sy,sw,sh].join(',');if(cache.has(key))return cache.get(key);
+ let result={left:0,right:1,top:0,bottom:1};
+ try{const c=document.createElement('canvas');c.width=c.height=128;const b=c.getContext('2d',{willReadFrequently:true});b.drawImage(img,sx,sy,sw,sh,0,0,128,128);const a=b.getImageData(0,0,128,128).data;let l=128,r=-1,t=128,d=-1;for(let y=0;y<128;y++)for(let x=0;x<128;x++)if(a[(y*128+x)*4+3]>=96){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);d=Math.max(d,y)}if(r>=l)result={left:l/128,right:(r+1)/128,top:t/128,bottom:(d+1)/128};}catch(e){}
+ cache.set(key,result);return result;
+}
 let drawingAnimal=null,hitBrush=null;
 function recordAnimalSprite(img,sx,sy,sw,sh,x,y,w,h){
  if(!drawingAnimal)return;
  const t=ctx.getTransform(),ratio=Math.min(devicePixelRatio||1,2);
- animalSprites.push({object:drawingAnimal,img,sx,sy,sw,sh,x:(t.a*x+t.e)/ratio,y:(t.d*y+t.f)/ratio,w:t.a*w/ratio,h:t.d*h/ratio});
+ const sprite={object:drawingAnimal,img,sx,sy,sw,sh,x:(t.a*x+t.e)/ratio,y:(t.d*y+t.f)/ratio,w:t.a*w/ratio,h:t.d*h/ratio};
+ animalSprites.push(sprite);
+ const bounds=spriteVisibleBounds(img,sx,sy,sw,sh),left=sprite.x+sprite.w*bounds.left,right=sprite.x+sprite.w*bounds.right,top=sprite.y+sprite.h*bounds.top,bottom=sprite.y+sprite.h*bounds.bottom;
+ animalVisualBounds.set(drawingAnimal.id,{cx:(left+right)/2,top:Math.min(top,bottom)});
 }
 function animalAt(px,py){
  for(let i=animalSprites.length-1;i>=0;i--){
@@ -269,7 +280,7 @@ function drawItem(o){
 function currentCandidate(){if(tool==='multi'||tool==='recycle')return null;if(!hover)return null;if(tool==='move'&&!movingId){const o=hit(hover);return o?footprint(o):null}if(tool==='remove'){const o=hit(hover);return o?footprint(o):null}if(tool==='seed'||tool==='harvest'){const o=plotAt(hover);return o?footprint(o):null}const movingObj=tool==='move'?objects.find(o=>o.id===movingId):null;const id=tool==='plow'?'plot':tool==='move'?movingObj?.kind:sel.value;const a=id?anchor(hover,id,tool==='move'?moveOffset:{x:0,y:0}):null;if(a&&movingObj&&ROTATABLE_FENCES.has(id)){const d=dims({...movingObj,orientation:previewFenceOrientation(movingObj)});a.w=d.w;a.h=d.h}return a}
 function objectGroundDepth(o){const d=dims(o);return o.kind==='plot'?-100000:o.x+o.y+(d.w+d.h)/2;}
 function farmerGroundDepth(){return farmer.x+farmer.y;}
-function draw(){if(!dirty)return;dirty=false;animalSprites.length=0;ctx.clearRect(0,0,W,H);ctx.fillStyle=fv52OuterGrass();ctx.fillRect(0,0,W,H);drawGround();drawGrid();const scene=objects.map(o=>({type:'object',depth:objectGroundDepth(o),o}));scene.push({type:'farmer',depth:farmerGroundDepth()});scene.sort((a,b)=>a.depth-b.depth||(a.type==='farmer'?1:-1));for(const entry of scene){if(entry.type==='farmer')drawFarmer();else {const lifted=tool==='move'&&movingId===entry.o.id&&[...pointers.values()].some(v=>v.draggingObject);if(lifted){ctx.save();ctx.globalAlpha=.26}// Draw an unsaved, blocked Rotate choice as a visual preview. The original
+function draw(){if(!dirty)return;dirty=false;animalSprites.length=0;animalVisualBounds.clear();ctx.clearRect(0,0,W,H);ctx.fillStyle=fv52OuterGrass();ctx.fillRect(0,0,W,H);drawGround();drawGrid();const scene=objects.map(o=>({type:'object',depth:objectGroundDepth(o),o}));scene.push({type:'farmer',depth:farmerGroundDepth()});scene.sort((a,b)=>a.depth-b.depth||(a.type==='farmer'?1:-1));for(const entry of scene){if(entry.type==='farmer')drawFarmer();else {const lifted=tool==='move'&&movingId===entry.o.id&&[...pointers.values()].some(v=>v.draggingObject);if(lifted){ctx.save();ctx.globalAlpha=.26}// Draw an unsaved, blocked Rotate choice as a visual preview. The original
  // object orientation and saved data remain untouched until a valid drop.
  const display=tool==='move'&&pendingFenceRotation?.id===entry.o.id
    ?{...entry.o,orientation:previewFenceOrientation(entry.o)}:entry.o;
@@ -913,7 +924,8 @@ function v60InspectAnimal(o){if(!v75Harvestable(o))return false;v60SelectedAnima
 function fv72HarvestMarkerRect(o){
  const d=dims(o),pt=iso(o.x+d.w/2,o.y+d.h/2);
  const side=Math.max(12,Math.min(21,17*zoom));
- return {x:pt.x-side/2,y:pt.y-29*zoom-side,w:side,h:side};
+ const bounds=animalVisualBounds.get(o.id);
+ return {x:(bounds?.cx??pt.x)-side/2,y:bounds?bounds.top-Math.max(3,3*zoom)-side:pt.y-29*zoom-side,w:side,h:side};
 }
 function v61DrawAnimalMarker(pt,o){
  const tier=v60Animal(o)?((o&&v64Mastery[o.kind]&&v64Mastery[o.kind].tier)||0):0;
@@ -1590,7 +1602,7 @@ const FarmImages=(()=>{
   if(animalKinds.has(name)&&conf.rows>1)row=Math.floor(tick/conf.cols)%conf.rows;
   const normalized=animalPlotWidths[name]&&a.inlineSrc?.startsWith('assets/sprites/animals/')&&conf.cols===2&&conf.rows===2;
   const ww=normalized?assetPlotWidth()*animalPlotWidths[name]/visibleFrameWidth(img,fw,fh)*conf.scale/animalDefaultScales[name]:baseWidth*conf.scale,hh=ww*(fh/fw);
-  const stableCow=normalized&&(name==='cow'||name==='brown-cow');
+  const stableCow=normalized;
   let correction=null;
   if(stableCow){
    correction=cowRegistration(img,fw,fh)[row*conf.cols+col];
@@ -1598,7 +1610,8 @@ const FarmImages=(()=>{
   }
   const manual=manualAnchor(name,'sprite',row*conf.cols+col);
   const reference=stableCow?groundAnchor(name,img,0,0,fw,fh):null;
-  const anchor=manual||(reference&&correction?{x:reference.x+correction.dx,y:reference.y+correction.dy}:groundAnchor(name,img,col*fw,row*fh,fw,fh));
+  const measured=normalized?measureGround(img,col*fw,row*fh,fw,fh):null;
+  const anchor=manual||(reference&&correction?{x:reference.x+correction.dx,y:measured?.y??reference.y+correction.dy}:groundAnchor(name,img,col*fw,row*fh,fw,fh));
   ctx.save();
   ctx.translate(cx+(anchor?0:conf.offsetX*zoom),groundY+(anchor?0:conf.offsetY*zoom));
   if(conf.flipX)ctx.scale(-1,1);
