@@ -1529,6 +1529,14 @@ const FarmImages=(()=>{
   }catch{/* Unreadable images use their frame's bottom center. */}
   cache.set(key,anchor);return anchor;
  }
+ // CP20.41: visible animal width in units of one 4x4 crop diamond.
+ const animalPlotWidths={"cow":0.85,"brown-cow":0.85,"horse":0.85,"sheep":0.55,"black-sheep":0.55,"pig":0.55,"goat":0.5,"chicken":0.35,"duck":0.35,"rabbit":0.35},animalDefaultScales={"cow":1.1241,"brown-cow":1.14,"horse":1.3278,"sheep":1.3663,"black-sheep":1.3167,"pig":1.3226,"goat":0.982,"chicken":0.7312,"duck":0.7147,"rabbit":0.6808},animalWidthCache=new WeakMap();
+ function visibleFrameWidth(img,fw,fh){
+  if(animalWidthCache.has(img))return animalWidthCache.get(img);
+  let fraction=1;
+  try{const c=document.createElement('canvas');c.width=192;c.height=192;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,fw,fh,0,0,192,192);const a=x.getImageData(0,0,192,192).data;let l=192,r=-1;for(let y=0;y<192;y++)for(let i=0;i<192;i++)if(a[(y*192+i)*4+3]>=96){l=Math.min(l,i);r=Math.max(r,i)}if(r>=l)fraction=(r-l+1)/192;}catch(e){}
+  animalWidthCache.set(img,fraction);return fraction;
+ }
  function draw(name,cx,groundY,baseWidth,stage='idle'){
   const a=get(name);if(!a||!a.img.complete||!a.img.naturalWidth)return false;
   const {img,conf}=a,fw=img.naturalWidth/conf.cols,fh=img.naturalHeight/conf.rows;
@@ -1538,7 +1546,8 @@ const FarmImages=(()=>{
   const tick=Math.floor(performance.now()/1000*conf.fps);
   let col=tick%conf.cols;
   if(animalKinds.has(name)&&conf.rows>1)row=Math.floor(tick/conf.cols)%conf.rows;
-  const ww=baseWidth*conf.scale,hh=ww*(fh/fw);
+  const normalized=animalPlotWidths[name]&&a.inlineSrc?.startsWith('assets/sprites/animals/')&&conf.cols===2&&conf.rows===2;
+  const ww=normalized?4*UNITW*zoom*animalPlotWidths[name]/visibleFrameWidth(img,fw,fh)*conf.scale/animalDefaultScales[name]:baseWidth*conf.scale,hh=ww*(fh/fw);
   const anchor=manualAnchor(name,'sprite',row*conf.cols+col)||groundAnchor(name,img,col*fw,row*fh,fw,fh);
   ctx.save();
   ctx.translate(cx+(anchor?0:conf.offsetX*zoom),groundY+(anchor?0:conf.offsetY*zoom));
