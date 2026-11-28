@@ -1544,6 +1544,41 @@ const FarmImages=(()=>{
   try{const c=document.createElement('canvas');c.width=192;c.height=192;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,fw,fh,0,0,192,192);const a=x.getImageData(0,0,192,192).data;let l=192,r=-1;for(let y=0;y<192;y++)for(let i=0;i<192;i++)if(a[(y*192+i)*4+3]>=96){l=Math.min(l,i);r=Math.max(r,i)}if(r>=l)fraction=(r-l+1)/192;}catch(e){}
   animalWidthCache.set(img,fraction);return fraction;
  }
+ // CP20.51: register bundled cow idle frames to the first frame's lower body.
+ const cowRegistrationCache=new WeakMap();
+ function cowRegistration(img,fw,fh){
+  if(cowRegistrationCache.has(img))return cowRegistrationCache.get(img);
+  const size=96,frames=[],result=[{dx:0,dy:0,ok:true}];
+  try{
+   const c=document.createElement('canvas');c.width=c.height=size;
+   const brush=c.getContext('2d',{willReadFrequently:true});
+   for(let f=0;f<4;f++){
+    brush.clearRect(0,0,size,size);
+    brush.drawImage(img,(f%2)*fw,Math.floor(f/2)*fh,fw,fh,0,0,size,size);
+    frames.push(brush.getImageData(0,0,size,size).data);
+   }
+   const ref=frames[0],samples=[];
+   for(let y=35;y<90;y+=2)for(let x=8;x<88;x+=2){
+    const i=(y*size+x)*4;
+    if(ref[i+3]>180)samples.push([x,y,i]);
+   }
+   for(let f=1;f<4;f++){
+    let best=Infinity,bx=0,by=0;const data=frames[f];
+    for(let dy=-9;dy<=9;dy++)for(let dx=-9;dx<=9;dx++){
+     let sum=0;
+     for(const [x,y,i] of samples){
+      const xx=x+dx,yy=y+dy;
+      if(xx<0||yy<0||xx>=size||yy>=size){sum+=765;continue}
+      const j=(yy*size+xx)*4;
+      sum+=data[j+3]<100?765:Math.abs(ref[i]-data[j])+Math.abs(ref[i+1]-data[j+1])+Math.abs(ref[i+2]-data[j+2]);
+     }
+     if(sum<best){best=sum;bx=dx;by=dy;}
+    }
+    result.push({dx:bx/size,dy:by/size,ok:samples.length>0&&best/(samples.length*765)<.13});
+   }
+  }catch(e){while(result.length<4)result.push({dx:0,dy:0,ok:false});}
+  cowRegistrationCache.set(img,result);return result;
+ }
  function draw(name,cx,groundY,baseWidth,stage='idle'){
   const a=get(name);if(!a||!a.img.complete||!a.img.naturalWidth)return false;
   const {img,conf}=a,fw=img.naturalWidth/conf.cols,fh=img.naturalHeight/conf.rows;
@@ -1555,7 +1590,15 @@ const FarmImages=(()=>{
   if(animalKinds.has(name)&&conf.rows>1)row=Math.floor(tick/conf.cols)%conf.rows;
   const normalized=animalPlotWidths[name]&&a.inlineSrc?.startsWith('assets/sprites/animals/')&&conf.cols===2&&conf.rows===2;
   const ww=normalized?assetPlotWidth()*animalPlotWidths[name]/visibleFrameWidth(img,fw,fh)*conf.scale/animalDefaultScales[name]:baseWidth*conf.scale,hh=ww*(fh/fw);
-  const anchor=manualAnchor(name,'sprite',row*conf.cols+col)||groundAnchor(name,img,col*fw,row*fh,fw,fh);
+  const stableCow=normalized&&(name==='cow'||name==='brown-cow');
+  let correction=null;
+  if(stableCow){
+   correction=cowRegistration(img,fw,fh)[row*conf.cols+col];
+   if(!correction?.ok){row=0;col=0;correction={dx:0,dy:0};}
+  }
+  const manual=manualAnchor(name,'sprite',row*conf.cols+col);
+  const reference=stableCow?groundAnchor(name,img,0,0,fw,fh):null;
+  const anchor=manual||(reference&&correction?{x:reference.x+correction.dx,y:reference.y+correction.dy}:groundAnchor(name,img,col*fw,row*fh,fw,fh));
   ctx.save();
   ctx.translate(cx+(anchor?0:conf.offsetX*zoom),groundY+(anchor?0:conf.offsetY*zoom));
   if(conf.flipX)ctx.scale(-1,1);
