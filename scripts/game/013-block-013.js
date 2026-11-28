@@ -1537,7 +1537,7 @@ const FarmImages=(()=>{
   cache.set(key,anchor);return anchor;
  }
  // CP20.41: visible animal width in units of one 4x4 crop diamond.
- const animalPlotWidths={"cow":0.55,"brown-cow":0.55,"horse":0.60,"sheep":0.35,"black-sheep":0.35,"pig":0.35,"goat":0.40,"chicken":0.25,"duck":0.22,"rabbit":0.20},animalDefaultScales={"cow":1.1241,"brown-cow":1.14,"horse":1.3278,"sheep":1.3663,"black-sheep":1.3167,"pig":1.3226,"goat":0.982,"chicken":0.7312,"duck":0.7147,"rabbit":0.6808},animalWidthCache=new WeakMap();
+ const animalPlotWidths={"cow":0.55,"brown-cow":0.55,"horse":0.51,"sheep":0.35,"black-sheep":0.35,"pig":0.35,"goat":0.36,"chicken":0.2125,"duck":0.198,"rabbit":0.15},animalDefaultScales={"cow":1.1241,"brown-cow":1.14,"horse":1.3278,"sheep":1.3663,"black-sheep":1.3167,"pig":1.3226,"goat":0.982,"chicken":0.7312,"duck":0.7147,"rabbit":0.6808},animalWidthCache=new WeakMap();
  function visibleFrameWidth(img,fw,fh){
   if(animalWidthCache.has(img))return animalWidthCache.get(img);
   let fraction=1;
