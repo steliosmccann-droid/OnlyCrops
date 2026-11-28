@@ -5,7 +5,7 @@
     {
       "name": "black-sheep",
       "src": "assets/sprites/animals/black-sheep-idle.png",
-      "sheetRevision": "cp20.37",
+      "sheetRevision": "cp20.39",
       "conf": {
         "scale": 0.9405,
         "cols": 2,
@@ -19,7 +19,7 @@
     {
       "name": "brown-cow",
       "src": "assets/sprites/animals/brown-cow-idle.png",
-      "sheetRevision": "cp20.37",
+      "sheetRevision": "cp20.39",
       "conf": {
         "scale": 1.14,
         "cols": 2,
@@ -33,7 +33,7 @@
     {
       "name": "chicken",
       "src": "assets/sprites/animals/chicken-idle.png",
-      "sheetRevision": "cp20.37",
+      "sheetRevision": "cp20.39",
       "conf": {
         "scale": 0.6093,
         "cols": 2,
@@ -47,7 +47,7 @@
     {
       "name": "cow",
       "src": "assets/sprites/animals/cow-idle.png",
-      "sheetRevision": "cp20.37",
+      "sheetRevision": "cp20.39",
       "conf": {
         "scale": 1.1241,
         "cols": 2,
@@ -61,7 +61,7 @@
     {
       "name": "duck",
       "src": "assets/sprites/animals/duck-idle.png",
-      "sheetRevision": "cp20.37",
+      "sheetRevision": "cp20.39",
       "conf": {
         "scale": 0.7147,
         "cols": 2,
@@ -75,7 +75,7 @@
     {
       "name": "goat",
       "src": "assets/sprites/animals/goat-idle.png",
-      "sheetRevision": "cp20.37",
+      "sheetRevision": "cp20.39",
       "conf": {
         "scale": 0.982,
         "cols": 2,
@@ -89,7 +89,7 @@
     {
       "name": "horse",
       "src": "assets/sprites/animals/horse-idle.png",
-      "sheetRevision": "cp20.37",
+      "sheetRevision": "cp20.39",
       "conf": {
         "scale": 1.3278,
         "cols": 2,
@@ -103,7 +103,7 @@
     {
       "name": "pig",
       "src": "assets/sprites/animals/pig-idle.png",
-      "sheetRevision": "cp20.37",
+      "sheetRevision": "cp20.39",
       "conf": {
         "scale": 0.9447,
         "cols": 2,
@@ -117,7 +117,7 @@
     {
       "name": "rabbit",
       "src": "assets/sprites/animals/rabbit-idle.png",
-      "sheetRevision": "cp20.37",
+      "sheetRevision": "cp20.39",
       "conf": {
         "scale": 0.6808,
         "cols": 2,
@@ -131,7 +131,7 @@
     {
       "name": "sheep",
       "src": "assets/sprites/animals/sheep-idle.png",
-      "sheetRevision": "cp20.37",
+      "sheetRevision": "cp20.39",
       "conf": {
         "scale": 0.9759,
         "cols": 2,
