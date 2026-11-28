@@ -5,9 +5,9 @@
     {
       "name": "black-sheep",
       "src": "assets/sprites/animals/black-sheep-idle.png",
-      "sheetRevision": "cp20.39",
+      "sheetRevision": "cp20.40",
       "conf": {
-        "scale": 0.9405,
+        "scale": 1.3167,
         "cols": 2,
         "rows": 2,
         "fps": 3,
@@ -33,9 +33,9 @@
     {
       "name": "chicken",
       "src": "assets/sprites/animals/chicken-idle.png",
-      "sheetRevision": "cp20.39",
+      "sheetRevision": "cp20.40",
       "conf": {
-        "scale": 0.6093,
+        "scale": 0.7312,
         "cols": 2,
         "rows": 2,
         "fps": 3,
@@ -103,9 +103,9 @@
     {
       "name": "pig",
       "src": "assets/sprites/animals/pig-idle.png",
-      "sheetRevision": "cp20.39",
+      "sheetRevision": "cp20.40",
       "conf": {
-        "scale": 0.9447,
+        "scale": 1.3226,
         "cols": 2,
         "rows": 2,
         "fps": 3,
@@ -131,9 +131,9 @@
     {
       "name": "sheep",
       "src": "assets/sprites/animals/sheep-idle.png",
-      "sheetRevision": "cp20.39",
+      "sheetRevision": "cp20.40",
       "conf": {
-        "scale": 0.9759,
+        "scale": 1.3663,
         "cols": 2,
         "rows": 2,
         "fps": 3,
