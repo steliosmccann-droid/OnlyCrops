@@ -34,7 +34,7 @@ const normalizeOrientation=n=>Number.isInteger(n)?((n%2)+2)%2:0;
 const previewFenceOrientation=o=>pendingFenceRotation?.id===o?.id?pendingFenceRotation.orientation:normalizeOrientation(o?.orientation);
 const dims=o=>{const d=defs.get(o.kind);return d&&(normalizeOrientation(o.orientation)%2===1)&&ROTATABLE_FENCES.has(o.kind)?{...d,w:d.h,h:d.w}:d};
 // Pure placement engine extracted from V13 into grid-system/grid-core.js.
-const gridEngine=window.FarmGridCore.create({defs,mapCells:N,openCells:OPEN});
+const gridEngine=window.FarmGridCore.create({defs,mapCells:N,openCells:OPEN,border:1});
 const overlaps=gridEngine.overlaps;
 const footprint=gridEngine.footprint;
 const validate=(a,except=null,inventory=objects)=>gridEngine.validate(a,except,inventory);
@@ -46,7 +46,7 @@ function gridCell(px,py){
  const u=(px-cx)/(UNITW*.5*zoom),v=(py-cy)/(UNITH*.5*zoom);
  return {x:Math.floor((u+v)/2),y:Math.floor((v-u)/2)};
 }
-function pick(px,py){const p=gridCell(px,py);return p.x>=0&&p.y>=0&&p.x<N&&p.y<N?p:null}
+function pick(px,py){const p=gridCell(px,py);return p.x>=-1&&p.y>=-1&&p.x<=N&&p.y<=N?p:null}
 const animalSprites=[];
 let drawingAnimal=null,hitBrush=null;
 function recordAnimalSprite(img,sx,sy,sw,sh,x,y,w,h){
@@ -142,9 +142,9 @@ function fillPatternPolygon(poly,pattern){
 function drawGround(){
  // Only cosmetic terrain changes. OPEN/N, picking, placement and grid stay intact.
  // Background remains light sage. Locked land is darker than the farm, not the background.
- const whole=polygon(0,0,N,N);
+ const whole=polygon(-1,-1,N+2,N+2);
  fillPatternPolygon(whole,fv55LockedGrass());
- const playable=polygon(0,0,OPEN,OPEN);
+ const playable=polygon(-1,-1,OPEN+2,OPEN+2);
  fillPatternPolygon(playable,fv52FarmGrass());
  // Gentle continuous outline of the usable farm, no internal V-shaped bands.
  ctx.save();
@@ -158,12 +158,12 @@ function drawGrid(){
  // The classic placement grid is visible automatically in Move, independently
  // of the player's usual Grid toggle. No grid or save setting is modified.
  if(!grid&&tool!=='move')return;
- const placement=tool==='move',end=placement?OPEN:N;
- for(let i=0;i<=end;i++){
+ const placement=tool==='move',end=(placement?OPEN:N)+1;
+ for(let i=-1;i<=end;i++){
   const major=i%4===0;
   const stroke=placement?(major?'#315b2cdd':'#44813eaa'):(major?'#47763eaa':'#47763e5a');
   const weight=placement?(major?1.65:.95):(major?1.15:.45);
-  line(i,0,i,end,stroke,weight);line(0,i,end,i,stroke,weight);
+  line(i,-1,i,end,stroke,weight);line(-1,i,end,i,stroke,weight);
  }
 }
 function drawMoveFootprint(){
@@ -459,7 +459,7 @@ function save(){
  }
 }
 
-function sanitize(items){const good=[],rejected=[];for(const item of items){if(!item||!defs.has(item.kind)||!Number.isInteger(item.x)||!Number.isInteger(item.y)){rejected.push(item);continue}const orientation=normalizeOrientation(item.orientation);const d=dims({...item,orientation}),a={x:item.x,y:item.y,w:d.w,h:d.h};if(a.x<0||a.y<0||a.x+a.w>OPEN||a.y+a.h>OPEN||(item.kind==='plot'&&(a.x%4||a.y%4))||good.some(o=>overlaps(a,footprint(o)))){rejected.push(item);continue}good.push({id:good.length+1,x:a.x,y:a.y,kind:item.kind,...(orientation?{orientation}:{}),...(item.marketTest===true?{marketTest:true}:{}),...(V36_HARVEST[item.kind]&&Number.isFinite(item.harvestReadyAt)&&item.harvestReadyAt>0?{harvestReadyAt:item.harvestReadyAt,harvestCount:Number.isInteger(item.harvestCount)?Math.max(0,item.harvestCount):0}:{}),...(item.kind in STORAGE_BUILDINGS&&Number.isInteger(item.storageLevel)?{storageLevel:Math.max(0,Math.min(2,item.storageLevel))}:{}),...(item.kind==='plot'?{soil:item.soil==='fallow'?'fallow':'ready',...(item.crop&&FarmCrops.SEEDS[item.crop.seed]&&Number.isFinite(item.crop.plantedAt)?{crop:{seed:item.crop.seed,plantedAt:item.crop.plantedAt,...(Number.isFinite(item.crop.witherAt)&&item.crop.witherAt>=item.crop.plantedAt?{witherAt:item.crop.witherAt}:{})}}:{})}:{})})}return {good,rejected}}
+function sanitize(items){const good=[],rejected=[];for(const item of items){if(!item||!defs.has(item.kind)||!Number.isInteger(item.x)||!Number.isInteger(item.y)){rejected.push(item);continue}const orientation=normalizeOrientation(item.orientation);const d=dims({...item,orientation}),a={x:item.x,y:item.y,w:d.w,h:d.h};if(a.x< -1||a.y< -1||a.x+a.w>OPEN+1||a.y+a.h>OPEN+1||(item.kind==='plot'&&(a.x<0||a.y<0||a.x+a.w>OPEN||a.y+a.h>OPEN||a.x%4||a.y%4))||good.some(o=>overlaps(a,footprint(o)))){rejected.push(item);continue}good.push({id:good.length+1,x:a.x,y:a.y,kind:item.kind,...(orientation?{orientation}:{}),...(item.marketTest===true?{marketTest:true}:{}),...(V36_HARVEST[item.kind]&&Number.isFinite(item.harvestReadyAt)&&item.harvestReadyAt>0?{harvestReadyAt:item.harvestReadyAt,harvestCount:Number.isInteger(item.harvestCount)?Math.max(0,item.harvestCount):0}:{}),...(item.kind in STORAGE_BUILDINGS&&Number.isInteger(item.storageLevel)?{storageLevel:Math.max(0,Math.min(2,item.storageLevel))}:{}),...(item.kind==='plot'?{soil:item.soil==='fallow'?'fallow':'ready',...(item.crop&&FarmCrops.SEEDS[item.crop.seed]&&Number.isFinite(item.crop.plantedAt)?{crop:{seed:item.crop.seed,plantedAt:item.crop.plantedAt,...(Number.isFinite(item.crop.witherAt)&&item.crop.witherAt>=item.crop.plantedAt?{witherAt:item.crop.witherAt}:{})}}:{})}:{})})}return {good,rejected}}
 // V18 Classic Storage: data belongs to current farm's save, not a global Gift Box.
 const STORAGE_BUILDINGS=Object.freeze({
  'red-barn':6,'tool-shed':2,'pink-barn':20,'black-barn':20,'blue-barn':20,
@@ -1277,12 +1277,12 @@ function gridDiagnostics(){
  test('Επικάλυψη ορθογωνίων',overlaps(a,c),'Ανιχνεύει κοινά μικρά κελιά');
  test('Όρια 12×12',validate({x:45,y:45,w:3,h:3},null,empty)==='','Η περιοχή τελειώνει στο 48');
  test('Κλειδωμένη περιοχή',validate({x:46,y:46,w:4,h:4},null,empty).includes('Κλειδωμένη'),'Απαγόρευση μετά το 48');
- test('Όρια συνολικού χάρτη',validate({x:71,y:71,w:2,h:2},null,empty)==='Εκτός χάρτη','Έξοδος από το 72×72');
+ test('Όρια συνολικού χάρτη',validate({x:72,y:72,w:2,h:2},null,empty)==='Εκτός χάρτη','Έξοδος από το 72×72');
  test('Ευθυγράμμιση χωραφιού',anchor({x:7,y:11},'plot').x===4&&anchor({x:7,y:11},'plot').y===8,'Κούμπωμα στα πολλαπλάσια του 4');
  test('Μετακίνηση με σημείο λαβής',anchor({x:10,y:14},'cow',{x:1,y:1}).x===9,'Διατηρεί τη λαβή του αντικειμένου');
- test('Απαγόρευση αρνητικού X',validate({x:-1,y:2,w:1,h:1},null,empty)==='Εκτός χάρτη','Αρνητικές συντεταγμένες');
+ test('Απαγόρευση αρνητικού X',validate({x:-2,y:2,w:1,h:1},null,empty)==='Εκτός χάρτη','Αρνητικές συντεταγμένες');
  test('Οριακό 13×10',validate({x:35,y:38,w:13,h:10},null,empty)==='','Ορθογώνιο μέσα στη διαθέσιμη περιοχή');
- test('Κλείδωμα 13×10 στο όριο',validate({x:36,y:38,w:13,h:10},null,empty).includes('Κλειδωμένη'),'Ορθογώνιο που ξεπερνά τη διαθέσιμη περιοχή');
+ test('Κλείδωμα 13×10 στο όριο',validate({x:37,y:38,w:13,h:10},null,empty).includes('Κλειδωμένη'),'Ορθογώνιο που ξεπερνά τη διαθέσιμη περιοχή');
  test('Έγκυρη ευθυγράμμιση plot',validatePlacement({x:4,y:8,w:4,h:4},'plot',null,empty)==='','Χωράφι σε σωστό πολλαπλάσιο του 4');
  test('Απαγόρευση ασύμμετρου plot',validatePlacement({x:5,y:8,w:4,h:4},'plot',null,empty).includes('ευθυγράμμιση'),'Απορρίπτει χωράφι εκτός βήματος');
  test('Ορθογώνιο 1×5',!overlaps({x:1,y:1,w:1,h:5},{x:2,y:1,w:1,h:5}),'Δίπλα-δίπλα στενά αντικείμενα');
@@ -1354,11 +1354,11 @@ const farmerQueue=[];
 const farmerMovementQA={directions:new Set(),steps:0,completed:0,blocked:0};
 const farmerBubble=document.getElementById('farmerBubble');
 function farmerWalkable(x,y){
- if(x<0||y<0||x>=OPEN||y>=OPEN)return false;
+ if(x< -1||y< -1||x>OPEN||y>OPEN)return false;
  return !objects.some(o=>{const d=dims(o);return x>=o.x&&x<o.x+d.w&&y>=o.y&&y<o.y+d.h});
 }
 function freeFarmerStart(){
- let x=Math.max(0,Math.min(OPEN-1,Math.floor(farmer.x))),y=Math.max(0,Math.min(OPEN-1,Math.floor(farmer.y)));
+ let x=Math.max(-1,Math.min(OPEN,Math.floor(farmer.x))),y=Math.max(-1,Math.min(OPEN,Math.floor(farmer.y)));
  if(farmerWalkable(x,y))return{x,y};
  for(let r=1;r<OPEN;r++)for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){
   if(Math.abs(i)!==r&&Math.abs(j)!==r)continue;
@@ -1369,16 +1369,16 @@ function freeFarmerStart(){
 // A* in small-cell coordinates. Obstacles include occupied footprints (plots too).
 function farmerRoute(start,goal){
  if(!start||!goal||!farmerWalkable(goal.x,goal.y))return null;
- const key=(x,y)=>y*OPEN+x,sk=key(start.x,start.y),gk=key(goal.x,goal.y);
+ const stride=OPEN+2,key=(x,y)=>(y+1)*stride+x+1,sk=key(start.x,start.y),gk=key(goal.x,goal.y);
  if(sk===gk)return [];
- const score=new Float64Array(OPEN*OPEN);score.fill(Infinity);score[sk]=0;
- const prev=new Int32Array(OPEN*OPEN);prev.fill(-1);
+ const score=new Float64Array(stride*stride);score.fill(Infinity);score[sk]=0;
+ const prev=new Int32Array(stride*stride);prev.fill(-1);
  const open=[{k:sk,f:Math.abs(start.x-goal.x)+Math.abs(start.y-goal.y)}];
  const closed=new Set();let count=0;
- while(open.length&&count++<OPEN*OPEN*5){
+ while(open.length&&count++<stride*stride*5){
   open.sort((a,b)=>a.f-b.f);const q=open.shift();if(closed.has(q.k))continue;
-  if(q.k===gk){const path=[];for(let z=gk;z!==sk;z=prev[z]){if(z<0)return null;path.push({x:z%OPEN+.5,y:Math.floor(z/OPEN)+.5})}return path.reverse()}
-  closed.add(q.k);const xx=q.k%OPEN,yy=Math.floor(q.k/OPEN);
+  if(q.k===gk){const path=[];for(let z=gk;z!==sk;z=prev[z]){if(z<0)return null;path.push({x:z%stride-.5,y:Math.floor(z/stride)-.5})}return path.reverse()}
+  closed.add(q.k);const xx=q.k%stride-1,yy=Math.floor(q.k/stride)-1;
   for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
    const x=xx+dx,y=yy+dy;if(!farmerWalkable(x,y))continue;
    const k=key(x,y),g=score[q.k]+1;if(g>=score[k])continue;
@@ -1861,8 +1861,8 @@ function action(px,py){
 }
 function farmerTests(){
  const t=[],add=(n,c)=>t.push({name:n,ok:!!c});
- add('Αγρότης μέσα στη φάρμα',farmer.x>=0&&farmer.y>=0&&farmer.x<OPEN&&farmer.y<OPEN);
- add('Αποκλεισμός εκτός διαθέσιμης φάρμας',!farmerWalkable(OPEN,0));
+ add('Αγρότης μέσα στη φάρμα',farmer.x>=-1&&farmer.y>=-1&&farmer.x<OPEN+1&&farmer.y<OPEN+1);
+ add('Αποκλεισμός εκτός διαθέσιμης φάρμας',!farmerWalkable(OPEN+1,0));
  add('Μπλοκάρισμα κατειλημμένου κελιού',objects.length===0||objects.some(o=>!farmerWalkable(o.x,o.y)));
  add('Μονοπάτι στο ίδιο κελί',(()=>{const a=freeFarmerStart();return a&&farmerRoute(a,a)?.length===0})());
  add('Διαδρομή δεν βγαίνει εκτός ορίων',farmerRoute({x:0,y:0},{x:-1,y:0})===null);
@@ -1906,7 +1906,7 @@ function farmerLabChecks(){
  const cases=[],add=(name,ok)=>cases.push({name,ok:!!ok});
  const start=freeFarmerStart();
  add('Ο αγρότης βρίσκεται εντός διαθέσιμου χάρτη',farmer.x>=0&&farmer.y>=0&&farmer.x<OPEN&&farmer.y<OPEN);
- add('Αποκλείονται θέσεις εκτός ορίων',!farmerWalkable(-1,0)&&!farmerWalkable(OPEN,0));
+ add('Αποκλείονται θέσεις εκτός ορίων',!farmerWalkable(-2,0)&&!farmerWalkable(OPEN+1,0));
  add('Το ίδιο κελί έχει μηδενική διαδρομή',!!start&&farmerRoute(start,start)?.length===0);
  add('Αποκλείεται διαδρομή εκτός χάρτη',farmerRoute(start,{x:-1,y:0})===null);
  add('Προστασία από κατειλημμένα footprints',objects.every(o=>!farmerWalkable(o.x,o.y)));
