@@ -1537,7 +1537,7 @@ const FarmImages=(()=>{
   cache.set(key,anchor);return anchor;
  }
  // CP20.41: visible animal width in units of one 4x4 crop diamond.
- const animalPlotWidths={"cow":0.55,"brown-cow":0.55,"horse":0.85,"sheep":0.55,"black-sheep":0.55,"pig":0.55,"goat":0.5,"chicken":0.25,"duck":0.35,"rabbit":0.35},animalDefaultScales={"cow":1.1241,"brown-cow":1.14,"horse":1.3278,"sheep":1.3663,"black-sheep":1.3167,"pig":1.3226,"goat":0.982,"chicken":0.7312,"duck":0.7147,"rabbit":0.6808},animalWidthCache=new WeakMap();
+ const animalPlotWidths={"cow":0.55,"brown-cow":0.55,"horse":0.60,"sheep":0.35,"black-sheep":0.35,"pig":0.35,"goat":0.40,"chicken":0.25,"duck":0.22,"rabbit":0.20},animalDefaultScales={"cow":1.1241,"brown-cow":1.14,"horse":1.3278,"sheep":1.3663,"black-sheep":1.3167,"pig":1.3226,"goat":0.982,"chicken":0.7312,"duck":0.7147,"rabbit":0.6808},animalWidthCache=new WeakMap();
  function visibleFrameWidth(img,fw,fh){
   if(animalWidthCache.has(img))return animalWidthCache.get(img);
   let fraction=1;
@@ -2212,6 +2212,7 @@ document.getElementById('marketNext').onclick=()=>{v32MarketState.page++;updateM
 function v32FilteredMarket(){return V32_MARKET_ALL.filter(item=>{
  if(v32MarketState.category!=='all'&&item.category!==v32MarketState.category)return false;
  if(v32MarketState.query&&!((item.name+' '+item.id).toLocaleLowerCase('el').includes(v32MarketState.query)))return false;
+ if(creativeAnimalTrial(item))return true;
  if(v32MarketState.filter==='coins')return item.price!==null;
  if(v32MarketState.filter==='cash')return item.cash!==null;
  if(v32MarketState.filter==='gift')return (item.gift||V33_MYSTERY_ONLY.has(item.id))&&item.price===null&&item.cash===null;
@@ -2366,10 +2367,10 @@ function v34OpenPreview(item,source){
   const n=document.createElement('div');n.style.cssText='font-size:10px;color:#755b3b;margin-top:4px';
   n.textContent=V36_HARVEST[item.id]?'✅ Η παραγωγή λειτουργεί στο Κανονικό mode με πραγματικό χρόνο.':'ℹ️ Ιστορικά στοιχεία για αναφορά.';meta.append(n);
  }
- const buy=document.getElementById('fv34Buy');const qa=v33QaInput.checked&&!item.seed;
+ const buy=document.getElementById('fv34Buy');const qa=creativeAnimalTrial(item)||(v33QaInput.checked&&!item.seed);
  const locked=!qa&&v33IsLocked(item),enough=item.price!==null?coins>=item.price:item.cash!==null?availableFarmCash()>=item.cash:false;
  buy.disabled=!qa&&(locked||!enough);
- buy.textContent=qa?'🧪 Δοκιμή':item.seed?'🌱 Σπορά':'🛒 Αγορά';
+ buy.textContent=qa?(creativeAnimalTrial(item)?'Τοποθέτηση δωρεάν':'🧪 Δοκιμή'):item.seed?'🌱 Σπορά':'🛒 Αγορά';
  if(buy.disabled)buy.textContent=locked?'🔒 Lv '+item.level:!enough?'Μη διαθέσιμο':'Αγορά';
  buy.onclick=()=>{v34Close();v32SelectMarketPurchase(item,qa)};
  v34Mask.hidden=false;document.getElementById('fv34Close').focus();
@@ -2377,8 +2378,10 @@ function v34OpenPreview(item,source){
 window.FV3026PreviewDiagnostics={get open(){return !v34Mask.hidden},get item(){return v34ActiveItem?.id||null},close:v34Close};
 const v33QaInput=document.getElementById('marketQA');
 v33QaInput.onchange=()=>{v32MarketState.page=0;updateMarketUI()};
+function creativeAnimalTrial(item){return profileMode==='creative'&&!item.seed&&Object.hasOwn({cow:1,'brown-cow':1,horse:1,sheep:1,'black-sheep':1,pig:1,goat:1,chicken:1,duck:1,rabbit:1},item.id)}
 function v33IsLocked(item){return item.level!==null&&farmLevel().level<item.level}
 function v32SelectMarketPurchase(item,qa=false){
+ if(creativeAnimalTrial(item))qa=true;
  if(item.seed){
   if(coins<item.price){show('Δεν έχεις αρκετά Coins για σπορά');return}
   marketSelected=null;marketPendingCurrency=null;seedSelect.value=item.seedId;refreshSeed();updateTool('seed');
@@ -2386,7 +2389,7 @@ function v32SelectMarketPurchase(item,qa=false){
   document.getElementById('marketPanel').classList.remove('open');
   show('🌱 '+item.name+' · διάλεξε οργωμένο χωράφι');return;
  }
- if(qa&&!v33QaInput.checked){show('Πρέπει να ενεργοποιήσεις τη δοκιμή.');return}
+ if(qa&&!v33QaInput.checked&&!creativeAnimalTrial(item)){show('Πρέπει να ενεργοποιήσεις τη δοκιμή.');return}
  if(!qa&&v33IsLocked(item)){show('🔒 Χρειάζεται Level '+item.level);return}
  const currency=qa?'test':item.price!==null?'coins':item.cash!==null?'cash':null;
  const amount=currency==='coins'?item.price:currency==='cash'?item.cash:0;
@@ -2431,7 +2434,8 @@ function updateMarketUI(){
   const resale=item.seed?' · Συγκομιδή '+item.seedDef.reward.toLocaleString('el-GR')+' 🪙':knownSell!==null?' · Πώληση '+knownSell.toLocaleString('el-GR')+' 🪙':'';
   details.textContent=size+level+resale+(item.note?' · '+item.note:'');
   const price=document.createElement('span');price.className='market-amount';
-  if(item.price!==null){price.textContent='🪙 '+item.price.toLocaleString('el-GR')+' Coins'}
+  if(creativeAnimalTrial(item)){price.textContent='Δωρεάν · Creative'}
+  else if(item.price!==null){price.textContent='🪙 '+item.price.toLocaleString('el-GR')+' Coins'}
   else if(item.cash!==null){price.textContent='💵 '+item.cash+' Farm Cash';price.classList.add('cash')}
   else if(V33_MYSTERY_ONLY.has(item.id)){price.textContent='🎁 Mystery Box Reward'}
   else if(item.gift){price.textContent='🎁 Διαθέσιμο ως δώρο'}
@@ -2450,8 +2454,8 @@ function updateMarketUI(){
    hint.append(link);info.append(hint);
   }
   const button=document.createElement('button');button.type='button';button.className='market-purchase';
-  const qa=v33QaInput.checked&&!item.seed;
-  if(qa){button.textContent='🧪 Δοκιμή';button.classList.add('qa');button.onclick=()=>v32SelectMarketPurchase(item,true)}
+  const qa=creativeAnimalTrial(item)||(v33QaInput.checked&&!item.seed);
+  if(qa){button.textContent=creativeAnimalTrial(item)?'Τοποθέτηση':'🧪 Δοκιμή';button.classList.add('qa');button.onclick=()=>v32SelectMarketPurchase(item,true)}
   else if(item.price!==null||item.cash!==null){
    const locked=v33IsLocked(item),enough=item.price!==null?coins>=item.price:availableFarmCash()>=item.cash;
    button.textContent=locked?'🔒 Lv '+item.level:enough?(item.seed?'🌱 Σπορά':'🛒 Αγορά'):(item.cash!==null?'Λίγα Cash':'Λίγα Coins');
