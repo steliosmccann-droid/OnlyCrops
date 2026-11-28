@@ -1537,7 +1537,7 @@ const FarmImages=(()=>{
   cache.set(key,anchor);return anchor;
  }
  // CP20.41: visible animal width in units of one 4x4 crop diamond.
- const animalPlotWidths={"cow":0.85,"brown-cow":0.85,"horse":0.85,"sheep":0.55,"black-sheep":0.55,"pig":0.55,"goat":0.5,"chicken":0.35,"duck":0.35,"rabbit":0.35},animalDefaultScales={"cow":1.1241,"brown-cow":1.14,"horse":1.3278,"sheep":1.3663,"black-sheep":1.3167,"pig":1.3226,"goat":0.982,"chicken":0.7312,"duck":0.7147,"rabbit":0.6808},animalWidthCache=new WeakMap();
+ const animalPlotWidths={"cow":0.55,"brown-cow":0.55,"horse":0.85,"sheep":0.55,"black-sheep":0.55,"pig":0.55,"goat":0.5,"chicken":0.25,"duck":0.35,"rabbit":0.35},animalDefaultScales={"cow":1.1241,"brown-cow":1.14,"horse":1.3278,"sheep":1.3663,"black-sheep":1.3167,"pig":1.3226,"goat":0.982,"chicken":0.7312,"duck":0.7147,"rabbit":0.6808},animalWidthCache=new WeakMap();
  function visibleFrameWidth(img,fw,fh){
   if(animalWidthCache.has(img))return animalWidthCache.get(img);
   let fraction=1;
@@ -1616,7 +1616,7 @@ function drawAssetFarmer(){
  const p=iso(farmer.x,farmer.y),{img,conf}=a,fw=img.naturalWidth/conf.cols,fh=img.naturalHeight/conf.rows;
  const pose=farmerDirectionalFrame(farmerRenderState(),farmer.step,conf.cols,conf.rows,farmer.direction);
  const {row,col}=pose;
- const targetWidth=assetPlotWidth()*.40*conf.scale/1.18, targetHeight=targetWidth*fh/fw;
+ const targetWidth=assetPlotWidth()*.30*conf.scale/1.18, targetHeight=targetWidth*fh/fw;
  const reverse=pose.flip!==!!conf.flipX;
  ctx.save();ctx.translate(p.x+conf.offsetX*zoom,p.y+conf.offsetY*zoom-pose.bounce*zoom);
  // Small, transparent, anchored floor shadow rather than expensive lighting.
