@@ -254,10 +254,15 @@ function drawPlotSoil(plot, corners) {
  const cellHeight = sheet.naturalHeight / 2;
  const variant = Number.isInteger(plot.id) ? plot.id & 3 : (Math.floor(plot.x / 4) + Math.floor(plot.y / 4)) & 3;
  ctx.save();
- ctx.translate(top.x, top.y);
+ const h = bottom.y - top.y;
+ const w = right.x - left.x;
+ // Visual inset only: keep the original logical footprint and crop anchor.
+ const inset = 0.94;
+ ctx.translate((left.x + right.x) / 2, top.y + h / 2);
  if (normalizeOrientation(plot.orientation) % 2) ctx.scale(-1, 1);
+ if ('filter' in ctx) ctx.filter = 'saturate(0.76) contrast(0.88)';
  ctx.drawImage(sheet, (variant % 2) * cellWidth, Math.floor(variant / 2) * cellHeight,
-  cellWidth, cellHeight, left.x - top.x, 0, right.x - left.x, bottom.y - top.y);
+  cellWidth, cellHeight, -w * inset / 2, -h * inset / 2, w * inset, h * inset);
  ctx.restore();
 }
 
