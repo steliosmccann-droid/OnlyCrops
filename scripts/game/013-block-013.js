@@ -1547,7 +1547,7 @@ const FarmImages=(()=>{
   let col=tick%conf.cols;
   if(animalKinds.has(name)&&conf.rows>1)row=Math.floor(tick/conf.cols)%conf.rows;
   const normalized=animalPlotWidths[name]&&a.inlineSrc?.startsWith('assets/sprites/animals/')&&conf.cols===2&&conf.rows===2;
-  const ww=normalized?4*UNITW*zoom*animalPlotWidths[name]/visibleFrameWidth(img,fw,fh)*conf.scale/animalDefaultScales[name]:baseWidth*conf.scale,hh=ww*(fh/fw);
+  const ww=normalized?2*UNITW*zoom*animalPlotWidths[name]/visibleFrameWidth(img,fw,fh)*conf.scale/animalDefaultScales[name]:baseWidth*conf.scale,hh=ww*(fh/fw);
   const anchor=manualAnchor(name,'sprite',row*conf.cols+col)||groundAnchor(name,img,col*fw,row*fh,fw,fh);
   ctx.save();
   ctx.translate(cx+(anchor?0:conf.offsetX*zoom),groundY+(anchor?0:conf.offsetY*zoom));
