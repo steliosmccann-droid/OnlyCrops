@@ -244,26 +244,35 @@ for (const soil of ['plowed', 'fallow']) {
 
 function drawPlotSoil(plot, corners) {
  const fallow = plot.soil === 'fallow';
- const sheet = plotSheets[fallow ? 'fallow' : 'plowed'];
- if (!sheet) {
-  shape(corners, fallow ? '#85745e' : '#86603b', '#513c26', 1.3);
-  return;
- }
- const [top, right, bottom, left] = corners;
- const cellWidth = sheet.naturalWidth / 2;
- const cellHeight = sheet.naturalHeight / 2;
- const variant = Number.isInteger(plot.id) ? plot.id & 3 : (Math.floor(plot.x / 4) + Math.floor(plot.y / 4)) & 3;
+ const [top,right,bottom,left] = corners;
+ const center = {x:(left.x+right.x)/2,y:(top.y+bottom.y)/2};
+ const pts = corners.map(p=>({x:center.x+(p.x-center.x)*0.90,y:center.y+(p.y-center.y)*0.90}));
+ const [t,r,b,l]=pts;
+ const point=(u,v)=>({x:t.x+(r.x-t.x)*u+(l.x-t.x)*v,y:t.y+(r.y-t.y)*u+(l.y-t.y)*v});
+ const trace=()=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();};
  ctx.save();
- const h = bottom.y - top.y;
- const w = right.x - left.x;
- // Visual inset only: keep the original logical footprint and crop anchor.
- const inset = 0.94;
- ctx.translate((left.x + right.x) / 2, top.y + h / 2);
- if (normalizeOrientation(plot.orientation) % 2) ctx.scale(-1, 1);
- if ('filter' in ctx) ctx.filter = 'saturate(0.76) contrast(0.88)';
- ctx.drawImage(sheet, (variant % 2) * cellWidth, Math.floor(variant / 2) * cellHeight,
-  cellWidth, cellHeight, -w * inset / 2, -h * inset / 2, w * inset, h * inset);
- ctx.restore();
+ trace();ctx.fillStyle=fallow?'#a38b6b':'#986b43';ctx.fill();ctx.clip();
+ const flip=normalizeOrientation(plot.orientation)%2;
+ const at=(u,v)=>flip?point(v,u):point(u,v);
+ if(!fallow){
+ for(let i=0;i<5;i++){
+ const u=(i+.5)/5;
+ const a=at(u,0.035),z=at(u,0.965);
+ ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(z.x,z.y);
+ ctx.strokeStyle='#795035';ctx.lineWidth=Math.max(1,(b.y-t.y)*0.085);ctx.stroke();
+ const c=at(u+.045,0.04),d=at(u+.045,0.96);
+ ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.lineTo(d.x,d.y);
+ ctx.strokeStyle='#b88a5b';ctx.lineWidth=Math.max(1,(b.y-t.y)*0.048);ctx.stroke();
+ }
+ }
+ // Deterministic subtle soil flecks; no grass or raised ridges.
+ for(let i=0;i<70;i++){
+ const u=((i*73+19)%101)/101,v=((i*37+11)%103)/103;
+ const p=point(u,v);ctx.fillStyle=i%2?'#ffffff13':'#38200f20';
+ ctx.fillRect(p.x,p.y,Math.max(1,(r.x-l.x)*.012),Math.max(1,(b.y-t.y)*.012));
+ }
+ ctx.restore();ctx.save();trace();ctx.strokeStyle=fallow?'#806b50':'#704b30';ctx.lineWidth=Math.max(0.7,(b.y-t.y)*.018);ctx.stroke();ctx.restore();
 }
 
 function drawItemBase(o){const d=dims(o),a=footprint(o),p=polygon(a.x,a.y,a.w,a.h);if(ROTATE_FENCE_TYPES.has(o.kind)){const mid=iso(a.x+a.w/2,a.y+a.h/2);
