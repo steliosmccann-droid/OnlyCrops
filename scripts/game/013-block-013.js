@@ -235,15 +235,40 @@ function drawFarmFence(o){
  }
  ctx.restore();
 }
+const plotSheets = {};
+for (const soil of ['plowed', 'fallow']) {
+ const image = new Image();
+ image.onload = () => { plotSheets[soil] = image; dirty = true; };
+ image.src = 'assets/plots/' + soil + '.png';
+}
+
+function drawPlotSoil(plot, corners) {
+ const fallow = plot.soil === 'fallow';
+ const sheet = plotSheets[fallow ? 'fallow' : 'plowed'];
+ if (!sheet) {
+  shape(corners, fallow ? '#85745e' : '#86603b', '#513c26', 1.3);
+  return;
+ }
+ const [top, right, bottom, left] = corners;
+ const cellWidth = sheet.naturalWidth / 2;
+ const cellHeight = sheet.naturalHeight / 2;
+ const variant = Number.isInteger(plot.id) ? plot.id & 3 : (Math.floor(plot.x / 4) + Math.floor(plot.y / 4)) & 3;
+ ctx.save();
+ ctx.translate(top.x, top.y);
+ if (normalizeOrientation(plot.orientation) % 2) ctx.scale(-1, 1);
+ ctx.drawImage(sheet, (variant % 2) * cellWidth, Math.floor(variant / 2) * cellHeight,
+  cellWidth, cellHeight, left.x - top.x, 0, right.x - left.x, bottom.y - top.y);
+ ctx.restore();
+}
+
 function drawItemBase(o){const d=dims(o),a=footprint(o),p=polygon(a.x,a.y,a.w,a.h);if(ROTATE_FENCE_TYPES.has(o.kind)){const mid=iso(a.x+a.w/2,a.y+a.h/2);
  ctx.save();
  if(normalizeOrientation(o.orientation)){ctx.translate(2*mid.x,0);ctx.scale(-1,1)}
  const drawn=drawAssetObject(o.kind,o);
  ctx.restore();
  if(!drawn)drawFarmFence(o);
- return}if(o.kind==='plot'){const fallow=o.soil==='fallow';shape(p,fallow?'#85745e':'#86603b','#513c26',1.3);shape(polygon(a.x+.25,a.y+.25,a.w-.5,a.h-.5),fallow?'#a99b81':'#a87a4a',fallow?'#bcae97':'#c69c66',.7);
-// Furrows run along the grid axes; cosmetic only, no change to footprint.
-if(!fallow){for(let k=.7;k<3.8;k+=.65){const swap=normalizeOrientation(o.orientation)%2===1;const st=swap?iso(a.x+k,a.y+.25):iso(a.x+.25,a.y+k),en=swap?iso(a.x+k,a.y+a.h-.25):iso(a.x+a.w-.25,a.y+k);ctx.beginPath();ctx.moveTo(st.x,st.y);ctx.lineTo(en.x,en.y);ctx.strokeStyle='#664627';ctx.lineWidth=Math.max(.65,zoom*.9);ctx.stroke();const hi=swap?iso(a.x+k+.15,a.y+.25):iso(a.x+.25,a.y+k+.15),hj=swap?iso(a.x+k+.15,a.y+a.h-.25):iso(a.x+a.w-.25,a.y+k+.15);ctx.beginPath();ctx.moveTo(hi.x,hi.y);ctx.lineTo(hj.x,hj.y);ctx.strokeStyle='#d3a270';ctx.lineWidth=Math.max(.5,zoom*.55);ctx.stroke();}}
+ return}if(o.kind==='plot'){
+ drawPlotSoil(o, p);
 if(o.crop){const d=FarmCrops.SEEDS[o.crop.seed];if(d){const stage=FarmCrops.stage(o.crop);const progress=Math.min(1,Math.max(0,(Date.now()-o.crop.plantedAt)/d.grow));const mid=iso(a.x+2,a.y+2),z=zoom;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`${Math.max(14,20*z)}px system-ui`;ctx.globalAlpha=stage==='withered'?.45:1;if(stage==='withered'||(stage==='growing'&&progress<.35)){ctx.fillText(stage==='withered'?'🥀':'🌱',mid.x,mid.y-7*z)}else if(!drawAssetCrop(o.crop.seed,mid,stage))ctx.fillText(stage==='growing'&&progress<.65?'🌿':d.icon,mid.x,mid.y-7*z);ctx.globalAlpha=1;if(stage==='growing'){ctx.fillStyle='#492d18';ctx.fillRect(mid.x-15*z,mid.y+7*z,30*z,4*z);ctx.fillStyle='#65cf59';ctx.fillRect(mid.x-15*z,mid.y+7*z,30*z*progress,4*z)}}}
 return}if(o.kind==='apple'){if(!drawAssetObject('apple',o))tree(o);return}if(o.kind==='hay'){if(!drawAssetObject('hay',o))bale(o);return}if(drawAssetObject(o.kind,o))return; // Other objects shown as footprints until graphics are supplied.
 shape(p,'#b48a57b0','#71502d',1.6);const mid=iso(a.x+a.w/2,a.y+a.h/2),txt=d.name.split(' · ')[0];ctx.fillStyle='#442d1a';ctx.font=`bold ${Math.max(9,Math.min(13,10*zoom))}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt.length>18?txt.slice(0,17)+'…':txt,mid.x,mid.y-3,Math.max(33,(a.w+a.h)*UNITW*zoom*.45));ctx.fillText(`${d.w}×${d.h}`,mid.x,mid.y+9,Math.max(20,(a.w+a.h)*UNITW*zoom*.45))}
