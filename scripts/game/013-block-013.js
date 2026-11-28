@@ -6,7 +6,9 @@
 const {ROWS,WIKI_VERIFIED,REVIEW}=window.FarmGridCatalog;
 const defs=new Map(),cv=document.querySelector('#game'),ctx=cv.getContext('2d'),sel=document.querySelector('#catalog'),readout=document.querySelector('#readout'),notice=document.querySelector('#notice'),status=document.querySelector('#status');
 for(const [group,items] of ROWS){const og=document.createElement('optgroup');og.label=group;for(const [id,name,w,h] of items){defs.set(id,{id,name,w,h,group});const op=document.createElement('option');op.value=id;op.textContent=`${name} · ${w}×${h}${REVIEW.has(id)?' ⚠︎ πηγές διαφωνούν':WIKI_VERIFIED.has(id)?' ✓ πηγή':''}`;og.append(op)}sel.append(og)}sel.value='apple';
-const N=72,OPEN=48,UNITW=15.5,UNITH=8;const NORMAL_SAVE_KEY='classic-farm-normal-v36-v1';
+const N=72,OPEN=48,UNITW=15.5,UNITH=8;
+const ASSET_PLOT_WIDTH=4*UNITW;
+const assetPlotWidth=()=>ASSET_PLOT_WIDTH*zoom;const NORMAL_SAVE_KEY='classic-farm-normal-v36-v1';
 const CREATIVE_SAVE_KEY='farmville3026-creative-mirror-v28-v1';
 const CREATIVE_COINS=999999999;
 const CREATIVE_MAX_LEVEL=999; // Display-only max level until the real leveling system is developed.
@@ -1552,7 +1554,7 @@ const FarmImages=(()=>{
   let col=tick%conf.cols;
   if(animalKinds.has(name)&&conf.rows>1)row=Math.floor(tick/conf.cols)%conf.rows;
   const normalized=animalPlotWidths[name]&&a.inlineSrc?.startsWith('assets/sprites/animals/')&&conf.cols===2&&conf.rows===2;
-  const ww=normalized?2*UNITW*zoom*animalPlotWidths[name]/visibleFrameWidth(img,fw,fh)*conf.scale/animalDefaultScales[name]:baseWidth*conf.scale,hh=ww*(fh/fw);
+  const ww=normalized?assetPlotWidth()*animalPlotWidths[name]/visibleFrameWidth(img,fw,fh)*conf.scale/animalDefaultScales[name]:baseWidth*conf.scale,hh=ww*(fh/fw);
   const anchor=manualAnchor(name,'sprite',row*conf.cols+col)||groundAnchor(name,img,col*fw,row*fh,fw,fh);
   ctx.save();
   ctx.translate(cx+(anchor?0:conf.offsetX*zoom),groundY+(anchor?0:conf.offsetY*zoom));
@@ -1614,7 +1616,7 @@ function drawAssetFarmer(){
  const p=iso(farmer.x,farmer.y),{img,conf}=a,fw=img.naturalWidth/conf.cols,fh=img.naturalHeight/conf.rows;
  const pose=farmerDirectionalFrame(farmerRenderState(),farmer.step,conf.cols,conf.rows,farmer.direction);
  const {row,col}=pose;
- const targetWidth=35*zoom*conf.scale, targetHeight=targetWidth*fh/fw;
+ const targetWidth=assetPlotWidth()*.40*conf.scale/1.18, targetHeight=targetWidth*fh/fw;
  const reverse=pose.flip!==!!conf.flipX;
  ctx.save();ctx.translate(p.x+conf.offsetX*zoom,p.y+conf.offsetY*zoom-pose.bounce*zoom);
  // Small, transparent, anchored floor shadow rather than expensive lighting.
@@ -1624,7 +1626,7 @@ function drawAssetFarmer(){
  ctx.restore();return true;
 }
 function drawAssetObject(kind,o){
- const d=dims(o),p=iso(o.x+d.w/2,o.y+d.h/2),width=Math.max(15,(d.w+d.h)*UNITW*.65)*zoom;
+ const d=dims(o),p=iso(o.x+d.w/2,o.y+d.h/2),width=Math.max(assetPlotWidth()*15/62,assetPlotWidth()*(d.w+d.h)*.65/4);
  if(v36HarvestData(o)?.type==='animal'&&window.OnlyCropsAnimalMotion){
   const conf=FarmImages.get(kind)?.conf||FarmImages.settings();
   const motion=window.OnlyCropsAnimalMotion;
