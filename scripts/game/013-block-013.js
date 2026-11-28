@@ -158,11 +158,11 @@ function drawGrid(){
  // The classic placement grid is visible automatically in Move, independently
  // of the player's usual Grid toggle. No grid or save setting is modified.
  if(!grid&&tool!=='move')return;
- const placement=tool==='move',end=(placement?OPEN:N)+1;
+ const placement=tool==='move',end=OPEN+1;
  for(let i=-1;i<=end;i++){
   const major=i%4===0;
-  const stroke=placement?(major?'#315b2cdd':'#44813eaa'):(major?'#47763eaa':'#47763e5a');
-  const weight=placement?(major?1.65:.95):(major?1.15:.45);
+  const stroke=placement?(major?'#315b2cdd':'#44813eaa'):(major?'#47763e66':'#47763e20');
+  const weight=placement?(major?1.65:.95):(major?.8:.35);
   line(i,-1,i,end,stroke,weight);line(-1,i,end,i,stroke,weight);
  }
 }
@@ -1214,7 +1214,7 @@ if(tool==='move'){const o=objects.find(o=>o.id===movingId);if(!o){updateTool('te
  }
  save();refreshStatus();refreshStorageUI();} 
 function resize(){const d=Math.min(devicePixelRatio||1,2),ow=W,oh=H;W=innerWidth;H=innerHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);if(ow){cx+=(W-ow)/2;cy+=(H-oh)/2}else recenter();dirty=true}
-function recenter(){cx=W*.50;cy=Math.max(80,H*.22);dirty=true}
+function recenter(){zoom=clamp(Math.max(1.25,W/310),1.25,2.4);cx=W*.50;cy=H*.57-OPEN*UNITH*.5*zoom;dirty=true}
 function zoomAt(factor,px=W/2,py=H*.45){const z=clamp(zoom*factor,.55,4.5),r=z/zoom;cx=px-(px-cx)*r;cy=py-(py-cy)*r;zoom=z;dirty=true}
 function coord(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
 // V24 touch-friendly direct drag: only in Move mode, never interfere with normal map panning.
