@@ -247,6 +247,21 @@ function drawPlotSoil(plot, corners) {
  const [top,right,bottom,left] = corners;
  const center = {x:(left.x+right.x)/2,y:(top.y+bottom.y)/2};
  const pts = corners.map(p=>({x:center.x+(p.x-center.x)*0.90,y:center.y+(p.y-center.y)*0.90}));
+ const sheet = plotSheets[fallow ? 'fallow' : 'plowed'];
+ if (sheet) {
+  const frameWidth = sheet.naturalWidth / 2;
+  const frameHeight = sheet.naturalHeight / 2;
+  const variant = ((plot.x * 3 + plot.y + Math.floor(plot.x / 4) + 2 * Math.floor(plot.y / 4)) % 4 + 4) % 4;
+  const width = pts[1].x - pts[3].x;
+  const height = pts[2].y - pts[0].y;
+  ctx.save();
+  ctx.translate(center.x, center.y);
+  if (normalizeOrientation(plot.orientation) % 2) ctx.scale(-1, 1);
+  ctx.drawImage(sheet, (variant % 2) * frameWidth, Math.floor(variant / 2) * frameHeight,
+   frameWidth, frameHeight, -width / 2, -height / 2, width, height);
+  ctx.restore();
+  return;
+ }
  const [t,r,b,l]=pts;
  const point=(u,v)=>({x:t.x+(r.x-t.x)*u+(l.x-t.x)*v,y:t.y+(r.y-t.y)*u+(l.y-t.y)*v});
  const trace=()=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();};
@@ -283,7 +298,7 @@ function drawItemBase(o){const d=dims(o),a=footprint(o),p=polygon(a.x,a.y,a.w,a.
  if(!drawn)drawFarmFence(o);
  return}if(o.kind==='plot'){
  drawPlotSoil(o, p);
-if(o.crop){const d=FarmCrops.SEEDS[o.crop.seed];if(d){const stage=FarmCrops.stage(o.crop);const progress=Math.min(1,Math.max(0,(Date.now()-o.crop.plantedAt)/d.grow));const mid=iso(a.x+2,a.y+2),z=zoom;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`${Math.max(14,20*z)}px system-ui`;ctx.globalAlpha=stage==='withered'?.45:1;if(stage==='withered'||(stage==='growing'&&progress<.35)){ctx.fillText(stage==='withered'?'🥀':'🌱',mid.x,mid.y-7*z)}else if(!drawAssetCrop(o.crop.seed,mid,stage))ctx.fillText(stage==='growing'&&progress<.65?'🌿':d.icon,mid.x,mid.y-7*z);ctx.globalAlpha=1;if(stage==='growing'){ctx.fillStyle='#492d18';ctx.fillRect(mid.x-15*z,mid.y+7*z,30*z,4*z);ctx.fillStyle='#65cf59';ctx.fillRect(mid.x-15*z,mid.y+7*z,30*z*progress,4*z)}}}
+if(o.crop){const d=FarmCrops.SEEDS[o.crop.seed];if(d){const stage=FarmCrops.stage(o.crop);const progress=Math.min(1,Math.max(0,(Date.now()-o.crop.plantedAt)/d.grow));const mid=iso(a.x+2,a.y+2),z=zoom;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`${Math.max(14,20*z)}px system-ui`;ctx.globalAlpha=stage==='withered'?.45:1;if(stage==='withered'||(stage==='growing'&&progress<.35)){ctx.fillText(stage==='withered'?'🥀':'🌱',mid.x,mid.y-7*z)}else if(!drawAssetCrop(o.crop.seed,mid,stage))ctx.fillText(stage==='growing'&&progress<.65?'🌿':d.icon,mid.x,mid.y-7*z);ctx.globalAlpha=1;}}
 return}if(o.kind==='apple'){if(!drawAssetObject('apple',o))tree(o);return}if(o.kind==='hay'){if(!drawAssetObject('hay',o))bale(o);return}if(drawAssetObject(o.kind,o))return; // Other objects shown as footprints until graphics are supplied.
 shape(p,'#b48a57b0','#71502d',1.6);const mid=iso(a.x+a.w/2,a.y+a.h/2),txt=d.name.split(' · ')[0];ctx.fillStyle='#442d1a';ctx.font=`bold ${Math.max(9,Math.min(13,10*zoom))}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt.length>18?txt.slice(0,17)+'…':txt,mid.x,mid.y-3,Math.max(33,(a.w+a.h)*UNITW*zoom*.45));ctx.fillText(`${d.w}×${d.h}`,mid.x,mid.y+9,Math.max(20,(a.w+a.h)*UNITW*zoom*.45))}
 function drawItem(o){
