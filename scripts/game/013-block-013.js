@@ -1503,7 +1503,7 @@ const FarmImages=(()=>{
  // CP20.53: center the footprint between ground contacts, not at the frontmost toe.
  const footCenterCache=new WeakMap();
  // Per-species corrections in units of visible body width; zero retains automatic alignment.
- const groundTrim={cow:[0,0],'brown-cow':[0,0],horse:[0,0],sheep:[0,0],'black-sheep':[0,0],pig:[-.025,-.105],goat:[0,0],chicken:[0,0],duck:[0,0],rabbit:[0,0]};
+ const groundTrim={cow:[0,0],'brown-cow':[0,0],horse:[0,0],sheep:[0,0],'black-sheep':[0,0],pig:[0,0],goat:[0,0],chicken:[0,0],duck:[0,0],rabbit:[0,0]};
  function measureFootCenter(img,sx,sy,w,h){
   let cache=footCenterCache.get(img);if(!cache){cache=new Map();footCenterCache.set(img,cache)}
   const key=[sx,sy,w,h].join(',');if(cache.has(key))return cache.get(key);

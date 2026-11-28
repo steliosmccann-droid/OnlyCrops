@@ -102,8 +102,8 @@
     },
     {
       "name": "pig",
-      "src": "assets/sprites/animals/pig-idle.png",
-      "sheetRevision": "cp20.40",
+      "src": "assets/sprites/animals/pig-idle-cp2055.png",
+      "sheetRevision": "cp20.55",
       "conf": {
         "scale": 1.3226,
         "cols": 2,
