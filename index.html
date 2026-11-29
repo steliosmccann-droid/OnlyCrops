@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html class="mode-farm" lang="el"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" name="viewport"/><meta content="#a6cd79" name="theme-color"/><title>Only Crops</title>
-<meta name="oc-build" content="20.79-luxmax-gold">
+<meta name="oc-build" content="20.80-luxmax-gold">
 <link rel="stylesheet" href="styles/001-block-001.css?v=cp20.24">
 <link rel="stylesheet" href="styles/002-block-002.css?v=cp20.24">
 <script src="scripts/game/001-block-001.js?v=cp20.24"></script>
@@ -278,7 +278,7 @@
 <section aria-labelledby="fv42-settings-title" aria-modal="true" id="fv42-settings-panel" role="dialog">
 <header id="fv42-settings-header"><span id="fv42-settings-title">⚙ Πρόσθετες ρυθμίσεις</span><button aria-label="Κλείσιμο" id="fv42-settings-close" type="button">×</button></header>
 <div id="fv42-settings-content">
-<div class="fv42-setting-row"><span><strong>Ενημερώσεις παιχνιδιού</strong><small id="oc-update-status" aria-live="polite">20.79-luxmax-gold</small></span><button id="oc-update-check" type="button">Έλεγχος</button></div>
+<div class="fv42-setting-row"><span><strong>Ενημερώσεις παιχνιδιού</strong><small id="oc-update-status" aria-live="polite">20.80-luxmax-gold</small></span><button id="oc-update-check" type="button">Έλεγχος</button></div>
 <div class="fv42-setting-section">Πρόσθετες επιλογές</div>
 <label class="fv42-setting-row" for="fv45-setting-grid"><span><strong>Εμφάνιση πλέγματος (Grid)</strong><small>Εμφάνισε ή κρύψε τις βοηθητικές γραμμές της φάρμας</small></span><input aria-label="Εμφάνιση πλέγματος" id="fv45-setting-grid" type="checkbox"/></label>
 <div class="fv42-setting-section">Creative Mode · Δοκιμές</div>
@@ -291,7 +291,7 @@
 <div class="fv42-setting-actions"><button id="fv42-setting-export" type="button">💾 Εξαγωγή φάρμας</button><button id="fv42-setting-import" type="button">📂 Επαναφορά φάρμας</button></div>
 <small style="color:#756343">Οι επιλογές αυτές είναι πρόσθετες και δεν αλλάζουν την εμφάνιση ή τους μηχανισμούς του FarmVille. Φύλαξε το αρχείο JSON στα Αρχεία του iPhone.</small>
 <div class="fv42-setting-section">Πληροφορίες</div>
-<div class="fv42-setting-row"><span><strong>Only Crops · 20.79-luxmax-gold</strong><small>Βασικό gameplay και κλασικά εργαλεία εκτός ρυθμίσεων</small></span></div>
+<div class="fv42-setting-row"><span><strong>Only Crops · 20.80-luxmax-gold</strong><small>Βασικό gameplay και κλασικά εργαλεία εκτός ρυθμίσεων</small></span></div>
 <div aria-live="polite" id="fv42-settings-feedback" role="status">Έτοιμο.</div>
 </div>
 </section>
@@ -651,4 +651,18 @@ html.mode-farm .controls #zoomOut::after{content:'−'!important}
 html.mode-farm .controls :is(#zoomIn,#zoomOut):active::before{filter:brightness(.85)}
 </style><style id="oc-zoom-center-2078">
 html.mode-farm .controls #zoomOut::after,html.mode-farm .controls #zoomIn::after{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;margin:0!important;padding:0!important;border:0!important;display:grid!important;place-items:center!important;text-align:center!important;line-height:1!important;background:transparent!important}
-</style></body></html>
+</style><style id="oc-level-popup-css">
+#oc-level-popup{position:fixed;inset:0;z-index:2147483600;background:#0007;display:grid;place-items:center;padding:18px}
+#oc-level-popup[hidden]{display:none!important}
+#oc-level-popup article{width:min(100%,350px);box-sizing:border-box;background:#fff0c8;border:6px solid #b66c20;border-radius:20px;box-shadow:0 0 0 3px #f4c55a,0 8px 24px #0007;color:#603619;padding:16px;text-align:center}
+#oc-level-popup header{background:linear-gradient(#a75c20,#63320e);border:2px solid #e6ac42;border-radius:12px;color:#fff4d0;padding:10px;font-size:21px;font-weight:900;display:flex;align-items:center;justify-content:space-between}
+#oc-level-popup button{border:2px solid #b77920;border-radius:9px;background:#ffe5a0;color:#603619;font-weight:900;padding:6px 12px}
+#oc-level-popup .oc-lp-levels{display:flex;justify-content:space-around;align-items:center;margin:20px 0;font-weight:900}
+#oc-level-popup .oc-lp-star{background:url('Assets/xp_star.png') center/contain no-repeat;display:grid;place-items:center;width:78px;height:78px;color:white;font-size:24px;text-shadow:0 2px 3px #183a65}
+#oc-level-popup .oc-lp-track{height:24px;background:#673b1c;border:3px solid #e2a62c;border-radius:18px;overflow:hidden}
+#oc-level-popup .oc-lp-fill{height:100%;background:linear-gradient(#76e2ff,#0876ce);width:0}
+#oc-level-popup p{margin:12px 0;font-weight:800}
+html.mode-farm #fv90-nostalgia-hud .fv90-xp{cursor:pointer;touch-action:manipulation}
+</style><script id="oc-level-popup-js">
+(()=>{function init(){const xp=document.querySelector('#fv90-nostalgia-hud .fv90-xp');if(!xp||document.getElementById('oc-level-popup'))return;const p=document.createElement('div');p.id='oc-level-popup';p.hidden=true;p.innerHTML='<article role="dialog" aria-modal="true" aria-label="Πρόοδος επιπέδου"><header>Πρόοδος επιπέδου<button type="button" aria-label="Κλείσιμο">×</button></header><div class="oc-lp-levels"><div><div class="oc-lp-star" data-current></div>Τρέχον</div><span>➜</span><div><div class="oc-lp-star" data-next></div>Επόμενο</div></div><div class="oc-lp-track"><div class="oc-lp-fill"></div></div><p data-xp></p><p data-remaining></p></article>';document.body.append(p);const close=()=>{p.hidden=true;xp.focus()};function refresh(){const l=document.getElementById('fv90Level')?.textContent.trim()||'1',t=document.getElementById('fv90XpText')?.textContent||'',f=document.getElementById('fv90Fill');const percent=Math.max(0,Math.min(100,parseFloat(f?.style.width)||0));p.querySelector('[data-current]').textContent=l;p.querySelector('[data-next]').textContent=l==='MAX'?'MAX':String(Number(l)+1);p.querySelector('.oc-lp-fill').style.width=percent+'%';p.querySelector('[data-xp]').textContent=t+' · '+Math.round(percent)+'%';const nums=t.match(/[0-9][0-9.,]*/g);p.querySelector('[data-remaining]').textContent=l==='MAX'?'Μέγιστο επίπεδο':nums?.length>=2?'Απομένουν '+Math.max(0,Number(nums[1].replace(/[.,]/g,''))-Number(nums[0].replace(/[.,]/g,'')))+' XP':''}function open(e){e.stopPropagation();refresh();p.hidden=false;p.querySelector('button').focus()}xp.tabIndex=0;xp.setAttribute('role','button');xp.setAttribute('aria-label','Πρόοδος επιπέδου');xp.addEventListener('click',open);xp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(e)}});p.querySelector('button').onclick=close;p.addEventListener('click',e=>{if(e.target===p)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden)close()});setInterval(()=>{if(!p.hidden)refresh()},500)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
+</script></body></html>
