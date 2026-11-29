@@ -2313,6 +2313,13 @@ window.FV118Economy={
 
 const V32_MARKET_SEEDS=Object.entries(FarmCrops.SEEDS).map(([id,d])=>({id:'seed:'+id,seedId:id,
  category:'seeds',name:d.name,icon:d.icon,price:d.cost,cash:null,def:{w:4,h:4},seed:true,seedDef:d,level:Number.isInteger(d.level)?d.level:null}));
+// Historical catalog entries are display-only until implemented.
+const ocArchiveIds=new Set(V32_MARKET_SEEDS.map(i=>i.seedId));
+for(const d of (window.FarmCropArchiveData||[])){
+ if(!d.id||ocArchiveIds.has(d.id)||!Number.isInteger(d.level))continue;
+ ocArchiveIds.add(d.id);
+ V32_MARKET_SEEDS.push({id:'archive:'+d.id,seedId:d.id,category:'seeds',name:d.name,icon:'🌱',price:Number.isFinite(d.cost)?d.cost:null,cash:null,def:{w:4,h:4},seed:true,archiveOnly:true,seedDef:{reward:d.reward},level:d.level,source:d.source});
+}
 const V32_MARKET_ALL=[...V36_MARKET,...V32_MARKET_SEEDS].sort((a,b)=>{
  const score=i=>i.price!==null?0:i.cash!==null?1:i.gift?2:3;
  return score(a)-score(b)||a.name.localeCompare(b.name,'el');
@@ -2468,7 +2475,7 @@ function v34OpenPreview(item,source){
   ...(!item.seed?['🪙 Μεταπώληση αντικειμένου: '+(resale===null?'μη επιβεβαιωμένη':resale.toLocaleString('el-GR')+' Coins')]:[]),
  ];
  if(item.seed){
-  if(Number.isFinite(item.seedDef?.reward))rows.push('🌾 Coins συγκομιδής: '+item.seedDef.reward.toLocaleString('el-GR'));
+  if(Number.isFinite(item.seedDef?.reward))rows.push('🌾 Coins συγκομιδής: '+(item.seedDef.reward==null?'—':item.seedDef.reward.toLocaleString('el-GR')));
   if(Number.isFinite(item.seedDef?.grow))rows.push('⏱️ Χρόνος ωρίμανσης: '+v35Duration(item.seedDef.grow));
  }else if(production){
   rows.push('🌿 Παράγει: '+production.product);
@@ -2501,6 +2508,7 @@ function creativeAnimalTrial(item){return profileMode==='creative'&&!item.seed&&
 function v33IsLocked(item){return profileMode!=='creative'&&Number.isInteger(item.level)&&farmLevel().level<item.level}
 window.OCMarketLevelStatus=()=>V32_MARKET_ALL.map(i=>({id:i.id,name:i.name,level:Number.isInteger(i.level)?i.level:null,locked:v33IsLocked(i),gift:!!i.gift}));
 function v32SelectMarketPurchase(item,qa=false){
+ if(item.archiveOnly){show('Η καλλιέργεια δεν έχει υλοποιηθεί ακόμη');return}
  if(creativeAnimalTrial(item))qa=true;
  if(item.seed){
   if(v33IsLocked(item)){show('🔒 Χρειάζεται Level '+item.level);return}
@@ -2527,6 +2535,7 @@ function updateMarketUI(){
  // V122: crop catalog rows were snapshots of initial seed prices.
  // Synchronize them with the live SEEDS definitions before every market render.
  for(const item of V32_MARKET_SEEDS){
+  if(item.archiveOnly)continue;
   const live=FarmCrops.SEEDS[item.seedId];
   if(!live)continue;
   item.price=live.cost;
@@ -2563,7 +2572,7 @@ function updateMarketUI(){
   else if(item.gift){price.textContent='🎁 Διαθέσιμο ως δώρο'}
   else{price.textContent='❔ Τιμή μη επιβεβαιωμένη'}
   info.append(title,price,details);
-  const source=V32_SOURCE_LINKS[item.id] ||
+  const source=item.source || V32_SOURCE_LINKS[item.id] ||
    (item.price!==null||item.cash!==null ?
       (item.category==='decorations'?'https://farmvillehelper.yolasite.com/decoration.php':
        item.category==='buildings'?'https://farmvillehelper.yolasite.com/buildings.php':
@@ -2577,7 +2586,8 @@ function updateMarketUI(){
   }
   const button=document.createElement('button');button.type='button';button.className='market-purchase';
   const qa=creativeAnimalTrial(item)||(v33QaInput.checked&&!item.seed);
-  if(qa){button.textContent=creativeAnimalTrial(item)?'Τοποθέτηση':'🧪 Δοκιμή';button.classList.add('qa');button.onclick=()=>v32SelectMarketPurchase(item,true)}
+  if(item.archiveOnly){button.disabled=true;button.textContent=v33IsLocked(item)?'🔒 Lv '+item.level:'Σύντομα'}
+  else if(qa){button.textContent=creativeAnimalTrial(item)?'Τοποθέτηση':'🧪 Δοκιμή';button.classList.add('qa');button.onclick=()=>v32SelectMarketPurchase(item,true)}
   else if(item.price!==null||item.cash!==null){
    const locked=v33IsLocked(item),enough=item.price!==null?coins>=item.price:availableFarmCash()>=item.cash;
    button.textContent=locked?'🔒 Lv '+item.level:enough?(item.seed?'🌱 Σπορά':'🛒 Αγορά'):(item.cash!==null?'Λίγα Cash':'Λίγα Coins');
@@ -2587,7 +2597,7 @@ function updateMarketUI(){
   const preview=document.createElement('div');preview.className='market-preview';preview.hidden=true;
   preview.textContent='📐 '+size+resale+level+(item.note?' · '+item.note:'')+(source?' · υπάρχει σύνδεσμος πηγής':'');
   const more=document.createElement('button');more.type='button';more.className='market-preview-button';more.textContent='👁';more.title='Ζωντανή προεπισκόπηση';more.setAttribute('aria-label','Ζωντανή προεπισκόπηση '+item.name);
-  more.style.cssText='min-width:35px;padding:8px 4px;font-size:14px;align-self:center';more.onclick=()=>v34OpenPreview(item,source);
+  more.style.cssText='min-width:35px;padding:8px 4px;font-size:14px;align-self:center';more.onclick=()=>v34OpenPreview(item,source);if(item.archiveOnly)more.hidden=true;
   info.append(preview);row.append(v32MarketThumb(item),info,more,button);holder.append(row);
   continue;
  }
