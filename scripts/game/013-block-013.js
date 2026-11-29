@@ -1228,6 +1228,7 @@ window.FV3026HarvestV36={migrate:v36MigrateTimers,get supported(){return Object.
 
 function executeFarmAction(px,py){if(storagePickId)return placeFromStorage(pick(px,py));const touched=tool==='move'&&!movingId?animalAt(px,py):null;const p=touched?gridCell(px,py):pick(px,py);hover=p;dirty=true;if(!p){label('Εκτός χάρτη',false);return}if(tool==='seed'||tool==='harvest'){
  const plot=plotAt(p);if(!plot){show('Χρειάζεσαι οργωμένο χωράφι');return}
+ if(tool==='seed'&&profileMode!=='creative'&&farmLevel().level<(FarmCrops.SEEDS[seedSelect.value]?.level??1)){show('🔒 Χρειάζεται Level '+FarmCrops.SEEDS[seedSelect.value].level);return}
  const wallet={coins,xp};const now=Date.now();
  if(tool==='harvest'&&plot.crop&&FarmCrops.stage(plot.crop,now)==='withered'){snapshot();FarmCrops.wither(plot,now);save();dirty=true;show('🥀 Μαραμένο χωράφι · όργωσε ξανά');return}
  const v68CropKind=tool==='harvest'?plot.crop?.seed:null;const before=JSON.stringify({objects,idCounter,coins,xp});const result=tool==='seed'?FarmCrops.plant(plot,seedSelect.value,wallet,now):FarmCrops.harvest(plot,wallet,now);
