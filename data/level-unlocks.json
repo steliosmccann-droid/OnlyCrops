@@ -8,13 +8,6 @@
       "xp": 0,
       "unlocks": [
         {
-          "id": "forget_me_not",
-          "name": "Forget-Me-Not",
-          "category": "crop",
-          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
-          "status": "existing_catalog_unverified"
-        },
-        {
           "id": "peanut",
           "name": "Peanut",
           "category": "crop",
@@ -354,13 +347,6 @@
       "level": 6,
       "xp": 250,
       "unlocks": [
-        {
-          "id": "amaranth",
-          "name": "Amaranth",
-          "category": "crop",
-          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
-          "status": "existing_catalog_unverified"
-        },
         {
           "id": "artichoke",
           "name": "Artichoke",
@@ -1836,7 +1822,16 @@
     {
       "level": 76,
       "xp": 504000,
-      "unlocks": [],
+      "unlocks": [
+        {
+          "id": "amaranth",
+          "name": "Amaranth",
+          "category": "crop",
+          "source": "https://farmvillefreyashawk.blogspot.com/p/farmville-walkthrough-and-guide.html",
+          "status": "historical_documented",
+          "level": 76
+        }
+      ],
       "coverage": "partial",
       "title": null,
       "titleSource": null
@@ -1948,7 +1943,16 @@
     {
       "level": 90,
       "xp": 837500,
-      "unlocks": [],
+      "unlocks": [
+        {
+          "id": "forget_me_not",
+          "name": "Forget-Me-Not",
+          "category": "crop",
+          "source": "https://farmvillefreyashawk.blogspot.com/p/farmville-walkthrough-and-guide.html",
+          "status": "historical_documented",
+          "level": 90
+        }
+      ],
       "coverage": "partial",
       "title": null,
       "titleSource": null
@@ -2899,5 +2903,23 @@
     "duplicateIds": [],
     "invalidMasteryArithmetic": [],
     "activationReady": false
-  }
+  },
+  "correctedUnlocks": [
+    {
+      "id": "forget_me_not",
+      "name": "Forget-Me-Not",
+      "category": "crop",
+      "source": "https://farmvillefreyashawk.blogspot.com/p/farmville-walkthrough-and-guide.html",
+      "status": "historical_documented",
+      "level": 90
+    },
+    {
+      "id": "amaranth",
+      "name": "Amaranth",
+      "category": "crop",
+      "source": "https://farmvillefreyashawk.blogspot.com/p/farmville-walkthrough-and-guide.html",
+      "status": "historical_documented",
+      "level": 76
+    }
+  ]
 }
