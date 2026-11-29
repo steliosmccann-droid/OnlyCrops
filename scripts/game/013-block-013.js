@@ -2315,12 +2315,14 @@ const V32_MARKET_SEEDS=Object.entries(FarmCrops.SEEDS).map(([id,d])=>({id:'seed:
  category:'seeds',name:d.name,icon:d.icon,price:d.cost,cash:null,def:{w:4,h:4},seed:true,seedDef:d,level:Number.isInteger(d.level)?d.level:null}));
 // Historical catalog entries are display-only until implemented.
 const ocArchiveIds=new Set(V32_MARKET_SEEDS.map(i=>i.seedId));
+const ocArchiveCanonical=id=>id==='alpine_roses'?'alpine_rose':id;
 for(const d of (window.FarmCropArchiveData||[])){
- if(!d.id||ocArchiveIds.has(d.id)||!Number.isInteger(d.level))continue;
- ocArchiveIds.add(d.id);
- V32_MARKET_SEEDS.push({id:'archive:'+d.id,seedId:d.id,category:'seeds',name:d.name,icon:'🌱',price:Number.isFinite(d.cost)?d.cost:null,cash:null,def:{w:4,h:4},seed:true,archiveOnly:true,seedDef:{reward:d.reward},level:d.level,source:d.source});
+ if(!d.id||ocArchiveIds.has(ocArchiveCanonical(d.id))||!Number.isInteger(d.level))continue;
+ ocArchiveIds.add(ocArchiveCanonical(d.id));
+ V32_MARKET_SEEDS.push({id:'archive:'+d.id,seedId:d.id,category:'seeds',name:d.name,icon:'🌱',price:Number.isFinite(d.cost)?d.cost:null,cash:null,def:{w:4,h:4},seed:true,archiveOnly:true,event:d.event||null,archiveFarm:d.farm,seedDef:{reward:d.reward},level:d.level,source:d.source});
 }
 const V32_MARKET_ALL=[...V36_MARKET,...V32_MARKET_SEEDS].sort((a,b)=>{
+ if(a.seed&&b.seed)return Number(!!a.archiveOnly)-Number(!!b.archiveOnly)||Number(!!a.event)-Number(!!b.event)||(a.level??1)-(b.level??1)||a.name.localeCompare(b.name,'el');
  const score=i=>i.price!==null?0:i.cash!==null?1:i.gift?2:3;
  return score(a)-score(b)||a.name.localeCompare(b.name,'el');
 });
@@ -2547,7 +2549,7 @@ function updateMarketUI(){
  const wallet=document.getElementById('marketWallet');if(!wallet)return;
  wallet.textContent='🪙 '+coins.toLocaleString('el-GR')+' Coins · 💵 '+availableFarmCash()+' Farm Cash · ⭐ LV '+farmLevel().level;
  for(const tab of marketTabs.children){tab.classList.toggle('active',tab.dataset.category===v32MarketState.category)}
- const results=v32FilteredMarket(),pages=Math.max(1,Math.ceil(results.length/V32_MARKET_PER_PAGE));
+ const results=v32FilteredMarket();if(v32MarketState.category==='seeds')results.sort((a,b)=>Number(!!a.archiveOnly)-Number(!!b.archiveOnly)||Number(!!a.event)-Number(!!b.event)||(a.level??1)-(b.level??1)||a.name.localeCompare(b.name,'el'));const pages=Math.max(1,Math.ceil(results.length/V32_MARKET_PER_PAGE));
  v32MarketState.page=Math.min(v32MarketState.page,pages-1);
  const verified=V36_MARKET.filter(i=>i.price!==null).length;
  const premiums=V36_MARKET.filter(i=>i.cash!==null).length;
@@ -2563,7 +2565,7 @@ function updateMarketUI(){
   const size=item.seed?'ανά χωράφι':(item.def.w+'×'+item.def.h+' κελιά');
   const knownSell=item.seed?null:salePrice({kind:item.id});
   const resale=item.seed?' · Συγκομιδή '+item.seedDef.reward.toLocaleString('el-GR')+' 🪙':knownSell!==null?' · Πώληση '+knownSell.toLocaleString('el-GR')+' 🪙':'';
-  details.textContent=size+level+resale+(item.note?' · '+item.note:'');
+  details.textContent=size+level+resale+(item.event?' · Event: '+item.event:'')+(item.note?' · '+item.note:'');
   const price=document.createElement('span');price.className='market-amount';
   if(creativeAnimalTrial(item)){price.textContent='Δωρεάν · Creative'}
   else if(item.price!==null){price.textContent='🪙 '+item.price.toLocaleString('el-GR')+' Coins'}
