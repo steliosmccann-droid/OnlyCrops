@@ -30,19 +30,23 @@ function plant(plot,seed,wallet,now=Date.now()){
  if(!Number.isFinite(now)||now<0)return {ok:false,reason:'Μη έγκυρος χρόνος'};
  wallet.coins-=d.cost;wallet.xp+=d.xp;plot.crop={seed,plantedAt:now,witherAt:now+d.grow*(2+Math.random()*0.5)};return {ok:true,cost:d.cost,xp:d.xp};
 }
+function fertilize(plot,now=Date.now()){
+ if(!plot||plot.kind!=='plot'||plot.soil!=='ready'||plot.fertilized||(plot.crop&&['withered','invalid'].includes(stage(plot.crop,now))))return {ok:false};
+ plot.fertilized=true;return {ok:true};
+}
 function harvest(plot,wallet,now=Date.now()){
  if(!plot||plot.kind!=='plot'||!plot.crop)return {ok:false,reason:'Δεν υπάρχουν φυτά'};
  const status=stage(plot.crop,now);
  if(status==='growing')return {ok:false,reason:'Τα φυτά δεν έχουν ωριμάσει'};
  if(status==='withered')return {ok:false,reason:'Τα φυτά μαράθηκαν· χρειάζονται ξανά όργωμα'};
  if(status!=='ripe')return {ok:false,reason:'Μη έγκυρη καλλιέργεια'};
- const reward=SEEDS[plot.crop.seed].reward;wallet.coins+=reward;plot.crop=null;plot.soil='fallow';return {ok:true,reward};
+ const reward=SEEDS[plot.crop.seed].reward;wallet.coins+=reward;const xp=plot.fertilized===true?1:0;wallet.xp+=xp;delete plot.fertilized;plot.crop=null;plot.soil='fallow';return {ok:true,reward,xp};
 }
 function wither(plot,now=Date.now()){
  if(plot&&plot.kind==='plot'&&plot.crop&&stage(plot.crop,now)==='withered'){
-  plot.crop=null;plot.soil='fallow';return true;
+  delete plot.fertilized;plot.crop=null;plot.soil='fallow';return true;
  }return false;
 }
-return {SEEDS,stage,plant,harvest,wither};
+return {SEEDS,stage,plant,harvest,wither,fertilize};
 })();
 
