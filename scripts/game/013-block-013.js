@@ -2312,7 +2312,7 @@ window.FV118Economy={
 };
 
 const V32_MARKET_SEEDS=Object.entries(FarmCrops.SEEDS).map(([id,d])=>({id:'seed:'+id,seedId:id,
- category:'seeds',name:d.name,icon:d.icon,price:d.cost,cash:null,def:{w:4,h:4},seed:true,seedDef:d}));
+ category:'seeds',name:d.name,icon:d.icon,price:d.cost,cash:null,def:{w:4,h:4},seed:true,seedDef:d,level:Number.isInteger(d.level)?d.level:null}));
 const V32_MARKET_ALL=[...V36_MARKET,...V32_MARKET_SEEDS].sort((a,b)=>{
  const score=i=>i.price!==null?0:i.cash!==null?1:i.gift?2:3;
  return score(a)-score(b)||a.name.localeCompare(b.name,'el');
@@ -2498,10 +2498,12 @@ window.FV3026PreviewDiagnostics={get open(){return !v34Mask.hidden},get item(){r
 const v33QaInput=document.getElementById('marketQA');
 v33QaInput.onchange=()=>{v32MarketState.page=0;updateMarketUI()};
 function creativeAnimalTrial(item){return profileMode==='creative'&&!item.seed&&Object.hasOwn({cow:1,'brown-cow':1,horse:1,sheep:1,'black-sheep':1,pig:1,goat:1,chicken:1,duck:1,rabbit:1},item.id)}
-function v33IsLocked(item){return item.level!==null&&farmLevel().level<item.level}
+function v33IsLocked(item){return profileMode!=='creative'&&Number.isInteger(item.level)&&farmLevel().level<item.level}
+window.OCMarketLevelStatus=()=>V32_MARKET_ALL.map(i=>({id:i.id,name:i.name,level:Number.isInteger(i.level)?i.level:null,locked:v33IsLocked(i),gift:!!i.gift}));
 function v32SelectMarketPurchase(item,qa=false){
  if(creativeAnimalTrial(item))qa=true;
  if(item.seed){
+  if(v33IsLocked(item)){show('🔒 Χρειάζεται Level '+item.level);return}
   if(coins<item.price){show('Δεν έχεις αρκετά Coins για σπορά');return}
   marketSelected=null;marketPendingCurrency=null;seedSelect.value=item.seedId;refreshSeed();updateTool('seed');
   document.getElementById('marketStatus').textContent='🌱 '+item.name+' · '+item.price+' Coins ανά χωράφι. Διάλεξε οργωμένο χωράφι.';
@@ -2529,6 +2531,7 @@ function updateMarketUI(){
   if(!live)continue;
   item.price=live.cost;
   item.seedDef=live;
+  item.level=Number.isInteger(live.level)?live.level:null;
   item.name=live.name;
   item.icon=live.icon;
  }
