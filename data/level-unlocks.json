@@ -2431,6 +2431,414 @@
         "sign": true
       }
     ],
-    "source": "https://farmville.fandom.com/wiki/Crop_Mastery"
+    "source": "https://farmville.fandom.com/wiki/Crop_Mastery",
+    "requirements": [
+      {
+        "name": "Strawberry",
+        "incremental": [
+          500,
+          1000,
+          3750
+        ],
+        "cumulative": [
+          500,
+          1500,
+          5250
+        ],
+        "source": "https://farmville.fandom.com/wiki/Permanent_crop",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Eggplant",
+        "incremental": [
+          200,
+          400,
+          600
+        ],
+        "cumulative": [
+          200,
+          600,
+          1200
+        ],
+        "source": "https://farmville.fandom.com/wiki/Permanent_crop",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Wheat",
+        "incremental": [
+          500,
+          1000,
+          1500
+        ],
+        "cumulative": [
+          500,
+          1500,
+          3000
+        ],
+        "source": "https://farmville.fandom.com/wiki/Permanent_crop",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Soybean",
+        "incremental": [
+          300,
+          600,
+          900
+        ],
+        "cumulative": [
+          300,
+          900,
+          1800
+        ],
+        "source": "https://farmville.fandom.com/wiki/Permanent_crop",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Peanut",
+        "incremental": [
+          275,
+          550,
+          825
+        ],
+        "cumulative": [
+          275,
+          825,
+          1650
+        ],
+        "source": "https://farmville.fandom.com/wiki/Permanent_crop",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Squash",
+        "incremental": [
+          200,
+          400,
+          600
+        ],
+        "cumulative": [
+          200,
+          600,
+          1200
+        ],
+        "source": "https://farmville.fandom.com/wiki/Permanent_crop",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Lilac",
+        "incremental": [
+          450,
+          900,
+          1350
+        ],
+        "cumulative": [
+          450,
+          1350,
+          2700
+        ],
+        "source": "https://farmville.fandom.com/wiki/Permanent_crop",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Pumpkin",
+        "incremental": [
+          500,
+          1000,
+          1500
+        ],
+        "cumulative": [
+          500,
+          1500,
+          3000
+        ],
+        "source": "https://farmville.fandom.com/wiki/Permanent_crop",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Peppermint",
+        "incremental": [
+          500,
+          1000,
+          1500
+        ],
+        "cumulative": [
+          500,
+          1500,
+          3000
+        ],
+        "source": "https://farmville.fandom.com/wiki/Permanent_crop",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Spinach",
+        "incremental": [
+          300,
+          600,
+          900
+        ],
+        "cumulative": [
+          300,
+          900,
+          1800
+        ],
+        "source": "https://farmville.fandom.com/wiki/Permanent_crop",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Artichoke",
+        "incremental": [
+          125,
+          250,
+          375
+        ],
+        "cumulative": [
+          125,
+          375,
+          750
+        ],
+        "source": "https://farmvilleideas.blogspot.com/p/crop-masteries.html",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Rice",
+        "incremental": [
+          400,
+          400,
+          2000
+        ],
+        "cumulative": [
+          400,
+          800,
+          2800
+        ],
+        "source": "https://www.supercheats.com/guides/farmville/crop-mastery-tables",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Raspberries",
+        "incremental": [
+          1500,
+          3000,
+          4500
+        ],
+        "cumulative": [
+          1500,
+          4500,
+          9000
+        ],
+        "source": "https://www.supercheats.com/guides/farmville/crop-mastery-tables",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Potato",
+        "incremental": [
+          150,
+          300,
+          450
+        ],
+        "cumulative": [
+          150,
+          450,
+          900
+        ],
+        "source": "https://www.supercheats.com/guides/farmville/crop-mastery-tables",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Tomato",
+        "incremental": [
+          750,
+          1500,
+          2250
+        ],
+        "cumulative": [
+          750,
+          2250,
+          4500
+        ],
+        "source": "https://www.supercheats.com/guides/farmville/crop-mastery-tables",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Watermelon",
+        "incremental": [
+          150,
+          300,
+          450
+        ],
+        "cumulative": [
+          150,
+          450,
+          900
+        ],
+        "source": "https://www.supercheats.com/guides/farmville/crop-mastery-tables",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Sunflower",
+        "incremental": [
+          575,
+          1150,
+          1725
+        ],
+        "cumulative": [
+          575,
+          1725,
+          3450
+        ],
+        "source": "https://www.supercheats.com/guides/farmville/crop-mastery-tables",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Red Wheat",
+        "incremental": [
+          250,
+          500,
+          750
+        ],
+        "cumulative": [
+          250,
+          750,
+          1500
+        ],
+        "source": "https://www.supercheats.com/guides/farmville/crop-mastery-tables",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Sugar Cane",
+        "incremental": [
+          1300,
+          1300,
+          8400
+        ],
+        "cumulative": [
+          1300,
+          2600,
+          11000
+        ],
+        "source": "https://www.supercheats.com/guides/farmville/crop-mastery-tables",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Yellow Melon",
+        "incremental": [
+          150,
+          300,
+          450
+        ],
+        "cumulative": [
+          150,
+          450,
+          900
+        ],
+        "source": "https://www.supercheats.com/guides/farmville/crop-mastery-tables",
+        "status": "documented_historical"
+      },
+      {
+        "name": "White Grapes",
+        "incremental": [
+          1200,
+          2400,
+          3600
+        ],
+        "cumulative": [
+          1200,
+          3600,
+          7200
+        ],
+        "source": "https://www.supercheats.com/guides/farmville/crop-mastery-tables",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Zucchini",
+        "incremental": [
+          550,
+          1100,
+          1650
+        ],
+        "cumulative": [
+          550,
+          1650,
+          3300
+        ],
+        "source": "https://www.supercheats.com/guides/farmville/crop-mastery-tables",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Pepper",
+        "incremental": [
+          425,
+          850,
+          1275
+        ],
+        "cumulative": [
+          425,
+          1275,
+          2550
+        ],
+        "source": "https://www.supercheats.com/guides/farmville/crop-mastery-tables",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Posole Corn",
+        "incremental": [
+          1500,
+          3000,
+          4500
+        ],
+        "cumulative": [
+          1500,
+          4500,
+          9000
+        ],
+        "source": "https://www.supercheats.com/guides/farmville/crop-mastery-tables",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Purple Asparagus",
+        "incremental": [
+          800,
+          1600,
+          2400
+        ],
+        "cumulative": [
+          800,
+          2400,
+          4800
+        ],
+        "source": "https://www.supercheats.com/guides/farmville/crop-mastery-tables",
+        "status": "documented_historical"
+      },
+      {
+        "name": "White Roses",
+        "incremental": [
+          900,
+          1800,
+          2700
+        ],
+        "cumulative": [
+          900,
+          2700,
+          5400
+        ],
+        "source": "https://www.supercheats.com/guides/farmville/crop-mastery-tables",
+        "status": "documented_historical"
+      },
+      {
+        "name": "Saffron",
+        "incremental": [
+          1500,
+          3000,
+          4500
+        ],
+        "cumulative": [
+          1500,
+          4500,
+          9000
+        ],
+        "source": "https://www.supercheats.com/guides/farmville/crop-mastery-tables",
+        "status": "documented_historical"
+      }
+    ],
+    "coverage": "partial"
   }
 }
