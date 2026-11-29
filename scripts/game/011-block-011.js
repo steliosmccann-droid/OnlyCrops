@@ -4,6 +4,7 @@
 window.FarmCrops=(function(){
 'use strict';
 const SEEDS={
+ artichoke:{name:'Αγκινάρα',icon:'🌱',cost:70,xp:2,reward:204,grow:92*3600000,level:6},
  pumpkin:{name:'Κολοκύθα',icon:'🎃',cost:30,xp:1,reward:68,grow:8*3600000,level:5},
  lilac:{name:'Πασχαλιά',icon:'🌸',cost:35,xp:1,reward:75,grow:10*3600000,level:4},
  squash:{name:'Κολοκυθάκι',icon:'🌱',cost:40,xp:2,reward:121,grow:46*3600000,level:4},
