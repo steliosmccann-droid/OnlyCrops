@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html class="mode-farm" lang="el"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" name="viewport"/><meta content="#a6cd79" name="theme-color"/><title>Only Crops</title>
-<meta name="oc-build" content="20.72-toolbar-custom">
+<meta name="oc-build" content="20.73-luxmax-gold">
 <link rel="stylesheet" href="styles/001-block-001.css?v=cp20.24">
 <link rel="stylesheet" href="styles/002-block-002.css?v=cp20.24">
 <script src="scripts/game/001-block-001.js?v=cp20.24"></script>
@@ -278,7 +278,7 @@
 <section aria-labelledby="fv42-settings-title" aria-modal="true" id="fv42-settings-panel" role="dialog">
 <header id="fv42-settings-header"><span id="fv42-settings-title">⚙ Πρόσθετες ρυθμίσεις</span><button aria-label="Κλείσιμο" id="fv42-settings-close" type="button">×</button></header>
 <div id="fv42-settings-content">
-<div class="fv42-setting-row"><span><strong>Ενημερώσεις παιχνιδιού</strong><small id="oc-update-status" aria-live="polite">20.72-toolbar-custom</small></span><button id="oc-update-check" type="button">Έλεγχος</button></div>
+<div class="fv42-setting-row"><span><strong>Ενημερώσεις παιχνιδιού</strong><small id="oc-update-status" aria-live="polite">20.73-luxmax-gold</small></span><button id="oc-update-check" type="button">Έλεγχος</button></div>
 <div class="fv42-setting-section">Πρόσθετες επιλογές</div>
 <label class="fv42-setting-row" for="fv45-setting-grid"><span><strong>Εμφάνιση πλέγματος (Grid)</strong><small>Εμφάνισε ή κρύψε τις βοηθητικές γραμμές της φάρμας</small></span><input aria-label="Εμφάνιση πλέγματος" id="fv45-setting-grid" type="checkbox"/></label>
 <div class="fv42-setting-section">Creative Mode · Δοκιμές</div>
@@ -291,7 +291,7 @@
 <div class="fv42-setting-actions"><button id="fv42-setting-export" type="button">💾 Εξαγωγή φάρμας</button><button id="fv42-setting-import" type="button">📂 Επαναφορά φάρμας</button></div>
 <small style="color:#756343">Οι επιλογές αυτές είναι πρόσθετες και δεν αλλάζουν την εμφάνιση ή τους μηχανισμούς του FarmVille. Φύλαξε το αρχείο JSON στα Αρχεία του iPhone.</small>
 <div class="fv42-setting-section">Πληροφορίες</div>
-<div class="fv42-setting-row"><span><strong>Only Crops · 20.72-toolbar-custom</strong><small>Βασικό gameplay και κλασικά εργαλεία εκτός ρυθμίσεων</small></span></div>
+<div class="fv42-setting-row"><span><strong>Only Crops · 20.73-luxmax-gold</strong><small>Βασικό gameplay και κλασικά εργαλεία εκτός ρυθμίσεων</small></span></div>
 <div aria-live="polite" id="fv42-settings-feedback" role="status">Έτοιμο.</div>
 </div>
 </section>
@@ -455,36 +455,36 @@ html.mode-farm .controls #zoomOut::after{content:none!important;display:none!imp
 <style id="oc-toolbar-states">
 html.mode-farm .classic-tools{background:transparent url('Assets/tray.png') center/100% 100% no-repeat!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;box-sizing:border-box!important;padding:12% 9% 9%!important;padding:14px 12px 10px!important;gap:3px!important}
 html.mode-farm .classic-tools .fv38-tool-slot{position:relative!important;background:none!important;min-width:0!important;min-height:0!important;display:block!important}
-html.mode-farm .classic-tools #fvMulti{opacity:1!important;position:absolute!important;inset:0!important;background:transparent url('Assets/select_normal.png') center/100% 100% no-repeat!important}
-@media(hover:hover){html.mode-farm .classic-tools #fvMulti:hover{background-image:url('Assets/select_hover.png')!important}}
-html.mode-farm .classic-tools #fvMulti:is(.active,.selected,[aria-pressed="true"]),html.mode-farm .classic-tools .fv38-tool-slot:is(.active,.selected) #fvMulti{background-image:url('Assets/select_selected.png')!important}
-html.mode-farm .classic-tools #fvMulti:active{background-image:url('Assets/select_pressed.png')!important}
-html.mode-farm .classic-tools #fvMulti:disabled{background-image:url('Assets/select_disabled.png')!important}
-html.mode-farm .classic-tools #fvPlow{opacity:1!important;position:absolute!important;inset:0!important;background:transparent url('Assets/plow_normal.png') center/100% 100% no-repeat!important}
-@media(hover:hover){html.mode-farm .classic-tools #fvPlow:hover{background-image:url('Assets/plow_hover.png')!important}}
-html.mode-farm .classic-tools #fvPlow:is(.active,.selected,[aria-pressed="true"]),html.mode-farm .classic-tools .fv38-tool-slot:is(.active,.selected) #fvPlow{background-image:url('Assets/plow_selected.png')!important}
-html.mode-farm .classic-tools #fvPlow:active{background-image:url('Assets/plow_pressed.png')!important}
-html.mode-farm .classic-tools #fvPlow:disabled{background-image:url('Assets/plow_disabled.png')!important}
-html.mode-farm .classic-tools #fvRecycle{opacity:1!important;position:absolute!important;inset:0!important;background:transparent url('Assets/recycle_normal.png') center/100% 100% no-repeat!important}
-@media(hover:hover){html.mode-farm .classic-tools #fvRecycle:hover{background-image:url('Assets/recycle_hover.png')!important}}
-html.mode-farm .classic-tools #fvRecycle:is(.active,.selected,[aria-pressed="true"]),html.mode-farm .classic-tools .fv38-tool-slot:is(.active,.selected) #fvRecycle{background-image:url('Assets/recycle_selected.png')!important}
-html.mode-farm .classic-tools #fvRecycle:active{background-image:url('Assets/recycle_pressed.png')!important}
-html.mode-farm .classic-tools #fvRecycle:disabled{background-image:url('Assets/recycle_disabled.png')!important}
-html.mode-farm .classic-tools #fv39Ribbons{opacity:1!important;position:absolute!important;inset:0!important;background:transparent url('Assets/ribbons_normal.png') center/100% 100% no-repeat!important}
-@media(hover:hover){html.mode-farm .classic-tools #fv39Ribbons:hover{background-image:url('Assets/ribbons_hover.png')!important}}
-html.mode-farm .classic-tools #fv39Ribbons:is(.active,.selected,[aria-pressed="true"]),html.mode-farm .classic-tools .fv38-tool-slot:is(.active,.selected) #fv39Ribbons{background-image:url('Assets/ribbons_selected.png')!important}
-html.mode-farm .classic-tools #fv39Ribbons:active{background-image:url('Assets/ribbons_pressed.png')!important}
-html.mode-farm .classic-tools #fv39Ribbons:disabled{background-image:url('Assets/ribbons_disabled.png')!important}
-html.mode-farm .classic-tools #fvMarket{opacity:1!important;position:absolute!important;inset:0!important;background:transparent url('Assets/market_normal.png') center/100% 100% no-repeat!important}
-@media(hover:hover){html.mode-farm .classic-tools #fvMarket:hover{background-image:url('Assets/market_hover.png')!important}}
-html.mode-farm .classic-tools #fvMarket:is(.active,.selected,[aria-pressed="true"]),html.mode-farm .classic-tools .fv38-tool-slot:is(.active,.selected) #fvMarket{background-image:url('Assets/market_selected.png')!important}
-html.mode-farm .classic-tools #fvMarket:active{background-image:url('Assets/market_pressed.png')!important}
-html.mode-farm .classic-tools #fvMarket:disabled{background-image:url('Assets/market_disabled.png')!important}
-html.mode-farm .classic-tools #fvGifts{opacity:1!important;position:absolute!important;inset:0!important;background:transparent url('Assets/gifts_normal.png') center/100% 100% no-repeat!important}
-@media(hover:hover){html.mode-farm .classic-tools #fvGifts:hover{background-image:url('Assets/gifts_hover.png')!important}}
-html.mode-farm .classic-tools #fvGifts:is(.active,.selected,[aria-pressed="true"]),html.mode-farm .classic-tools .fv38-tool-slot:is(.active,.selected) #fvGifts{background-image:url('Assets/gifts_selected.png')!important}
-html.mode-farm .classic-tools #fvGifts:active{background-image:url('Assets/gifts_pressed.png')!important}
-html.mode-farm .classic-tools #fvGifts:disabled{background-image:url('Assets/gifts_disabled.png')!important}
+html.mode-farm .classic-tools #fvMulti{opacity:1!important;position:absolute!important;inset:0!important;background:transparent url('Assets/select_normal.png?v=2073') center/100% 100% no-repeat!important}
+@media(hover:hover){html.mode-farm .classic-tools #fvMulti:hover{background-image:url('Assets/select_hover.png?v=2073')!important}}
+html.mode-farm .classic-tools #fvMulti:is(.active,.selected,[aria-pressed="true"]),html.mode-farm .classic-tools .fv38-tool-slot:is(.active,.selected) #fvMulti{background-image:url('Assets/select_selected.png?v=2073')!important}
+html.mode-farm .classic-tools #fvMulti:active{background-image:url('Assets/select_pressed.png?v=2073')!important}
+html.mode-farm .classic-tools #fvMulti:disabled{background-image:url('Assets/select_disabled.png?v=2073')!important}
+html.mode-farm .classic-tools #fvPlow{opacity:1!important;position:absolute!important;inset:0!important;background:transparent url('Assets/plow_normal.png?v=2073') center/100% 100% no-repeat!important}
+@media(hover:hover){html.mode-farm .classic-tools #fvPlow:hover{background-image:url('Assets/plow_hover.png?v=2073')!important}}
+html.mode-farm .classic-tools #fvPlow:is(.active,.selected,[aria-pressed="true"]),html.mode-farm .classic-tools .fv38-tool-slot:is(.active,.selected) #fvPlow{background-image:url('Assets/plow_selected.png?v=2073')!important}
+html.mode-farm .classic-tools #fvPlow:active{background-image:url('Assets/plow_pressed.png?v=2073')!important}
+html.mode-farm .classic-tools #fvPlow:disabled{background-image:url('Assets/plow_disabled.png?v=2073')!important}
+html.mode-farm .classic-tools #fvRecycle{opacity:1!important;position:absolute!important;inset:0!important;background:transparent url('Assets/recycle_normal.png?v=2073') center/100% 100% no-repeat!important}
+@media(hover:hover){html.mode-farm .classic-tools #fvRecycle:hover{background-image:url('Assets/recycle_hover.png?v=2073')!important}}
+html.mode-farm .classic-tools #fvRecycle:is(.active,.selected,[aria-pressed="true"]),html.mode-farm .classic-tools .fv38-tool-slot:is(.active,.selected) #fvRecycle{background-image:url('Assets/recycle_selected.png?v=2073')!important}
+html.mode-farm .classic-tools #fvRecycle:active{background-image:url('Assets/recycle_pressed.png?v=2073')!important}
+html.mode-farm .classic-tools #fvRecycle:disabled{background-image:url('Assets/recycle_disabled.png?v=2073')!important}
+html.mode-farm .classic-tools #fv39Ribbons{opacity:1!important;position:absolute!important;inset:0!important;background:transparent url('Assets/ribbons_normal.png?v=2073') center/100% 100% no-repeat!important}
+@media(hover:hover){html.mode-farm .classic-tools #fv39Ribbons:hover{background-image:url('Assets/ribbons_hover.png?v=2073')!important}}
+html.mode-farm .classic-tools #fv39Ribbons:is(.active,.selected,[aria-pressed="true"]),html.mode-farm .classic-tools .fv38-tool-slot:is(.active,.selected) #fv39Ribbons{background-image:url('Assets/ribbons_selected.png?v=2073')!important}
+html.mode-farm .classic-tools #fv39Ribbons:active{background-image:url('Assets/ribbons_pressed.png?v=2073')!important}
+html.mode-farm .classic-tools #fv39Ribbons:disabled{background-image:url('Assets/ribbons_disabled.png?v=2073')!important}
+html.mode-farm .classic-tools #fvMarket{opacity:1!important;position:absolute!important;inset:0!important;background:transparent url('Assets/market_normal.png?v=2073') center/100% 100% no-repeat!important}
+@media(hover:hover){html.mode-farm .classic-tools #fvMarket:hover{background-image:url('Assets/market_hover.png?v=2073')!important}}
+html.mode-farm .classic-tools #fvMarket:is(.active,.selected,[aria-pressed="true"]),html.mode-farm .classic-tools .fv38-tool-slot:is(.active,.selected) #fvMarket{background-image:url('Assets/market_selected.png?v=2073')!important}
+html.mode-farm .classic-tools #fvMarket:active{background-image:url('Assets/market_pressed.png?v=2073')!important}
+html.mode-farm .classic-tools #fvMarket:disabled{background-image:url('Assets/market_disabled.png?v=2073')!important}
+html.mode-farm .classic-tools #fvGifts{opacity:1!important;position:absolute!important;inset:0!important;background:transparent url('Assets/gifts_normal.png?v=2073') center/100% 100% no-repeat!important}
+@media(hover:hover){html.mode-farm .classic-tools #fvGifts:hover{background-image:url('Assets/gifts_hover.png?v=2073')!important}}
+html.mode-farm .classic-tools #fvGifts:is(.active,.selected,[aria-pressed="true"]),html.mode-farm .classic-tools .fv38-tool-slot:is(.active,.selected) #fvGifts{background-image:url('Assets/gifts_selected.png?v=2073')!important}
+html.mode-farm .classic-tools #fvGifts:active{background-image:url('Assets/gifts_pressed.png?v=2073')!important}
+html.mode-farm .classic-tools #fvGifts:disabled{background-image:url('Assets/gifts_disabled.png?v=2073')!important}
 html.mode-farm .classic-tools .fv38-arrow{opacity:1!important;position:absolute!important;inset:auto 2px 2px auto!important;width:24%!important;height:30%!important;background:transparent url('Assets/arrow_normal.png') center/contain no-repeat!important;z-index:3!important}
 html.mode-farm .classic-tools .fv38-arrow:active{background-image:url('Assets/arrow_pressed.png')!important}
 html.mode-farm .classic-tools .fv38-multi{grid-area:1/1!important}html.mode-farm .classic-tools .fv38-plow{grid-area:1/2!important}html.mode-farm .classic-tools .fv38-recycle{grid-area:1/3!important}html.mode-farm .classic-tools .fv39-ribbons{grid-area:2/1!important}html.mode-farm .classic-tools .fv38-market{grid-area:2/2!important}html.mode-farm .classic-tools .fv38-gifts{grid-area:2/3!important}
@@ -549,6 +549,27 @@ html.mode-farm .classic-tools #fv38PlowArrow{opacity:0!important}
 <style id="oc-player-only">#gm106-launch{display:none!important;visibility:hidden!important;pointer-events:none!important}</style>
 <style id="oc-toolbar-customize">.classic-tools>#oc-tray-edit{position:absolute!important;right:-2px!important;top:-18px!important;width:30px!important;height:30px!important;min-width:0!important;padding:0!important;border:2px solid #865020!important;border-radius:9px!important;background:#ffe0a1!important;color:#603a18!important;font-size:19px!important;z-index:100!important;touch-action:none!important;display:grid!important;place-items:center!important}#oc-tray-panel{position:fixed;z-index:2147483640;background:#ffe6b7;border:2px solid #865020;border-radius:12px;padding:8px;display:flex;gap:6px;align-items:center;color:#603a18;box-shadow:0 3px 10px #0005}#oc-tray-panel[hidden]{display:none!important}#oc-tray-panel button{background:#fff3d4;border:1px solid #865020;border-radius:7px;min-width:34px;height:34px;color:#603a18;font-size:19px}#oc-tray-panel .oc-drag{touch-action:none;cursor:move}</style>
 <script id="oc-toolbar-customize-js">
-(()=>{function init(){const t=document.querySelector('.classic-tools');if(!t||document.getElementById('oc-tray-edit'))return;let state={scale:1,x:null,y:null};try{Object.assign(state,JSON.parse(localStorage.getItem('oc.toolbar.layout.v1')||'{}'))}catch(e){}const b=document.createElement('button');b.id='oc-tray-edit';b.type='button';b.textContent='⚙';b.setAttribute('aria-label','Ρύθμιση εργαλειοθήκης');t.append(b);const p=document.createElement('div');p.id='oc-tray-panel';p.hidden=true;p.innerHTML='<button data-a="minus" aria-label="Μικρότερο">−</button><button data-a="plus" aria-label="Μεγαλύτερο">+</button><button class="oc-drag" aria-label="Σύρε για μετακίνηση">✥</button><button data-a="reset" aria-label="Επαναφορά">↺</button><button data-a="close" aria-label="Κλείσιμο">✓</button>';document.body.append(p);const save=()=>{try{localStorage.setItem('oc.toolbar.layout.v1',JSON.stringify(state))}catch(e){}};function place(){let q=t.getBoundingClientRect();p.style.left=Math.max(4,Math.min(innerWidth-p.offsetWidth-4,q.right-p.offsetWidth))+'px';p.style.top=Math.max(4,q.top-p.offsetHeight-22)+'px'}function apply(){let w=Math.min(innerWidth-16,Math.max(110,Math.min(240,Math.max(150,innerWidth*.42))*state.scale));t.style.setProperty('width',w+'px','important');if(state.x!==null&&state.y!==null){let h=t.getBoundingClientRect().height;state.x=Math.max(4,Math.min(innerWidth-w-4,state.x));state.y=Math.max(22,Math.min(innerHeight-h-4,state.y));for(const [k,v] of Object.entries({position:'fixed',left:state.x+'px',top:state.y+'px',right:'auto',bottom:'auto'}))t.style.setProperty(k,v,'important')}else for(const k of ['position','left','top','right','bottom'])t.style.removeProperty(k);if(!p.hidden)place()}b.addEventListener('click',e=>{e.stopPropagation();p.hidden=!p.hidden;if(!p.hidden)place()});p.addEventListener('click',e=>{e.stopPropagation();let a=e.target.dataset.a;if(a==='plus'||a==='minus'){state.scale=Math.max(.65,Math.min(1.7,state.scale+(a==='plus'?.1:-.1)));apply();save()}if(a==='reset'){state={scale:1,x:null,y:null};apply();save()}if(a==='close')p.hidden=true});let d=p.querySelector('.oc-drag'),drag=null;d.addEventListener('pointerdown',e=>{e.preventDefault();let q=t.getBoundingClientRect();drag={x:e.clientX,y:e.clientY,l:q.left,t:q.top};d.setPointerCapture(e.pointerId)});d.addEventListener('pointermove',e=>{if(!drag)return;state.x=drag.l+e.clientX-drag.x;state.y=drag.t+e.clientY-drag.y;apply()});for(let k of ['pointerup','pointercancel'])d.addEventListener(k,()=>{drag=null;save()});window.addEventListener('resize',apply);apply()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
+(()=>{function init(){const t=document.querySelector('.classic-tools');if(!t||document.getElementById('oc-tray-edit'))return;let state={scale:1,x:null,y:null};try{Object.assign(state,JSON.parse(localStorage.getItem('oc.toolbar.layout.v1')||'{}'))}catch(e){}const b=document.createElement('button');b.id='oc-tray-edit';b.type='button';b.textContent='⚙';b.setAttribute('aria-label','Ρύθμιση εργαλειοθήκης');t.append(b);const p=document.createElement('div');p.id='oc-tray-panel';p.hidden=true;p.innerHTML='<button data-a="minus" aria-label="Μικρότερο">−</button><button data-a="plus" aria-label="Μεγαλύτερο">+</button><button class="oc-drag" aria-label="Σύρε για μετακίνηση">✥</button><button data-a="reset" aria-label="Επαναφορά">↺</button><button data-a="close" aria-label="Επιβεβαίωση">✓</button><button data-a="cancel" aria-label="Κλείσιμο">×</button>';document.body.append(p);const save=()=>{try{localStorage.setItem('oc.toolbar.layout.v1',JSON.stringify(state))}catch(e){}};function place(){let q=t.getBoundingClientRect();p.style.left=Math.max(4,Math.min(innerWidth-p.offsetWidth-4,q.right-p.offsetWidth))+'px';p.style.top=Math.max(4,q.top-p.offsetHeight-22)+'px'}function apply(){let w=Math.min(innerWidth-16,Math.max(110,Math.min(240,Math.max(150,innerWidth*.42))*state.scale));t.style.setProperty('width',w+'px','important');if(state.x!==null&&state.y!==null){let h=t.getBoundingClientRect().height;state.x=Math.max(4,Math.min(innerWidth-w-4,state.x));state.y=Math.max(22,Math.min(innerHeight-h-4,state.y));for(const [k,v] of Object.entries({position:'fixed',left:state.x+'px',top:state.y+'px',right:'auto',bottom:'auto'}))t.style.setProperty(k,v,'important')}else for(const k of ['position','left','top','right','bottom'])t.style.removeProperty(k);if(!p.hidden)place()}b.addEventListener('click',e=>{e.stopPropagation();p.hidden=!p.hidden;if(!p.hidden)place()});p.addEventListener('click',e=>{e.stopPropagation();let a=e.target.dataset.a;if(a==='plus'||a==='minus'){state.scale=Math.max(.65,Math.min(1.7,state.scale+(a==='plus'?.1:-.1)));apply();save()}if(a==='reset'){state={scale:1,x:null,y:null};apply();save()}if(a==='close'||a==='cancel')p.hidden=true});let d=p.querySelector('.oc-drag'),drag=null;d.addEventListener('pointerdown',e=>{e.preventDefault();let q=t.getBoundingClientRect();drag={x:e.clientX,y:e.clientY,l:q.left,t:q.top};d.setPointerCapture(e.pointerId)});d.addEventListener('pointermove',e=>{if(!drag)return;state.x=drag.l+e.clientX-drag.x;state.y=drag.t+e.clientY-drag.y;apply()});for(let k of ['pointerup','pointercancel'])d.addEventListener(k,()=>{drag=null;save()});window.addEventListener('resize',apply);apply()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
 </script>
+<style id="oc-luxmax-gold">
+html.mode-farm .classic-tools{aspect-ratio:1104/877!important;background:transparent url('Assets/tray.png?v=2073') center/100% 100% no-repeat!important}
+html.mode-farm .classic-tools>.fv38-multi{left:16.847826086956523%!important;top:24.059293044469783%!important;width:21.64855072463768%!important;height:25.65564424173318%!important}
+html.mode-farm .classic-tools>.fv38-plow{left:40.94202898550724%!important;top:24.059293044469783%!important;width:21.64855072463768%!important;height:25.65564424173318%!important}
+html.mode-farm .classic-tools>.fv38-recycle{left:64.76449275362319%!important;top:24.059293044469783%!important;width:21.64855072463768%!important;height:25.65564424173318%!important}
+html.mode-farm .classic-tools>.fv39-ribbons{left:16.847826086956523%!important;top:52.33751425313569%!important;width:21.64855072463768%!important;height:25.65564424173318%!important}
+html.mode-farm .classic-tools>.fv38-market{left:40.94202898550724%!important;top:52.33751425313569%!important;width:21.64855072463768%!important;height:25.65564424173318%!important}
+html.mode-farm .classic-tools>.fv38-gifts{left:64.76449275362319%!important;top:52.33751425313569%!important;width:21.64855072463768%!important;height:25.65564424173318%!important}
+html.mode-farm .classic-tools>#oc-tray-edit{right:3%!important;top:3%!important;width:18%!important;height:auto!important;aspect-ratio:1!important;background:transparent url('Assets/resize_open_normal.png') center/contain no-repeat!important;border:0!important;box-shadow:none!important;font-size:0!important;color:transparent!important}
+#oc-tray-panel{width:clamp(170px,48vw,260px);aspect-ratio:686/557;box-sizing:border-box;background:transparent url('Assets/panel.png') center/100% 100% no-repeat;border:0;padding:0;box-shadow:none;display:block}
+#oc-tray-panel button{position:absolute;width:24%;height:29%;min-width:0;padding:0;border:0;box-shadow:none;background-color:transparent;background-position:center;background-size:contain;background-repeat:no-repeat;font-size:0;color:transparent}
+#oc-tray-panel [data-a="minus"]{left:20%;top:25%;background-image:url('Assets/resize_minus_normal.png')}#oc-tray-panel [data-a="minus"]:active{background-image:url('Assets/resize_minus_pressed.png')}
+#oc-tray-panel [data-a="plus"]{left:45%;top:25%;background-image:url('Assets/resize_plus_normal.png')}#oc-tray-panel [data-a="plus"]:active{background-image:url('Assets/resize_plus_pressed.png')}
+#oc-tray-panel .oc-drag{left:70%;top:25%;background-image:url('Assets/resize_move_normal.png')}#oc-tray-panel .oc-drag:active{background-image:url('Assets/resize_move_pressed.png')}
+#oc-tray-panel [data-a="reset"]{left:32%;top:56%;background-image:url('Assets/resize_reset_normal.png')}#oc-tray-panel [data-a="reset"]:active{background-image:url('Assets/resize_reset_pressed.png')}
+#oc-tray-panel [data-a="close"]{left:59%;top:56%;background-image:url('Assets/resize_confirm_normal.png')}#oc-tray-panel [data-a="close"]:active{background-image:url('Assets/resize_confirm_pressed.png')}
+#oc-tray-panel [data-a="cancel"]{left:79%;top:0%;background-image:url('Assets/resize_close_normal.png')}#oc-tray-panel [data-a="cancel"]:active{background-image:url('Assets/resize_close_pressed.png')}
+html.mode-farm .classic-tools #fv38MultiArrow,html.mode-farm .classic-tools #fv38PlowArrow{background:transparent url('Assets/select_arrow_normal.png') center/contain no-repeat!important;border:0!important;box-shadow:none!important}
+html.mode-farm .classic-tools #fv38MultiArrow::after,html.mode-farm .classic-tools #fv38PlowArrow::after{display:none!important}
+html.mode-farm .classic-tools #fv38PlowArrow{opacity:0!important}
+</style>
 </body></html>
