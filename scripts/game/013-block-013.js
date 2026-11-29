@@ -1663,13 +1663,15 @@ const FarmImages=(()=>{
   if(animalKinds.has(name)&&conf.rows>1)row=Math.floor(tick/conf.cols)%conf.rows;
   const normalized=animalPlotWidths[name]&&a.inlineSrc?.startsWith('assets/sprites/animals/')&&conf.cols===2&&conf.rows===2;
   const ww=normalized?assetPlotWidth()*animalPlotWidths[name]/visibleFrameWidth(img,fw,fh)*conf.scale/animalDefaultScales[name]:baseWidth*conf.scale,hh=ww*(fh/fw);
+  // Cow idle: rest on the reference pose between brief, registered movements.
+  if(name==='cow'&&normalized){const phase=performance.now()%8000;const f=phase<6000?0:Math.min(3,Math.floor((phase-6000)/500));col=f%2;row=Math.floor(f/2);}
   const stableCow=normalized;
   let correction=null;
   if(stableCow){
    correction=cowRegistration(img,fw,fh)[row*conf.cols+col];
-   if(!correction?.ok){row=0;col=0;correction={dx:0,dy:0};}
+   if(!correction?.ok||(name==='cow'&&(Math.abs(correction.dx)>.025||Math.abs(correction.dy)>.025))){row=0;col=0;correction={dx:0,dy:0};}
   }
-  const manual=manualAnchor(name,'sprite',row*conf.cols+col);
+  const manual=manualAnchor(name,'sprite',name==='cow'?0:row*conf.cols+col);
   const reference=stableCow?measureFootCenter(img,0,0,fw,fh):null;
   const trim=groundTrim[name]||[0,0],visible=normalized?visibleFrameWidth(img,fw,fh):0;
   const anchor=manual||(reference&&correction?{x:reference.x+correction.dx+trim[0]*visible,y:reference.y+correction.dy+trim[1]*visible*fw/fh}:groundAnchor(name,img,col*fw,row*fh,fw,fh));
