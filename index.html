@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html class="mode-farm" lang="el"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" name="viewport"/><meta content="#a6cd79" name="theme-color"/><title>Only Crops · Game Maker Checkpoint 20.37</title>
-<meta name="oc-build" content="20.58-luxmax2">
+<meta name="oc-build" content="20.59-luxmax3">
 <link rel="stylesheet" href="styles/001-block-001.css?v=cp20.24">
 <link rel="stylesheet" href="styles/002-block-002.css?v=cp20.24">
 <script src="scripts/game/001-block-001.js?v=cp20.24"></script>
@@ -278,7 +278,7 @@
 <section aria-labelledby="fv42-settings-title" aria-modal="true" id="fv42-settings-panel" role="dialog">
 <header id="fv42-settings-header"><span id="fv42-settings-title">⚙ Πρόσθετες ρυθμίσεις</span><button aria-label="Κλείσιμο" id="fv42-settings-close" type="button">×</button></header>
 <div id="fv42-settings-content">
-<div class="fv42-setting-row"><span><strong>Ενημερώσεις παιχνιδιού</strong><small id="oc-update-status" aria-live="polite">20.58-luxmax2</small></span><button id="oc-update-check" type="button">Έλεγχος</button></div>
+<div class="fv42-setting-row"><span><strong>Ενημερώσεις παιχνιδιού</strong><small id="oc-update-status" aria-live="polite">20.59-luxmax3</small></span><button id="oc-update-check" type="button">Έλεγχος</button></div>
 <div class="fv42-setting-section">Πρόσθετες επιλογές</div>
 <label class="fv42-setting-row" for="fv45-setting-grid"><span><strong>Εμφάνιση πλέγματος (Grid)</strong><small>Εμφάνισε ή κρύψε τις βοηθητικές γραμμές της φάρμας</small></span><input aria-label="Εμφάνιση πλέγματος" id="fv45-setting-grid" type="checkbox"/></label>
 <div class="fv42-setting-section">Creative Mode · Δοκιμές</div>
@@ -291,7 +291,7 @@
 <div class="fv42-setting-actions"><button id="fv42-setting-export" type="button">💾 Εξαγωγή φάρμας</button><button id="fv42-setting-import" type="button">📂 Επαναφορά φάρμας</button></div>
 <small style="color:#756343">Οι επιλογές αυτές είναι πρόσθετες και δεν αλλάζουν την εμφάνιση ή τους μηχανισμούς του FarmVille. Φύλαξε το αρχείο JSON στα Αρχεία του iPhone.</small>
 <div class="fv42-setting-section">Πληροφορίες</div>
-<div class="fv42-setting-row"><span><strong>Only Crops · 20.58-luxmax2</strong><small>Βασικό gameplay και κλασικά εργαλεία εκτός ρυθμίσεων</small></span></div>
+<div class="fv42-setting-row"><span><strong>Only Crops · 20.59-luxmax3</strong><small>Βασικό gameplay και κλασικά εργαλεία εκτός ρυθμίσεων</small></span></div>
 <div aria-live="polite" id="fv42-settings-feedback" role="status">Έτοιμο.</div>
 </div>
 </section>
@@ -403,5 +403,23 @@ html.mode-farm #characterOpen{background:transparent url('Assets/avatar.png') ce
 html.mode-farm #characterOpen{position:fixed!important;left:8px!important;right:auto!important;top:calc(env(safe-area-inset-top) + 140px)!important;width:64px!important;height:52px!important;padding:0!important}
 html.mode-farm #fv42-settings-button{top:calc(env(safe-area-inset-top) + 140px)!important;right:8px!important;width:42px!important;height:42px!important}
 html.mode-farm .controls{top:calc(env(safe-area-inset-top) + 190px)!important;right:8px!important;bottom:auto!important}
+</style>
+<style id="oc-luxmax-fit">
+html.mode-farm #fv90-nostalgia-hud :is(.fv90-coin,.fv90-cash,.fv90-xp,.fv90-name){height:auto!important;background-size:contain!important}
+html.mode-farm #fv90-nostalgia-hud .fv90-coin{aspect-ratio:523/139}
+html.mode-farm #fv90-nostalgia-hud .fv90-cash{aspect-ratio:465/140}
+html.mode-farm #fv90-nostalgia-hud .fv90-xp{aspect-ratio:767/172}
+html.mode-farm #fv90-nostalgia-hud .fv90-name{aspect-ratio:571/210}
+html.mode-farm #fv90-nostalgia-hud .fv90-name-text{position:absolute!important;inset:30% 8% 20% 27%!important;display:flex!important;align-items:center!important;justify-content:center!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;transform:none!important;white-space:nowrap!important;overflow:hidden!important;font-size:clamp(9px,2.7vw,15px)!important}
+html.mode-farm #fv90-nostalgia-hud .fv90-value{background:transparent!important;border:0!important;box-shadow:none!important}
+html.mode-farm #fv90-nostalgia-hud .fv110-add{opacity:0!important;right:0!important;width:22%!important;height:100%!important;top:0!important;transform:none!important}
+html.mode-farm #fv90-nostalgia-hud .fv90-xp-level{background:transparent!important;border:0!important;box-shadow:none!important;position:absolute!important;inset:0 auto 0 0!important;width:19%!important;display:grid!important;place-items:center!important;transform:none!important}
+html.mode-farm #fv90-nostalgia-hud .fv90-xp-track{position:absolute!important;inset:30% 8% 25% 24%!important;width:auto!important;height:auto!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:hidden!important;transform:none!important}
+html.mode-farm #fv90-nostalgia-hud .fv90-xp-label{background:transparent!important;border:0!important;box-shadow:none!important}
+html.mode-farm .classic-tools{background:linear-gradient(110deg,#b87936,#8c4c20)!important;border:3px solid #6d3c18!important;border-radius:14px!important;padding:5px!important;gap:3px!important}
+html.mode-farm .classic-tools .fv38-tool-slot{padding:0!important;overflow:visible!important}
+html.mode-farm .classic-tools :is(#fvMulti,#fvPlow,#fvRecycle,#fv39Ribbons,#fvMarket,#fvGifts){background-size:contain!important;width:100%!important;height:100%!important;transform:none!important;margin:0!important}
+html.mode-farm .classic-tools .fv38-arrow{background:transparent!important;color:transparent!important;box-shadow:none!important;border:0!important;right:0!important;bottom:0!important;width:30%!important;height:35%!important}
+html.mode-farm .controls :is(#zoomIn,#zoomOut,#recenter){width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;overflow:visible!important;clip-path:none!important;transform:none!important}
 </style>
 </body></html>
