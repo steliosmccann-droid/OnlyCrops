@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 
 <html class="mode-farm" lang="el"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" name="viewport"/><meta content="#a6cd79" name="theme-color"/><title>Only Crops · Game Maker Checkpoint 20.37</title>
+<meta name="oc-build" content="20.54-update1">
 <link rel="stylesheet" href="styles/001-block-001.css?v=cp20.24">
 <link rel="stylesheet" href="styles/002-block-002.css?v=cp20.24">
 <script src="scripts/game/001-block-001.js?v=cp20.24"></script>
@@ -277,6 +278,7 @@
 <section aria-labelledby="fv42-settings-title" aria-modal="true" id="fv42-settings-panel" role="dialog">
 <header id="fv42-settings-header"><span id="fv42-settings-title">⚙ Πρόσθετες ρυθμίσεις</span><button aria-label="Κλείσιμο" id="fv42-settings-close" type="button">×</button></header>
 <div id="fv42-settings-content">
+<div class="fv42-setting-row"><span><strong>Ενημερώσεις παιχνιδιού</strong><small id="oc-update-status" aria-live="polite">20.54-update1</small></span><button id="oc-update-check" type="button">Έλεγχος</button></div>
 <div class="fv42-setting-section">Πρόσθετες επιλογές</div>
 <label class="fv42-setting-row" for="fv45-setting-grid"><span><strong>Εμφάνιση πλέγματος (Grid)</strong><small>Εμφάνισε ή κρύψε τις βοηθητικές γραμμές της φάρμας</small></span><input aria-label="Εμφάνιση πλέγματος" id="fv45-setting-grid" type="checkbox"/></label>
 <div class="fv42-setting-section">Creative Mode · Δοκιμές</div>
@@ -289,7 +291,7 @@
 <div class="fv42-setting-actions"><button id="fv42-setting-export" type="button">💾 Εξαγωγή φάρμας</button><button id="fv42-setting-import" type="button">📂 Επαναφορά φάρμας</button></div>
 <small style="color:#756343">Οι επιλογές αυτές είναι πρόσθετες και δεν αλλάζουν την εμφάνιση ή τους μηχανισμούς του FarmVille. Φύλαξε το αρχείο JSON στα Αρχεία του iPhone.</small>
 <div class="fv42-setting-section">Πληροφορίες</div>
-<div class="fv42-setting-row"><span><strong>FarmVille3026 · V63 (Creative Settings)</strong><small>Βασικό gameplay και κλασικά εργαλεία εκτός ρυθμίσεων</small></span></div>
+<div class="fv42-setting-row"><span><strong>Only Crops · 20.54-update1</strong><small>Βασικό gameplay και κλασικά εργαλεία εκτός ρυθμίσεων</small></span></div>
 <div aria-live="polite" id="fv42-settings-feedback" role="status">Έτοιμο.</div>
 </div>
 </section>
@@ -343,4 +345,34 @@
 <script src="scripts/editor/050-oc216-simple-sprites.js?v=cp20.37" id="oc216-simple-sprites-js"></script>
 <script src="scripts/editor/051-oc217-animal-animations.js?v=cp20.29" id="oc217-animal-animation-js"></script>
 <script src="scripts/game/035-oc218-animal-motion-runtime.js?v=cp20.30" id="oc218-animal-motion-runtime"></script>
+<script>
+(()=>{'use strict';
+ const build=document.querySelector('meta[name="oc-build"]').content;
+ let busy=false,last=0;
+ const status=t=>{const el=document.getElementById('oc-update-status');if(el)el.textContent=t;};
+ async function check(manual=false){
+  if(busy||(!manual&&Date.now()-last<15000))return;
+  busy=true;last=Date.now();status('Έλεγχος έκδοσης…');
+  try{
+   const url=new URL('./index.html',location.href);url.searchParams.set('_oc_check',Date.now());
+   const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);
+   const doc=new DOMParser().parseFromString(await response.text(),'text/html');
+   const remote=doc.querySelector('meta[name="oc-build"]')?.content;
+   if(!remote)throw Error('Missing build');
+   if(remote===build){status('Ενημερωμένο · '+build);return;}
+   status('Νέα έκδοση διαθέσιμη · '+remote);
+   const target=new URL(location.href);
+   if(target.searchParams.get('_oc_build')===remote&&!manual){status('Ανανέωση σε αναμονή · πάτησε Έλεγχος');return;}
+   target.searchParams.set('_oc_build',remote);target.searchParams.set('_oc_reload',Date.now());
+   if(manual||confirm('Νέα έκδοση Only Crops. Ανανέωση τώρα;'))location.replace(target.href);
+  }catch(e){status('Εκτός σύνδεσης ή μη διαθέσιμος έλεγχος · '+build);}
+  finally{busy=false;}
+ }
+ document.getElementById('oc-update-check')?.addEventListener('click',()=>check(true));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
+ window.addEventListener('pageshow',()=>check());
+ window.addEventListener('online',()=>check());
+ check();
+})();
+</script>
 </body></html>
