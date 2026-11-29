@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "draft_partial",
-  "notes": "XP from current game; crop unlocks imported from existing archive, not independently verified. Missing categories are unknown, not empty. Market metadata imported from V32_MARKET_META; duplicate keys use runtime last value, conflicts flagged. Categories assigned by item ID; not independently verified.",
+  "notes": "XP from current game; crop unlocks imported from existing archive, not independently verified. Missing categories are unknown, not empty. Market metadata imported from V32_MARKET_META; duplicate keys use runtime last value, conflicts flagged. Categories assigned by item ID; not independently verified. Historical unlock records are separate from active market entries; November 2009 availability is not assumed to apply to all later versions.",
   "levels": [
     {
       "level": 1,
@@ -1901,6 +1901,274 @@
         1,
         10
       ]
+    }
+  ],
+  "historicalUnlocks": [
+    {
+      "level": 2,
+      "name": "Plum Tree",
+      "category": "tree",
+      "channel": "market",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented"
+    },
+    {
+      "level": 2,
+      "name": "Plum Tree",
+      "category": "tree",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 3,
+      "name": "Fig Tree",
+      "category": "tree",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 4,
+      "name": "Peach Tree",
+      "category": "tree",
+      "channel": "market",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented"
+    },
+    {
+      "level": 4,
+      "name": "Peach Tree",
+      "category": "tree",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 4,
+      "name": "Chicken",
+      "category": "animal",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 5,
+      "name": "Avocado Tree",
+      "category": "tree",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 6,
+      "name": "Horse Topiary",
+      "category": "decoration",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 7,
+      "name": "Lemon Tree",
+      "category": "tree",
+      "channel": "market",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented"
+    },
+    {
+      "level": 7,
+      "name": "Lemon Tree",
+      "category": "tree",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 7,
+      "name": "Sheep",
+      "category": "animal",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 8,
+      "name": "Apricot Tree",
+      "category": "tree",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 10,
+      "name": "Lime Tree",
+      "category": "tree",
+      "channel": "market",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented"
+    },
+    {
+      "level": 10,
+      "name": "Lime Tree",
+      "category": "tree",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 10,
+      "name": "Pig",
+      "category": "animal",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 10,
+      "name": "Bird Bath",
+      "category": "decoration",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 11,
+      "name": "Grapefruit Tree",
+      "category": "tree",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 12,
+      "name": "Rabbit",
+      "category": "animal",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 13,
+      "name": "Goat Topiary",
+      "category": "decoration",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 14,
+      "name": "Banana Tree",
+      "category": "tree",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 15,
+      "name": "Duck",
+      "category": "animal",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 17,
+      "name": "Passion Fruit",
+      "category": "tree",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 18,
+      "name": "Goat",
+      "category": "animal",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 19,
+      "name": "Bunny Topiary",
+      "category": "decoration",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 20,
+      "name": "Date Tree",
+      "category": "tree",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 21,
+      "name": "Horse",
+      "category": "animal",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
+    },
+    {
+      "level": 23,
+      "name": "Pomegranate",
+      "category": "tree",
+      "channel": "gift",
+      "era": "2009-11-17",
+      "source": "https://www.unigamesity.com/farmville-level-list-and-unlockables/",
+      "status": "historical_documented",
+      "requirementAppliesTo": "sender"
     }
   ]
 }
