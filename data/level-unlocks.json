@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "draft_partial",
-  "notes": "XP from current game; crop unlocks imported from existing archive, not independently verified. Missing categories are unknown, not empty.",
+  "notes": "XP from current game; crop unlocks imported from existing archive, not independently verified. Missing categories are unknown, not empty. Market metadata imported from V32_MARKET_META; duplicate keys use runtime last value, conflicts flagged. Categories assigned by item ID; not independently verified.",
   "levels": [
     {
       "level": 1,
@@ -118,6 +118,76 @@
           "category": "crop",
           "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "cow",
+          "level": 1,
+          "category": "animal",
+          "source": "https://farmville.fandom.com/wiki/Cow",
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "cherry",
+          "level": 1,
+          "category": "tree",
+          "source": "https://onthefarm.fandom.com/wiki/Trees",
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "apple",
+          "level": 1,
+          "category": "tree",
+          "source": "https://onthefarm.fandom.com/wiki/Trees",
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "orange",
+          "level": 1,
+          "category": "tree",
+          "source": "https://onthefarm.fandom.com/wiki/Trees",
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "red-barn",
+          "level": 1,
+          "category": "building",
+          "source": null,
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "country-flags",
+          "level": 1,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "farmville-flag",
+          "level": 1,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "zynga-flag",
+          "level": 1,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "blue-hay",
+          "level": 1,
+          "category": "decoration",
+          "source": "https://onthefarm.fandom.com/wiki/Decorations",
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "red-hay",
+          "level": 1,
+          "category": "decoration",
+          "source": "https://onthefarm.fandom.com/wiki/Decorations",
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -125,13 +195,43 @@
     {
       "level": 2,
       "xp": 15,
-      "unlocks": [],
+      "unlocks": [
+        {
+          "id": "hay",
+          "level": 2,
+          "category": "decoration",
+          "source": "https://farmville.fandom.com/wiki/Hay_Bale",
+          "status": "existing_market_unverified"
+        }
+      ],
       "coverage": "partial"
     },
     {
       "level": 3,
       "xp": 30,
-      "unlocks": [],
+      "unlocks": [
+        {
+          "id": "pink-hay",
+          "level": 3,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "white-hay",
+          "level": 3,
+          "category": "decoration",
+          "source": "https://farmville.fandom.com/wiki/White_Hay_Bale",
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "barrel",
+          "level": 3,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
+        }
+      ],
       "coverage": "partial"
     },
     {
@@ -165,6 +265,21 @@
           "category": "crop",
           "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "chicken",
+          "level": 4,
+          "note": "Αρχικά δώρο · διατέθηκε και με Coins",
+          "category": "animal",
+          "source": null,
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "crate",
+          "level": 4,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -214,6 +329,13 @@
           "category": "crop",
           "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "stool",
+          "level": 5,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -242,6 +364,20 @@
           "category": "crop",
           "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "mailbox",
+          "level": 6,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "horse-topiary",
+          "level": 6,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -263,6 +399,20 @@
           "category": "crop",
           "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "sheep",
+          "level": 7,
+          "category": "animal",
+          "source": null,
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "churn",
+          "level": 7,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -291,6 +441,20 @@
           "category": "crop",
           "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "tool-shed",
+          "level": 8,
+          "category": "building",
+          "source": null,
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "wood",
+          "level": 8,
+          "category": "decoration",
+          "source": "https://onthefarm.fandom.com/wiki/Decorations",
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -305,6 +469,20 @@
           "category": "crop",
           "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "wagon",
+          "level": 9,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "cow-topiary",
+          "level": 9,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -333,6 +511,43 @@
           "category": "crop",
           "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "pig",
+          "level": 10,
+          "note": "Αρχικά δώρο · ορισμένες περίοδοι με Coins",
+          "category": "animal",
+          "source": "https://farmville.fandom.com/wiki/Pig",
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "picnic",
+          "level": 10,
+          "category": "decoration",
+          "source": "https://onthefarm.fandom.com/wiki/Decorations",
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "wood-fence",
+          "level": 10,
+          "category": "decoration",
+          "source": "https://onthefarm.fandom.com/wiki/Decorations",
+          "status": "existing_market_unverified",
+          "conflict": true
+        },
+        {
+          "id": "bike",
+          "level": 10,
+          "category": "decoration",
+          "source": "https://onthefarm.fandom.com/wiki/Decorations",
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "cart",
+          "level": 10,
+          "category": "decoration",
+          "source": "https://onthefarm.fandom.com/wiki/Decorations",
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -347,6 +562,13 @@
           "category": "crop",
           "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "stone-mailbox",
+          "level": 11,
+          "category": "decoration",
+          "source": "https://onthefarm.fandom.com/wiki/Decorations",
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -375,6 +597,27 @@
           "category": "crop",
           "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "wheel",
+          "level": 12,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "tractor",
+          "level": 12,
+          "category": "vehicle",
+          "source": null,
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "pink-tractor",
+          "level": 12,
+          "category": "vehicle",
+          "source": null,
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -396,6 +639,41 @@
           "category": "crop",
           "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "silo",
+          "level": 13,
+          "category": "building",
+          "source": null,
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "harvester",
+          "level": 13,
+          "category": "vehicle",
+          "source": "https://farmville.fandom.com/wiki/Vehicle",
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "goat-topiary",
+          "level": 13,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "bench",
+          "level": 13,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "pink-fence",
+          "level": 13,
+          "category": "decoration",
+          "source": "https://onthefarm.fandom.com/wiki/Decorations",
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -410,6 +688,27 @@
           "category": "crop",
           "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "blue-fence",
+          "level": 14,
+          "category": "decoration",
+          "source": "https://onthefarm.fandom.com/wiki/Decorations",
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "green-fence",
+          "level": 14,
+          "category": "decoration",
+          "source": "https://onthefarm.fandom.com/wiki/Decorations",
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "seeder",
+          "level": 14,
+          "category": "vehicle",
+          "source": "https://farmville.fandom.com/wiki/Vehicle",
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -452,6 +751,13 @@
           "category": "crop",
           "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "covered-wagon",
+          "level": 15,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -466,6 +772,13 @@
           "category": "crop",
           "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "pig-topiary",
+          "level": 16,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -508,6 +821,14 @@
           "category": "crop",
           "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "hay-wagon",
+          "level": 18,
+          "note": "Διαφορετικές ιστορικές τιμές: 80.000 / 3.000 Coins",
+          "category": "decoration",
+          "source": "https://onthefarm.fandom.com/wiki/Decorations",
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -522,6 +843,27 @@
           "category": "crop",
           "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "hedge",
+          "level": 19,
+          "category": "decoration",
+          "source": "https://onthefarm.fandom.com/wiki/Decorations",
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "bunny-topiary",
+          "level": 19,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "birdhouse",
+          "level": 19,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -543,6 +885,13 @@
           "category": "crop",
           "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "hedge-arch",
+          "level": 20,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -557,6 +906,20 @@
           "category": "crop",
           "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "lawnmower",
+          "level": 21,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "sandbox",
+          "level": 21,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -578,6 +941,34 @@
           "category": "crop",
           "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "windmill",
+          "level": 22,
+          "category": "building",
+          "source": "https://onthefarm.fandom.com/wiki/Level_22",
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "duck-topiary",
+          "level": 22,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "wagon-wheel",
+          "level": 22,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "axe-block",
+          "level": 22,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -606,6 +997,13 @@
           "category": "crop",
           "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "pump",
+          "level": 23,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -641,6 +1039,20 @@
           "category": "crop",
           "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "log-cabin",
+          "level": 24,
+          "category": "building",
+          "source": "https://algoentremanos.com/guia-farmville/farmville-edificios-buildings/",
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "telephone",
+          "level": 24,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -662,6 +1074,27 @@
           "category": "crop",
           "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "elephant-topiary",
+          "level": 25,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "light",
+          "level": 25,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "hedge-gate",
+          "level": 25,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -676,6 +1109,13 @@
           "category": "crop",
           "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "farm-house",
+          "level": 26,
+          "category": "building",
+          "source": "https://algoentremanos.com/guia-farmville/farmville-edificios-buildings/",
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -697,6 +1137,13 @@
           "category": "crop",
           "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "iron-bench",
+          "level": 27,
+          "category": "decoration",
+          "source": null,
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -746,6 +1193,13 @@
           "category": "crop",
           "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "estate",
+          "level": 29,
+          "category": "building",
+          "source": "https://algoentremanos.com/guia-farmville/farmville-edificios-buildings/",
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -795,6 +1249,13 @@
           "category": "crop",
           "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "greenhouse",
+          "level": 30,
+          "category": "building",
+          "source": "https://onthefarm.fandom.com/wiki/Greenhouse",
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -816,6 +1277,20 @@
           "category": "crop",
           "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "combine",
+          "level": 31,
+          "category": "vehicle",
+          "source": "https://farmville.fandom.com/wiki/Vehicle",
+          "status": "existing_market_unverified"
+        },
+        {
+          "id": "classic-lodge",
+          "level": 31,
+          "category": "building",
+          "source": null,
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -850,6 +1325,13 @@
           "category": "crop",
           "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
           "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "villa",
+          "level": 34,
+          "category": "building",
+          "source": "https://farmville.fandom.com/wiki/Experience",
+          "status": "existing_market_unverified"
         }
       ],
       "coverage": "partial"
@@ -1410,6 +1892,15 @@
       "xp": 2400000,
       "unlocks": [],
       "coverage": "partial"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "wood-fence",
+      "levels": [
+        1,
+        10
+      ]
     }
   ]
 }
