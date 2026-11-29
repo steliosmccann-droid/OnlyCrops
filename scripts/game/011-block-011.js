@@ -4,6 +4,7 @@
 window.FarmCrops=(function(){
 'use strict';
 const SEEDS={
+ peanut:{name:'Φιστίκι',icon:'🥜',cost:20,xp:1,reward:78,grow:16*3600000,level:1},
  strawberry:{name:'Φράουλα',icon:'🍓',cost:10,xp:1,reward:35,grow:4*3600000},
  soybean:{name:'Σόγια',icon:'🌱',cost:15,xp:2,reward:63,grow:24*3600000},
  eggplant:{name:'Μελιτζάνα',icon:'🍆',cost:25,xp:2,reward:88,grow:48*3600000},
