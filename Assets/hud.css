@@ -1,0 +1,33 @@
+/* Only Crops LuxMax HUD — load after existing styles */
+html.mode-farm #fv90-nostalgia-hud .fv90-coin{background: url('coins.png') center/100% 100% no-repeat!important;aspect-ratio:445/166!important}
+html.mode-farm #fv90-nostalgia-hud .fv90-cash{background:url('oc_coins.png') center/100% 100% no-repeat!important;aspect-ratio:386/161!important}
+html.mode-farm #fv90-nostalgia-hud .fv90-xp{background:url('xp_frame.png') center/100% 100% no-repeat!important;aspect-ratio:468/164!important}
+html.mode-farm #fv90-nostalgia-hud .fv90-name{background:url('farm_name.png') center/100% 100% no-repeat!important;aspect-ratio:467/151!important}
+html.mode-farm #fv90-nostalgia-hud .fv90-xp-track{inset:35% 9% 31% 31%!important;background:transparent!important;overflow:hidden!important;border-radius:999px!important}
+html.mode-farm #fv90-nostalgia-hud .fv90-xp-fill{background:url('xp_fill.png') center/100% 100% no-repeat!important;height:100%!important;transition:width .25s ease!important}
+html.mode-farm #fv90-nostalgia-hud .fv90-xp-level{inset:15% auto 13% 5%!important;width:24%!important}
+html.mode-farm #fv90-nostalgia-hud .fv90-name-text{inset:30% 15% 23% 15%!important}
+html.mode-farm #fv90-nostalgia-hud .fv90-value{font-variant-numeric:tabular-nums!important}
+html.mode-farm #fv90-nostalgia-hud .fv110-add{opacity:1!important;background:transparent url('add_normal.png') center/contain no-repeat!important;color:transparent!important;font-size:0!important;border:0!important;box-shadow:none!important;right:3%!important;width:19%!important;height:55%!important;top:23%!important}
+html.mode-farm #fv90-nostalgia-hud .fv110-add:active{background-image:url('add_pressed.png')!important}
+body,button,input,select,textarea{font-family:Nunito,system-ui,sans-serif!important;font-weight:800}
+html.mode-farm #zoomIn{background:transparent url("zoom_in_normal.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
+html.mode-farm #zoomIn:hover{background:transparent url("zoom_in_hover.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
+html.mode-farm #zoomIn[aria-pressed="true"]{background:transparent url("zoom_in_selected.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
+html.mode-farm #zoomIn:active{background:transparent url("zoom_in_pressed.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
+html.mode-farm #zoomIn:disabled{background:transparent url("zoom_in_disabled.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
+html.mode-farm #zoomOut{background:transparent url("zoom_out_normal.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
+html.mode-farm #zoomOut:hover{background:transparent url("zoom_out_hover.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
+html.mode-farm #zoomOut[aria-pressed="true"]{background:transparent url("zoom_out_selected.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
+html.mode-farm #zoomOut:active{background:transparent url("zoom_out_pressed.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
+html.mode-farm #zoomOut:disabled{background:transparent url("zoom_out_disabled.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
+html.mode-farm #recenter{background:transparent url("camera_normal.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
+html.mode-farm #recenter:hover{background:transparent url("camera_hover.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
+html.mode-farm #recenter[aria-pressed="true"]{background:transparent url("camera_selected.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
+html.mode-farm #recenter:active{background:transparent url("camera_pressed.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
+html.mode-farm #recenter:disabled{background:transparent url("camera_disabled.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
+html.mode-farm #fv42-settings-button{background:transparent url("settings_normal.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
+html.mode-farm #fv42-settings-button:hover{background:transparent url("settings_hover.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
+html.mode-farm #fv42-settings-button[aria-pressed="true"]{background:transparent url("settings_selected.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
+html.mode-farm #fv42-settings-button:active{background:transparent url("settings_pressed.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
+html.mode-farm #fv42-settings-button:disabled{background:transparent url("settings_disabled.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
