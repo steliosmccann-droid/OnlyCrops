@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html class="mode-farm" lang="el"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" name="viewport"/><meta content="#a6cd79" name="theme-color"/><title>Only Crops · Game Maker Checkpoint 20.37</title>
-<meta name="oc-build" content="20.62-luxmax6">
+<meta name="oc-build" content="20.63-toolbar1">
 <link rel="stylesheet" href="styles/001-block-001.css?v=cp20.24">
 <link rel="stylesheet" href="styles/002-block-002.css?v=cp20.24">
 <script src="scripts/game/001-block-001.js?v=cp20.24"></script>
@@ -278,7 +278,7 @@
 <section aria-labelledby="fv42-settings-title" aria-modal="true" id="fv42-settings-panel" role="dialog">
 <header id="fv42-settings-header"><span id="fv42-settings-title">⚙ Πρόσθετες ρυθμίσεις</span><button aria-label="Κλείσιμο" id="fv42-settings-close" type="button">×</button></header>
 <div id="fv42-settings-content">
-<div class="fv42-setting-row"><span><strong>Ενημερώσεις παιχνιδιού</strong><small id="oc-update-status" aria-live="polite">20.62-luxmax6</small></span><button id="oc-update-check" type="button">Έλεγχος</button></div>
+<div class="fv42-setting-row"><span><strong>Ενημερώσεις παιχνιδιού</strong><small id="oc-update-status" aria-live="polite">20.63-toolbar1</small></span><button id="oc-update-check" type="button">Έλεγχος</button></div>
 <div class="fv42-setting-section">Πρόσθετες επιλογές</div>
 <label class="fv42-setting-row" for="fv45-setting-grid"><span><strong>Εμφάνιση πλέγματος (Grid)</strong><small>Εμφάνισε ή κρύψε τις βοηθητικές γραμμές της φάρμας</small></span><input aria-label="Εμφάνιση πλέγματος" id="fv45-setting-grid" type="checkbox"/></label>
 <div class="fv42-setting-section">Creative Mode · Δοκιμές</div>
@@ -291,7 +291,7 @@
 <div class="fv42-setting-actions"><button id="fv42-setting-export" type="button">💾 Εξαγωγή φάρμας</button><button id="fv42-setting-import" type="button">📂 Επαναφορά φάρμας</button></div>
 <small style="color:#756343">Οι επιλογές αυτές είναι πρόσθετες και δεν αλλάζουν την εμφάνιση ή τους μηχανισμούς του FarmVille. Φύλαξε το αρχείο JSON στα Αρχεία του iPhone.</small>
 <div class="fv42-setting-section">Πληροφορίες</div>
-<div class="fv42-setting-row"><span><strong>Only Crops · 20.62-luxmax6</strong><small>Βασικό gameplay και κλασικά εργαλεία εκτός ρυθμίσεων</small></span></div>
+<div class="fv42-setting-row"><span><strong>Only Crops · 20.63-toolbar1</strong><small>Βασικό gameplay και κλασικά εργαλεία εκτός ρυθμίσεων</small></span></div>
 <div aria-live="polite" id="fv42-settings-feedback" role="status">Έτοιμο.</div>
 </div>
 </section>
@@ -451,5 +451,42 @@ html.mode-farm #gm106-launch{background:transparent url('Assets/game_maker.png')
 html.mode-farm .classic-tools .fv38-multi{background:transparent url('Assets/select.png') center/contain no-repeat!important}
 html.mode-farm .controls #zoomOut{background:transparent url('Assets/zoom_out.png') center/contain no-repeat!important}
 html.mode-farm .controls #zoomOut::after{content:none!important;display:none!important}
+</style>
+<style id="oc-toolbar-states">
+html.mode-farm .classic-tools{background:transparent url('Assets/tray.png') center/100% 100% no-repeat!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;box-sizing:border-box!important;padding:12% 9% 9%!important;padding:14px 12px 10px!important;gap:3px!important}
+html.mode-farm .classic-tools .fv38-tool-slot{position:relative!important;background:none!important;min-width:0!important;min-height:0!important;display:block!important}
+html.mode-farm .classic-tools #fvMulti{opacity:1!important;position:absolute!important;inset:0!important;background:transparent url('Assets/select_normal.png') center/100% 100% no-repeat!important}
+@media(hover:hover){html.mode-farm .classic-tools #fvMulti:hover{background-image:url('Assets/select_hover.png')!important}}
+html.mode-farm .classic-tools #fvMulti:is(.active,.selected,[aria-pressed="true"]),html.mode-farm .classic-tools .fv38-tool-slot:is(.active,.selected) #fvMulti{background-image:url('Assets/select_selected.png')!important}
+html.mode-farm .classic-tools #fvMulti:active{background-image:url('Assets/select_pressed.png')!important}
+html.mode-farm .classic-tools #fvMulti:disabled{background-image:url('Assets/select_disabled.png')!important}
+html.mode-farm .classic-tools #fvPlow{opacity:1!important;position:absolute!important;inset:0!important;background:transparent url('Assets/plow_normal.png') center/100% 100% no-repeat!important}
+@media(hover:hover){html.mode-farm .classic-tools #fvPlow:hover{background-image:url('Assets/plow_hover.png')!important}}
+html.mode-farm .classic-tools #fvPlow:is(.active,.selected,[aria-pressed="true"]),html.mode-farm .classic-tools .fv38-tool-slot:is(.active,.selected) #fvPlow{background-image:url('Assets/plow_selected.png')!important}
+html.mode-farm .classic-tools #fvPlow:active{background-image:url('Assets/plow_pressed.png')!important}
+html.mode-farm .classic-tools #fvPlow:disabled{background-image:url('Assets/plow_disabled.png')!important}
+html.mode-farm .classic-tools #fvRecycle{opacity:1!important;position:absolute!important;inset:0!important;background:transparent url('Assets/recycle_normal.png') center/100% 100% no-repeat!important}
+@media(hover:hover){html.mode-farm .classic-tools #fvRecycle:hover{background-image:url('Assets/recycle_hover.png')!important}}
+html.mode-farm .classic-tools #fvRecycle:is(.active,.selected,[aria-pressed="true"]),html.mode-farm .classic-tools .fv38-tool-slot:is(.active,.selected) #fvRecycle{background-image:url('Assets/recycle_selected.png')!important}
+html.mode-farm .classic-tools #fvRecycle:active{background-image:url('Assets/recycle_pressed.png')!important}
+html.mode-farm .classic-tools #fvRecycle:disabled{background-image:url('Assets/recycle_disabled.png')!important}
+html.mode-farm .classic-tools #fv39Ribbons{opacity:1!important;position:absolute!important;inset:0!important;background:transparent url('Assets/ribbons_normal.png') center/100% 100% no-repeat!important}
+@media(hover:hover){html.mode-farm .classic-tools #fv39Ribbons:hover{background-image:url('Assets/ribbons_hover.png')!important}}
+html.mode-farm .classic-tools #fv39Ribbons:is(.active,.selected,[aria-pressed="true"]),html.mode-farm .classic-tools .fv38-tool-slot:is(.active,.selected) #fv39Ribbons{background-image:url('Assets/ribbons_selected.png')!important}
+html.mode-farm .classic-tools #fv39Ribbons:active{background-image:url('Assets/ribbons_pressed.png')!important}
+html.mode-farm .classic-tools #fv39Ribbons:disabled{background-image:url('Assets/ribbons_disabled.png')!important}
+html.mode-farm .classic-tools #fvMarket{opacity:1!important;position:absolute!important;inset:0!important;background:transparent url('Assets/market_normal.png') center/100% 100% no-repeat!important}
+@media(hover:hover){html.mode-farm .classic-tools #fvMarket:hover{background-image:url('Assets/market_hover.png')!important}}
+html.mode-farm .classic-tools #fvMarket:is(.active,.selected,[aria-pressed="true"]),html.mode-farm .classic-tools .fv38-tool-slot:is(.active,.selected) #fvMarket{background-image:url('Assets/market_selected.png')!important}
+html.mode-farm .classic-tools #fvMarket:active{background-image:url('Assets/market_pressed.png')!important}
+html.mode-farm .classic-tools #fvMarket:disabled{background-image:url('Assets/market_disabled.png')!important}
+html.mode-farm .classic-tools #fvGifts{opacity:1!important;position:absolute!important;inset:0!important;background:transparent url('Assets/gifts_normal.png') center/100% 100% no-repeat!important}
+@media(hover:hover){html.mode-farm .classic-tools #fvGifts:hover{background-image:url('Assets/gifts_hover.png')!important}}
+html.mode-farm .classic-tools #fvGifts:is(.active,.selected,[aria-pressed="true"]),html.mode-farm .classic-tools .fv38-tool-slot:is(.active,.selected) #fvGifts{background-image:url('Assets/gifts_selected.png')!important}
+html.mode-farm .classic-tools #fvGifts:active{background-image:url('Assets/gifts_pressed.png')!important}
+html.mode-farm .classic-tools #fvGifts:disabled{background-image:url('Assets/gifts_disabled.png')!important}
+html.mode-farm .classic-tools .fv38-arrow{opacity:1!important;position:absolute!important;inset:auto 2px 2px auto!important;width:24%!important;height:30%!important;background:transparent url('Assets/arrow_normal.png') center/contain no-repeat!important;z-index:3!important}
+html.mode-farm .classic-tools .fv38-arrow:active{background-image:url('Assets/arrow_pressed.png')!important}
+html.mode-farm .classic-tools .fv38-multi{grid-area:1/1!important}html.mode-farm .classic-tools .fv38-plow{grid-area:1/2!important}html.mode-farm .classic-tools .fv38-recycle{grid-area:1/3!important}html.mode-farm .classic-tools .fv39-ribbons{grid-area:2/1!important}html.mode-farm .classic-tools .fv38-market{grid-area:2/2!important}html.mode-farm .classic-tools .fv38-gifts{grid-area:2/3!important}
 </style>
 </body></html>
