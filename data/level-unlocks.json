@@ -1,0 +1,1415 @@
+{
+  "schemaVersion": 1,
+  "status": "draft_partial",
+  "notes": "XP from current game; crop unlocks imported from existing archive, not independently verified. Missing categories are unknown, not empty.",
+  "levels": [
+    {
+      "level": 1,
+      "xp": 0,
+      "unlocks": [
+        {
+          "id": "forget_me_not",
+          "name": "Forget-Me-Not",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "peanut",
+          "name": "Peanut",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "super_pumpkin",
+          "name": "Super Pumpkin",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "black_rose",
+          "name": "Black Rose",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "organic_blueberries",
+          "name": "Organic Blueberries",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "goji_berry",
+          "name": "Goji Berry",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "pink_carnation",
+          "name": "Pink Carnation",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "white_pumpkin",
+          "name": "White Pumpkin",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "sweet_corn",
+          "name": "Sweet Corn",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "sweet_yams",
+          "name": "Sweet Yams",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "sweet_potato",
+          "name": "Sweet Potato",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "super_berries",
+          "name": "Super Berries",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "white_corn",
+          "name": "White Corn",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "yellow_roses",
+          "name": "Yellow Roses",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "white_pumpkins",
+          "name": "White Pumpkins",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "sweet_beets",
+          "name": "Sweet Beets",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 2,
+      "xp": 15,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 3,
+      "xp": 30,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 4,
+      "xp": 70,
+      "unlocks": [
+        {
+          "id": "lilac",
+          "name": "Lilac",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "squash",
+          "name": "Squash",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "tomatillo",
+          "name": "Tomatillo",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "tomatillos",
+          "name": "Tomatillos",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 5,
+      "xp": 140,
+      "unlocks": [
+        {
+          "id": "pumpkin",
+          "name": "Pumpkin",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "candy_corn",
+          "name": "Candy Corn",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "cupcakes",
+          "name": "Cupcakes",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "poinsettia",
+          "name": "Poinsettia",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "yellow_lentils",
+          "name": "Yellow Lentils",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "shamrock",
+          "name": "Shamrock",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 6,
+      "xp": 250,
+      "unlocks": [
+        {
+          "id": "amaranth",
+          "name": "Amaranth",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "artichoke",
+          "name": "Artichoke",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "swiss_chard",
+          "name": "Swiss Chard",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 7,
+      "xp": 400,
+      "unlocks": [
+        {
+          "id": "flamingo_flower",
+          "name": "Flamingo Flower",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "rice",
+          "name": "Rice",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 8,
+      "xp": 600,
+      "unlocks": [
+        {
+          "id": "daffodil",
+          "name": "Daffodil",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "raspberry",
+          "name": "Raspberry",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "red_clover",
+          "name": "Red Clover",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 9,
+      "xp": 850,
+      "unlocks": [
+        {
+          "id": "cotton",
+          "name": "Cotton",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 10,
+      "xp": 1150,
+      "unlocks": [
+        {
+          "id": "bamboo",
+          "name": "Bamboo",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "cranberry",
+          "name": "Cranberry",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "white_rose",
+          "name": "White Rose",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 11,
+      "xp": 1500,
+      "unlocks": [
+        {
+          "id": "bell_pepper",
+          "name": "Bell Pepper",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 12,
+      "xp": 1900,
+      "unlocks": [
+        {
+          "id": "pepper",
+          "name": "Pepper",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "pinto_beans",
+          "name": "Pinto Beans",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "sugar_beets",
+          "name": "Sugar Beets",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 13,
+      "xp": 2400,
+      "unlocks": [
+        {
+          "id": "morning_glory",
+          "name": "Morning Glory",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "nopales",
+          "name": "Nopales",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 14,
+      "xp": 3000,
+      "unlocks": [
+        {
+          "id": "aloe_vera",
+          "name": "Aloe Vera",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 15,
+      "xp": 3700,
+      "unlocks": [
+        {
+          "id": "pineapple",
+          "name": "Pineapple",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "red_tulip",
+          "name": "Red Tulip",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "lady_slipper",
+          "name": "Lady Slipper",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "daikon",
+          "name": "Daikon",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "green_hellebores",
+          "name": "Green Hellebores",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 16,
+      "xp": 4500,
+      "unlocks": [
+        {
+          "id": "pattypan_squash",
+          "name": "Pattypan Squash",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 17,
+      "xp": 5400,
+      "unlocks": [
+        {
+          "id": "blueberry",
+          "name": "Blueberry",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "lupine",
+          "name": "Lupine",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 18,
+      "xp": 6400,
+      "unlocks": [
+        {
+          "id": "watermelon",
+          "name": "Watermelon",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "white_roses",
+          "name": "White Roses",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 19,
+      "xp": 7500,
+      "unlocks": [
+        {
+          "id": "grape",
+          "name": "Grape",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 20,
+      "xp": 8700,
+      "unlocks": [
+        {
+          "id": "pink_rose",
+          "name": "Pink Rose",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "tomato",
+          "name": "Tomato",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 21,
+      "xp": 10000,
+      "unlocks": [
+        {
+          "id": "potato",
+          "name": "Potato",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 22,
+      "xp": 11500,
+      "unlocks": [
+        {
+          "id": "carrot",
+          "name": "Carrot",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "forbidden_rice",
+          "name": "Forbidden Rice",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 23,
+      "xp": 13500,
+      "unlocks": [
+        {
+          "id": "coffee",
+          "name": "Coffee",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "pink_hibiscus",
+          "name": "Pink Hibiscus",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "triticale",
+          "name": "Triticale",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 24,
+      "xp": 16000,
+      "unlocks": [
+        {
+          "id": "corn",
+          "name": "Corn",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/Corn",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "posole_corn",
+          "name": "Posole Corn",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "dog_rose",
+          "name": "Dog Rose",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "rappi",
+          "name": "Rappi",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 25,
+      "xp": 19000,
+      "unlocks": [
+        {
+          "id": "golden_poppy",
+          "name": "Golden Poppy",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "sunflower",
+          "name": "Sunflower",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 26,
+      "xp": 22500,
+      "unlocks": [
+        {
+          "id": "ghost_chili",
+          "name": "Ghost Chili",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 27,
+      "xp": 26500,
+      "unlocks": [
+        {
+          "id": "cabbage",
+          "name": "Cabbage",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "agave",
+          "name": "Agave",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 28,
+      "xp": 31000,
+      "unlocks": [
+        {
+          "id": "green_tea",
+          "name": "Green Tea",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 29,
+      "xp": 36000,
+      "unlocks": [
+        {
+          "id": "blackberry",
+          "name": "Blackberry",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "white_grape",
+          "name": "White Grape",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "alpine_rose",
+          "name": "Alpine Rose",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "alpine_roses",
+          "name": "Alpine Roses",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 30,
+      "xp": 42000,
+      "unlocks": [
+        {
+          "id": "lavender",
+          "name": "Lavender",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "red_wheat",
+          "name": "Red Wheat",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "lotus",
+          "name": "Lotus",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "green_rose",
+          "name": "Green Rose",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "nachos",
+          "name": "Nachos",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "green_roses",
+          "name": "Green Roses",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 31,
+      "xp": 49000,
+      "unlocks": [
+        {
+          "id": "sugar_cane",
+          "name": "Sugar Cane",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "daylilies",
+          "name": "Daylilies",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 32,
+      "xp": 57000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 33,
+      "xp": 65000,
+      "unlocks": [
+        {
+          "id": "yellow_melon",
+          "name": "Yellow Melon",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 34,
+      "xp": 74000,
+      "unlocks": [
+        {
+          "id": "onion",
+          "name": "Onion",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 35,
+      "xp": 83000,
+      "unlocks": [
+        {
+          "id": "broccoli",
+          "name": "Broccoli",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "lily",
+          "name": "Lily",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "fire_ice_roses",
+          "name": "Fire & Ice Roses",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 36,
+      "xp": 93000,
+      "unlocks": [
+        {
+          "id": "acorn_squash",
+          "name": "Acorn Squash",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 37,
+      "xp": 103000,
+      "unlocks": [
+        {
+          "id": "asparagus",
+          "name": "Asparagus",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 38,
+      "xp": 113000,
+      "unlocks": [
+        {
+          "id": "purple_poppy",
+          "name": "Purple Poppy",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 39,
+      "xp": 123000,
+      "unlocks": [
+        {
+          "id": "hollyhocks",
+          "name": "Hollyhocks",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 40,
+      "xp": 133000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 41,
+      "xp": 143000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 42,
+      "xp": 153000,
+      "unlocks": [
+        {
+          "id": "ginger",
+          "name": "Ginger",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        },
+        {
+          "id": "wasabi",
+          "name": "Wasabi",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 43,
+      "xp": 163000,
+      "unlocks": [
+        {
+          "id": "cucumber",
+          "name": "Cucumber",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 44,
+      "xp": 173000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 45,
+      "xp": 183000,
+      "unlocks": [
+        {
+          "id": "iris",
+          "name": "Iris",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 46,
+      "xp": 193000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 47,
+      "xp": 203000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 48,
+      "xp": 213000,
+      "unlocks": [
+        {
+          "id": "basil",
+          "name": "Basil",
+          "category": "crop",
+          "source": "https://farmvillehelper.yolasite.com/seed-and-crops.php",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 49,
+      "xp": 223000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 50,
+      "xp": 233000,
+      "unlocks": [
+        {
+          "id": "edelweiss",
+          "name": "Edelweiss",
+          "category": "crop",
+          "source": "https://farmville.fandom.com/wiki/List_of_exclusive_seeds",
+          "status": "existing_catalog_unverified"
+        }
+      ],
+      "coverage": "partial"
+    },
+    {
+      "level": 51,
+      "xp": 243000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 52,
+      "xp": 253000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 53,
+      "xp": 263000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 54,
+      "xp": 273000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 55,
+      "xp": 283000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 56,
+      "xp": 293000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 57,
+      "xp": 303000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 58,
+      "xp": 313000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 59,
+      "xp": 323000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 60,
+      "xp": 333000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 61,
+      "xp": 343000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 62,
+      "xp": 353000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 63,
+      "xp": 363000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 64,
+      "xp": 373000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 65,
+      "xp": 383000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 66,
+      "xp": 393000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 67,
+      "xp": 403000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 68,
+      "xp": 413000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 69,
+      "xp": 423000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 70,
+      "xp": 433000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 71,
+      "xp": 443500,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 72,
+      "xp": 454500,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 73,
+      "xp": 466000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 74,
+      "xp": 478000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 75,
+      "xp": 490500,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 76,
+      "xp": 504000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 77,
+      "xp": 518500,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 78,
+      "xp": 534000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 79,
+      "xp": 550500,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 80,
+      "xp": 568000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 81,
+      "xp": 587000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 82,
+      "xp": 607500,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 83,
+      "xp": 629500,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 84,
+      "xp": 653000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 85,
+      "xp": 678500,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 86,
+      "xp": 706000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 87,
+      "xp": 735500,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 88,
+      "xp": 767000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 89,
+      "xp": 801000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 90,
+      "xp": 837500,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 91,
+      "xp": 876500,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 92,
+      "xp": 918500,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 93,
+      "xp": 963500,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 94,
+      "xp": 1012000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 95,
+      "xp": 1064000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 96,
+      "xp": 1120000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 97,
+      "xp": 1180000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 98,
+      "xp": 1244500,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 99,
+      "xp": 1313500,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 100,
+      "xp": 1387500,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 101,
+      "xp": 1500000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 102,
+      "xp": 1600000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 103,
+      "xp": 1700000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 104,
+      "xp": 1800000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 105,
+      "xp": 1900000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 106,
+      "xp": 2000000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 107,
+      "xp": 2100000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 108,
+      "xp": 2200000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 109,
+      "xp": 2300000,
+      "unlocks": [],
+      "coverage": "partial"
+    },
+    {
+      "level": 110,
+      "xp": 2400000,
+      "unlocks": [],
+      "coverage": "partial"
+    }
+  ]
+}
