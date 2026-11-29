@@ -190,7 +190,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Field Hand",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 2,
@@ -204,7 +206,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Kinderfarmer",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 3,
@@ -232,7 +236,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Amateur Farmer",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 4,
@@ -282,7 +288,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Able Farmer",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 5,
@@ -338,7 +346,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Handy Farmer",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 6,
@@ -380,7 +390,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Nimble Farmer",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 7,
@@ -415,7 +427,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Savvy Farmer",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 8,
@@ -457,7 +471,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Fancy Farmer",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 9,
@@ -485,7 +501,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Sophisticated Farmer",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 10,
@@ -550,7 +568,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Splendid Farmer",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 11,
@@ -571,7 +591,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Farming Magician",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 12,
@@ -620,7 +642,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Farming Wizard",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 13,
@@ -676,7 +700,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Jolly Rancher",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 14,
@@ -711,7 +737,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Produce Professional",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 15,
@@ -760,7 +788,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Professor of Agriculture",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 16,
@@ -781,7 +811,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Hot Shot Farmer",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 17,
@@ -802,7 +834,9 @@
           "status": "existing_catalog_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Super Shoveler",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 18,
@@ -831,7 +865,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Super Grower",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 19,
@@ -866,7 +902,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Professional Plower",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 20,
@@ -894,7 +932,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Green Giant",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 21,
@@ -922,7 +962,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Rockstar Farmer",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 22,
@@ -971,7 +1013,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Barnyard Behemoth",
+      "titleSource": "https://helpinfarmville.fandom.com/wiki/Level"
     },
     {
       "level": 23,
@@ -1006,7 +1050,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 24,
@@ -1055,7 +1101,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 25,
@@ -1097,7 +1145,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 26,
@@ -1118,7 +1168,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 27,
@@ -1146,7 +1198,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 28,
@@ -1160,7 +1214,9 @@
           "status": "existing_catalog_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 29,
@@ -1202,7 +1258,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 30,
@@ -1258,7 +1316,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 31,
@@ -1293,13 +1353,17 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 32,
       "xp": 57000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 33,
@@ -1313,7 +1377,9 @@
           "status": "existing_catalog_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 34,
@@ -1334,7 +1400,9 @@
           "status": "existing_market_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 35,
@@ -1362,7 +1430,9 @@
           "status": "existing_catalog_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 36,
@@ -1376,7 +1446,9 @@
           "status": "existing_catalog_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 37,
@@ -1390,7 +1462,9 @@
           "status": "existing_catalog_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 38,
@@ -1404,7 +1478,9 @@
           "status": "existing_catalog_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 39,
@@ -1418,19 +1494,25 @@
           "status": "existing_catalog_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 40,
       "xp": 133000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 41,
       "xp": 143000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 42,
@@ -1451,7 +1533,9 @@
           "status": "existing_catalog_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 43,
@@ -1465,13 +1549,17 @@
           "status": "existing_catalog_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 44,
       "xp": 173000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 45,
@@ -1485,19 +1573,25 @@
           "status": "existing_catalog_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 46,
       "xp": 193000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 47,
       "xp": 203000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 48,
@@ -1511,13 +1605,17 @@
           "status": "existing_catalog_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 49,
       "xp": 223000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 50,
@@ -1531,367 +1629,489 @@
           "status": "existing_catalog_unverified"
         }
       ],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 51,
       "xp": 243000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 52,
       "xp": 253000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 53,
       "xp": 263000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 54,
       "xp": 273000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 55,
       "xp": 283000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 56,
       "xp": 293000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 57,
       "xp": 303000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 58,
       "xp": 313000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 59,
       "xp": 323000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 60,
       "xp": 333000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 61,
       "xp": 343000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 62,
       "xp": 353000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 63,
       "xp": 363000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 64,
       "xp": 373000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 65,
       "xp": 383000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 66,
       "xp": 393000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 67,
       "xp": 403000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 68,
       "xp": 413000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 69,
       "xp": 423000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 70,
       "xp": 433000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 71,
       "xp": 443500,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 72,
       "xp": 454500,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 73,
       "xp": 466000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 74,
       "xp": 478000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 75,
       "xp": 490500,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 76,
       "xp": 504000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 77,
       "xp": 518500,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 78,
       "xp": 534000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 79,
       "xp": 550500,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 80,
       "xp": 568000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 81,
       "xp": 587000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 82,
       "xp": 607500,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 83,
       "xp": 629500,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 84,
       "xp": 653000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 85,
       "xp": 678500,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 86,
       "xp": 706000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 87,
       "xp": 735500,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 88,
       "xp": 767000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 89,
       "xp": 801000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 90,
       "xp": 837500,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 91,
       "xp": 876500,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 92,
       "xp": 918500,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 93,
       "xp": 963500,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 94,
       "xp": 1012000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 95,
       "xp": 1064000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 96,
       "xp": 1120000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 97,
       "xp": 1180000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 98,
       "xp": 1244500,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 99,
       "xp": 1313500,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": null,
+      "titleSource": null
     },
     {
       "level": 100,
       "xp": 1387500,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Omnipotent Agriculturalist",
+      "titleSource": "https://farmville.fandom.com/wiki/Level_100"
     },
     {
       "level": 101,
       "xp": 1500000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Omnipotent Agriculturalist",
+      "titleSource": "https://farmville.fandom.com/wiki/Level_100"
     },
     {
       "level": 102,
       "xp": 1600000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Omnipotent Agriculturalist",
+      "titleSource": "https://farmville.fandom.com/wiki/Level_100"
     },
     {
       "level": 103,
       "xp": 1700000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Omnipotent Agriculturalist",
+      "titleSource": "https://farmville.fandom.com/wiki/Level_100"
     },
     {
       "level": 104,
       "xp": 1800000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Omnipotent Agriculturalist",
+      "titleSource": "https://farmville.fandom.com/wiki/Level_100"
     },
     {
       "level": 105,
       "xp": 1900000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Omnipotent Agriculturalist",
+      "titleSource": "https://farmville.fandom.com/wiki/Level_100"
     },
     {
       "level": 106,
       "xp": 2000000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Omnipotent Agriculturalist",
+      "titleSource": "https://farmville.fandom.com/wiki/Level_100"
     },
     {
       "level": 107,
       "xp": 2100000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Omnipotent Agriculturalist",
+      "titleSource": "https://farmville.fandom.com/wiki/Level_100"
     },
     {
       "level": 108,
       "xp": 2200000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Omnipotent Agriculturalist",
+      "titleSource": "https://farmville.fandom.com/wiki/Level_100"
     },
     {
       "level": 109,
       "xp": 2300000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Omnipotent Agriculturalist",
+      "titleSource": "https://farmville.fandom.com/wiki/Level_100"
     },
     {
       "level": 110,
       "xp": 2400000,
       "unlocks": [],
-      "coverage": "partial"
+      "coverage": "partial",
+      "title": "Omnipotent Agriculturalist",
+      "titleSource": "https://farmville.fandom.com/wiki/Level_100"
     }
   ],
   "conflicts": [
@@ -2170,5 +2390,47 @@
       "status": "historical_documented",
       "requirementAppliesTo": "sender"
     }
-  ]
+  ],
+  "mechanics": [
+    {
+      "level": 5,
+      "id": "neighbor_fertilizing",
+      "source": "https://helpinfarmville.fandom.com/wiki/Level"
+    },
+    {
+      "level": 10,
+      "id": "crop_mastery",
+      "source": "https://farmville.fandom.com/wiki/Crop_Mastery"
+    },
+    {
+      "level": 20,
+      "id": "co_op_farming",
+      "source": "https://helpinfarmville.fandom.com/wiki/Level"
+    }
+  ],
+  "cropMastery": {
+    "unlockLevel": 10,
+    "retroactive": false,
+    "qualifyingAction": "harvest",
+    "requiresPlantingAfterUnlock": true,
+    "rewards": [
+      {
+        "stars": 1,
+        "xp": 25,
+        "coins": 500
+      },
+      {
+        "stars": 2,
+        "xp": 75,
+        "coins": 1500
+      },
+      {
+        "stars": 3,
+        "xp": 250,
+        "coins": 5000,
+        "sign": true
+      }
+    ],
+    "source": "https://farmville.fandom.com/wiki/Crop_Mastery"
+  }
 }
