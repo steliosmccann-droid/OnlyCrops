@@ -2840,5 +2840,64 @@
       }
     ],
     "coverage": "partial"
+  },
+  "specialUnlocks": [
+    {
+      "name": "Purple Pod Peas",
+      "level": 40,
+      "mastery": {
+        "crop": "Peas",
+        "stars": 3
+      },
+      "status": "pending_source_verification",
+      "sourceCandidate": "https://farmville.fandom.com/wiki/Crop_Mastery"
+    },
+    {
+      "name": "Chardonnay",
+      "level": 45,
+      "mastery": {
+        "crop": "White Grapes",
+        "stars": 3
+      },
+      "status": "pending_source_verification",
+      "sourceCandidate": "https://farmville.fandom.com/wiki/Crop_Mastery"
+    },
+    {
+      "name": "Purple Asparagus",
+      "level": 47,
+      "mastery": {
+        "crop": "Asparagus",
+        "stars": 3
+      },
+      "status": "pending_source_verification",
+      "sourceCandidate": "https://farmville.fandom.com/wiki/Crop_Mastery"
+    },
+    {
+      "name": "Posole Corn",
+      "level": 54,
+      "mastery": {
+        "crop": "Corn",
+        "stars": 3
+      },
+      "status": "pending_source_verification",
+      "sourceCandidate": "https://farmville.fandom.com/wiki/Crop_Mastery"
+    },
+    {
+      "name": "White Roses",
+      "level": 80,
+      "mastery": {
+        "crop": "Pink Roses",
+        "stars": 3
+      },
+      "status": "pending_source_verification",
+      "sourceCandidate": "https://farmville.fandom.com/wiki/Crop_Mastery"
+    }
+  ],
+  "validation": {
+    "xpIncreasing": true,
+    "levelCount": 110,
+    "duplicateIds": [],
+    "invalidMasteryArithmetic": [],
+    "activationReady": false
   }
 }
