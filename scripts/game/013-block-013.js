@@ -499,7 +499,7 @@ let ocGiftCount=0;
 let ocPollinated={};
 function ocPollinationLoad(v){return Object.fromEntries(Object.entries(v||{}).filter(([k,t])=>Object.hasOwn(FarmCrops.SEEDS,k)&&Number.isFinite(t)&&t>Date.now()))}
 window.OCPollination={active(k){return (ocPollinated[k]||0)>Date.now()},until(k){return ocPollinated[k]||0}};
-function ocPollinate(k,f,now){if(!f||!k||window.OCPollination.active(k))return false;const n=Math.max(0,...objects.filter(o=>ocBeeComplete(o)&&o.queenBee).map(o=>o.honeybees||0));if(!n||Math.random()>=0.1*n/200)return false;ocPollinated[k]=now+172800000;return true;}
+function ocPollinate(k,f,now){if(!f||!k||window.OCPollination.active(k))return false;const n=Math.max(0,...objects.filter(o=>ocBeeComplete(o)&&o.queenBee).map(o=>o.honeybees||0));if(!n||Math.random()>=0.05*Math.min(200,n)/200)return false;ocPollinated[k]=now+172800000;return true;}
 
 function ocGiftNormalize(v){return Number.isSafeInteger(v)&&v>=0?v:0}
 window.OCGiftBox={get count(){return ocGiftCount},get creative(){return profileMode==='creative'},use(){return window.OCFertilizeAll()}};
