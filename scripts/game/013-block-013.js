@@ -499,7 +499,11 @@ let ocGiftCount=0;
 let ocPollinated={};
 let ocBushels={};
 const OC_MASTERY_LIMITS=Object.freeze({strawberry:[500,1000,3750],eggplant:[200,400,600],wheat:[500,1000,1500],soybean:[300,600,900],peanut:[275,550,825],squash:[200,400,600],lilac:[450,900,1350],pumpkin:[500,1000,1500],peppermint:[500,1000,1500],spinach:[300,600,900],artichoke:[125,250,375],rice:[400,400,2000],raspberry:[1500,3000,4500],daffodil:[200,400,600],cotton:[150,300,450],cranberry:[450,650,2900],chickpea:[400,800,1200],pepper:[425,850,1275],rhubarb:[480,960,1440],sunflower:[575,1150,1725]});
-window.OCCropMastery={limits(k){return OC_MASTERY_LIMITS[k]?.slice()||null},coverage(){return Object.keys(FarmCrops.SEEDS).map(k=>({seed:k,verified:!!OC_MASTERY_LIMITS[k]}))}};
+let ocMasteryProgress={};
+function ocMasteryLoad(v){return Object.fromEntries(Object.entries(v||{}).filter(([k,n])=>Object.hasOwn(OC_MASTERY_LIMITS,k)&&Number.isSafeInteger(n)&&n>=0))}
+function ocMasteryStars(k){let n=ocMasteryProgress[k]||0,t=0;for(const limit of OC_MASTERY_LIMITS[k]||[]){if(n<limit)break;n-=limit;t++}return t}
+function ocMasteryHarvest(k){if(farmLevel().level<10||!OC_MASTERY_LIMITS[k])return;const cap=OC_MASTERY_LIMITS[k].reduce((a,b)=>a+b,0);ocMasteryProgress[k]=Math.min(cap,(ocMasteryProgress[k]||0)+1)}
+window.OCCropMastery={stars:ocMasteryStars,progress(k){return ocMasteryProgress[k]||0},limits(k){return OC_MASTERY_LIMITS[k]?.slice()||null},coverage(){return Object.keys(FarmCrops.SEEDS).map(k=>({seed:k,verified:!!OC_MASTERY_LIMITS[k]}))}};
 function ocBushelLoad(v){return Object.fromEntries(Object.entries(v||{}).filter(([k,n])=>Object.hasOwn(FarmCrops.SEEDS,k)&&Number.isSafeInteger(n)&&n>0))}
 function ocCollectBushel(k,pollinated,fertilized){const chance=(pollinated?0.2:0.1)+(fertilized?0.1:0);if(!k||Math.random()>=chance)return false;ocBushels[k]=(ocBushels[k]||0)+1;return true}
 window.OCBushels={inventory(){return {...ocBushels}}};
@@ -514,7 +518,7 @@ function save(){
  try{
   replenishCreativeProfile();
   const ribbonAwards=v70GrantNewRewards();
-  const payload=JSON.stringify({version:21,ocGiftCount,ocPollinated,ocBushels,objects,idCounter,coins,xp,cashSpent,storedItems,farmName,animalMastery:v64Mastery,animalRibbonCount:v64RibbonCount,animalRibbonTier:v64RibbonTier,animalNoahTier:v65NoahTier,ribbonStats:v68RibbonStats,ribbonRewardClaims:v70RewardClaims});
+  const payload=JSON.stringify({version:21,ocGiftCount,ocPollinated,ocBushels,ocMasteryProgress,objects,idCounter,coins,xp,cashSpent,storedItems,farmName,animalMastery:v64Mastery,animalRibbonCount:v64RibbonCount,animalRibbonTier:v64RibbonTier,animalNoahTier:v65NoahTier,ribbonStats:v68RibbonStats,ribbonRewardClaims:v70RewardClaims});
   localStorage.setItem(STORAGE,payload);
   if(localStorage.getItem(STORAGE)!==payload)throw Error('Readback mismatch');
   if(farmMode==='farm'){lastFarmSaveOK=true;lastFarmSaveAt=Date.now();lastFarmSaveError='';}
@@ -904,7 +908,7 @@ document.getElementById('fvBarnManualReset').onclick=()=>{barnManualAnswers[farm
 refreshBarnManualChecks();
 
 
-function load(){ocGiftCount=0;ocPollinated={};ocBushels={};v64LoadProgress(null);v68LoadProgress(null);v70LoadRewardClaims(null);try{const current=JSON.parse(localStorage.getItem(STORAGE)||'null');if(current?.version===21&&Array.isArray(current.objects)){ocGiftCount=ocGiftNormalize(current.ocGiftCount);ocPollinated=ocPollinationLoad(current.ocPollinated);ocBushels=ocBushelLoad(current.ocBushels);const res=sanitize(current.objects);objects=res.good;idCounter=objects.length+1;coins=Number.isFinite(current.coins)?Math.max(0,current.coins):1000;xp=Number.isFinite(current.xp)?Math.max(0,current.xp):0;cashSpent=Number.isSafeInteger(current.cashSpent)?Math.max(0,current.cashSpent):0;storedItems=sanitizeStored(current.storedItems);farmName=sanitizeFarmName(current.farmName);v64LoadProgress(current);v68LoadProgress(current);v70LoadRewardClaims(current);return}
+function load(){ocGiftCount=0;ocPollinated={};ocBushels={};ocMasteryProgress={};v64LoadProgress(null);v68LoadProgress(null);v70LoadRewardClaims(null);try{const current=JSON.parse(localStorage.getItem(STORAGE)||'null');if(current?.version===21&&Array.isArray(current.objects)){ocGiftCount=ocGiftNormalize(current.ocGiftCount);ocPollinated=ocPollinationLoad(current.ocPollinated);ocBushels=ocBushelLoad(current.ocBushels);ocMasteryProgress=ocMasteryLoad(current.ocMasteryProgress);const res=sanitize(current.objects);objects=res.good;idCounter=objects.length+1;coins=Number.isFinite(current.coins)?Math.max(0,current.coins):1000;xp=Number.isFinite(current.xp)?Math.max(0,current.xp):0;cashSpent=Number.isSafeInteger(current.cashSpent)?Math.max(0,current.cashSpent):0;storedItems=sanitizeStored(current.storedItems);farmName=sanitizeFarmName(current.farmName);v64LoadProgress(current);v68LoadProgress(current);v70LoadRewardClaims(current);return}
 return; // Creative canvas is isolated from old farm saves.
 const v20=JSON.parse(localStorage.getItem('classic-farm-attempt2-v20')||'null');
 if(v20?.version===20&&Array.isArray(v20.objects)){const res=sanitize(v20.objects);objects=res.good;idCounter=Math.max(Number.isInteger(v20.idCounter)?v20.idCounter:1,...objects.map(o=>o.id+1),1);coins=Number.isFinite(v20.coins)?Math.max(0,v20.coins):1000;xp=Number.isFinite(v20.xp)?Math.max(0,v20.xp):0;if(res.rejected.length)localStorage.setItem(STORAGE+'-rejected-backup',JSON.stringify(res.rejected));save();return}
@@ -1291,7 +1295,7 @@ function executeFarmAction(px,py){if(storagePickId)return placeFromStorage(pick(
  if(!result.ok){show('✕ '+result.reason);return}
  if(tool==='seed'&&plot.crop)plot.crop.ocPollinated=window.OCPollination.active(plot.crop.seed);
  history.push(before);if(history.length>40)history.shift();
- coins=wallet.coins;xp=wallet.xp;const v68CropRewards=tool==='harvest'?v68RecordHarvest('crop',v68CropKind):[];const ocNewSeed=tool==='harvest'&&ocPollinate(v68CropKind,ocWasFertilized,now);if(ocNewSeed)v68CropRewards.push('🐝 Pollinated Seeds · 48h');if(tool==='harvest'&&ocCollectBushel(v68CropKind,ocWasPollinated,ocWasFertilized))v68CropRewards.push('🌾 +1 Bushel · '+(ocBushels[v68CropKind]||0)+' total');save();refreshStatus();dirty=true;
+ coins=wallet.coins;xp=wallet.xp;const v68CropRewards=tool==='harvest'?v68RecordHarvest('crop',v68CropKind):[];const ocNewSeed=tool==='harvest'&&ocPollinate(v68CropKind,ocWasFertilized,now);if(ocNewSeed)v68CropRewards.push('🐝 Pollinated Seeds · 48h');if(tool==='harvest')ocMasteryHarvest(v68CropKind);if(tool==='harvest'&&ocCollectBushel(v68CropKind,ocWasPollinated,ocWasFertilized))v68CropRewards.push('🌾 +1 Bushel · '+(ocBushels[v68CropKind]||0)+' total');save();refreshStatus();dirty=true;
  show((tool==='seed'?`🌱 Σπορά: −${result.cost} 🪙 · +${result.xp} XP`:`🌾 Συγκομιδή: +${result.reward} 🪙${result.xp?' · +'+result.xp+' XP':''}`)+(v68CropRewards.length?' • '+v68CropRewards.join(' • '):''));return;
  }
  if(tool==='plow'){const oldPlot=plotAt(p);if(oldPlot?.crop&&FarmCrops.stage(oldPlot.crop)==='withered'){oldPlot.crop=null;delete oldPlot.fertilized;oldPlot.soil='fallow'}const operation=FarmPlowing.plan({x:p.x,y:p.y,items:objects,coins,grid:gridEngine});if(!operation.ok){label('✕ '+operation.reason,false);show('✕ '+operation.reason);return}snapshot();const state={items:objects,coins,xp,nextId:idCounter};if(!FarmPlowing.apply(state,operation)){history.pop();label('Αποτυχία οργώματος',false);return}coins=state.coins;xp=state.xp;idCounter=state.nextId;save();refreshStatus();label(`✓ Όργωμα: −15 🪙 · +1 XP · ${operation.type==='replow'?'Ξαναόργωμα':'Νέο χωράφι'}`,true);show('−15 🪙   +1 XP');return}
