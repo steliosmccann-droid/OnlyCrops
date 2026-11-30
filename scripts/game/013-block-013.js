@@ -303,6 +303,8 @@ if(o.crop){const d=FarmCrops.SEEDS[o.crop.seed];if(d){const stage=FarmCrops.stag
 return}if(o.kind==='apple'){if(!drawAssetObject('apple',o))tree(o);return}if(o.kind==='hay'){if(!drawAssetObject('hay',o))bale(o);return}if(drawAssetObject(o.kind,o))return; // Other objects shown as footprints until graphics are supplied.
 shape(p,'#b48a57b0','#71502d',1.6);const mid=iso(a.x+a.w/2,a.y+a.h/2),txt=ocBeeComplete(o)?'Beehive':d.name.split(' · ')[0];ctx.fillStyle='#442d1a';ctx.font=`bold ${Math.max(9,Math.min(13,10*zoom))}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt.length>18?txt.slice(0,17)+'…':txt,mid.x,mid.y-3,Math.max(33,(a.w+a.h)*UNITW*zoom*.45));ctx.fillText(`${d.w}×${d.h}`,mid.x,mid.y+9,Math.max(20,(a.w+a.h)*UNITW*zoom*.45))}
 function drawItem(o){
+ if(o.kind.startsWith('mastery-sign:')){const m=iso(o.x+1,o.y+1),z=zoom;ctx.save();ctx.translate(m.x,m.y);ctx.scale(z,z);ctx.fillStyle='#70401d';ctx.fillRect(-3,-25,6,25);ctx.fillStyle='#b97835';ctx.fillRect(-24,-43,48,25);ctx.strokeStyle='#70401d';ctx.lineWidth=2;ctx.strokeRect(-24,-43,48,25);ctx.fillStyle='#ffe16b';ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('★★★',0,-32);ctx.font='10px sans-serif';ctx.fillText(FarmCrops.SEEDS[o.kind.slice(12)]?.icon||'🌱',0,-21);ctx.restore();return;}
+
  if(o.kind==='plot'&&o.fertilized){drawItemBase(o);const d=dims(o),m=iso(o.x+d.w/2,o.y+d.h/2);ctx.save();ctx.fillStyle='#ffe16b';ctx.font=`${Math.max(12,16*zoom)}px sans-serif`;ctx.textAlign='center';ctx.fillText('✦',m.x,m.y-8*zoom);ctx.restore();return}
 
  // Isometric art remains upright. Flip horizontally to suggest facing for sprites
@@ -500,6 +502,10 @@ let ocPollinated={};
 let ocBushels={};
 const OC_MASTERY_LIMITS=Object.freeze({strawberry:[500,1000,3750],eggplant:[200,400,600],wheat:[500,1000,1500],soybean:[300,600,900],peanut:[275,550,825],squash:[200,400,600],lilac:[450,900,1350],pumpkin:[500,1000,1500],peppermint:[500,1000,1500],spinach:[300,600,900],artichoke:[125,250,375],rice:[400,400,2000],raspberry:[1500,3000,4500],daffodil:[200,400,600],cotton:[150,300,450],cranberry:[450,650,2900],chickpea:[400,800,1200],pepper:[425,850,1275],rhubarb:[480,960,1440],sunflower:[575,1150,1725]});
 let ocMasteryProgress={};
+for(const k of Object.keys(OC_MASTERY_LIMITS)){if(!FarmCrops.SEEDS[k])continue;const id='mastery-sign:'+k;defs.set(id,{id,name:FarmCrops.SEEDS[k].name+' Mastery Sign',w:2,h:2,group:'Διακόσμηση'});}
+function ocSignOwned(id){return objects.some(o=>o.kind===id)||storedItems.some(o=>o.kind===id)}
+function ocPlaceSign(id){if(!window.OCCropMastery.signs().some(s=>s.id===id)||ocSignOwned(id))return false;updateTool('place');storagePickId='gift:'+id;show('🏆 Διάλεξε ελεύθερη θέση');return true}
+
 function ocMasteryLoad(v){return Object.fromEntries(Object.entries(v||{}).filter(([k,n])=>Object.hasOwn(OC_MASTERY_LIMITS,k)&&Number.isSafeInteger(n)&&n>=0))}
 function ocMasteryStars(k){if(profileMode==='creative'&&Object.hasOwn(OC_MASTERY_LIMITS,k))return 3;let n=ocMasteryProgress[k]||0,t=0;for(const limit of OC_MASTERY_LIMITS[k]||[]){if(n<limit)break;n-=limit;t++}return t}
 const OC_MASTERY_REWARDS=Object.freeze([{coins:500,xp:25},{coins:1500,xp:75},{coins:5000,xp:250}]);
@@ -513,7 +519,7 @@ window.OCPollination={active(k){return (ocPollinated[k]||0)>Date.now()},until(k)
 function ocPollinate(k,f,now){if(!f||!k||window.OCPollination.active(k))return false;const n=Math.max(0,...objects.filter(o=>ocBeeComplete(o)&&o.queenBee).map(o=>o.honeybees||0));if(!n||Math.random()>=0.05*Math.min(200,n)/200)return false;ocPollinated[k]=now+172800000;return true;}
 
 function ocGiftNormalize(v){return Number.isSafeInteger(v)&&v>=0?v:0}
-window.OCGiftBox={get count(){return ocGiftCount},get creative(){return profileMode==='creative'},use(){return window.OCFertilizeAll()},items(){return [...(ocGiftCount>0?[{id:'fertilize-all',name:'Fertilize All',quantity:ocGiftCount,type:'consumable'}]:[]),...window.OCCropMastery.signs().map(sign=>({...sign,quantity:1,type:'decoration',placeable:false}))]}};
+window.OCGiftBox={get count(){return ocGiftCount},get creative(){return profileMode==='creative'},use(){return window.OCFertilizeAll()},place:ocPlaceSign,items(){return [...(ocGiftCount>0?[{id:'fertilize-all',name:'Fertilize All',quantity:ocGiftCount,type:'consumable'}]:[]),...window.OCCropMastery.signs().filter(sign=>!ocSignOwned(sign.id)).map(sign=>({...sign,quantity:1,type:'decoration',placeable:true}))]}};
 function save(){
  const beforeCoins=coins,beforeXp=xp,beforeClaims={...v70RewardClaims};
  try{
@@ -714,7 +720,7 @@ function storeObject(id){
 }
 function placeFromStorage(p){
  if(!storagePickId)return false;
- const item=storedItems.find(x=>x.id===storagePickId);if(!item){storagePickId=null;show('Το αντικείμενο δεν υπάρχει στην αποθήκη');return true}
+ const gift=storagePickId.startsWith('gift:');const kind=gift?storagePickId.slice(5):null;const item=gift?(window.OCCropMastery.signs().some(s=>s.id===kind)&&!ocSignOwned(kind)?{id:storagePickId,kind,orientation:0}:null):storedItems.find(x=>x.id===storagePickId);if(!item){storagePickId=null;show('Το αντικείμενο δεν υπάρχει στην αποθήκη');return true}
  if(!p){show('Επίλεξε σημείο μέσα στη φάρμα');return true}
  // Respect the saved orientation and the 4×4 plot alignment on return.
  const base=anchor(p,item.kind);if(!base)return true;
