@@ -513,7 +513,7 @@ window.OCPollination={active(k){return (ocPollinated[k]||0)>Date.now()},until(k)
 function ocPollinate(k,f,now){if(!f||!k||window.OCPollination.active(k))return false;const n=Math.max(0,...objects.filter(o=>ocBeeComplete(o)&&o.queenBee).map(o=>o.honeybees||0));if(!n||Math.random()>=0.05*Math.min(200,n)/200)return false;ocPollinated[k]=now+172800000;return true;}
 
 function ocGiftNormalize(v){return Number.isSafeInteger(v)&&v>=0?v:0}
-window.OCGiftBox={get count(){return ocGiftCount},get creative(){return profileMode==='creative'},use(){return window.OCFertilizeAll()}};
+window.OCGiftBox={get count(){return ocGiftCount},get creative(){return profileMode==='creative'},use(){return window.OCFertilizeAll()},items(){return [...(ocGiftCount>0?[{id:'fertilize-all',name:'Fertilize All',quantity:ocGiftCount,type:'consumable'}]:[]),...window.OCCropMastery.signs().map(sign=>({...sign,quantity:1,type:'decoration',placeable:false}))]}};
 function save(){
  const beforeCoins=coins,beforeXp=xp,beforeClaims={...v70RewardClaims};
  try{
