@@ -302,7 +302,9 @@ function drawItemBase(o){const d=dims(o),a=footprint(o),p=polygon(a.x,a.y,a.w,a.
 if(o.crop){const d=FarmCrops.SEEDS[o.crop.seed];if(d){const stage=FarmCrops.stage(o.crop);const progress=Math.min(1,Math.max(0,(Date.now()-o.crop.plantedAt)/d.grow));const mid=iso(a.x+2,a.y+2),z=zoom;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`${Math.max(14,20*z)}px system-ui`;ctx.globalAlpha=stage==='withered'?.45:1;if(stage==='withered'||(stage==='growing'&&progress<.35)){ctx.fillText(stage==='withered'?'🥀':'🌱',mid.x,mid.y-7*z)}else if(!drawAssetCrop(o.crop.seed,mid,stage))ctx.fillText(stage==='growing'&&progress<.65?'🌿':d.icon,mid.x,mid.y-7*z);ctx.globalAlpha=1;}}
 return}if(o.kind==='apple'){if(!drawAssetObject('apple',o))tree(o);return}if(o.kind==='hay'){if(!drawAssetObject('hay',o))bale(o);return}if(drawAssetObject(o.kind,o))return; // Other objects shown as footprints until graphics are supplied.
 shape(p,'#b48a57b0','#71502d',1.6);const mid=iso(a.x+a.w/2,a.y+a.h/2),txt=ocBeeComplete(o)?'Beehive':d.name.split(' · ')[0];ctx.fillStyle='#442d1a';ctx.font=`bold ${Math.max(9,Math.min(13,10*zoom))}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt.length>18?txt.slice(0,17)+'…':txt,mid.x,mid.y-3,Math.max(33,(a.w+a.h)*UNITW*zoom*.45));ctx.fillText(`${d.w}×${d.h}`,mid.x,mid.y+9,Math.max(20,(a.w+a.h)*UNITW*zoom*.45))}
+const ocStallImage=new Image();ocStallImage.onload=()=>{dirty=true};ocStallImage.src='assets/strawberry_market_stall_luxmax.png';
 function drawItem(o){
+ if(o.kind==='strawberry-market-stall'){const a=footprint(o),m=iso(a.x+a.w/2,a.y+a.h/2),front=iso(a.x+a.w,a.y+a.h),w=UNITW*2.5*zoom;if(ocStallImage.complete&&ocStallImage.naturalWidth){const h=w*ocStallImage.naturalHeight/ocStallImage.naturalWidth;ctx.save();ctx.translate(m.x,front.y);if(normalizeOrientation(o.orientation)%2)ctx.scale(-1,1);ctx.drawImage(ocStallImage,-w/2,-h,w,h);ctx.restore();}return;}
  if(o.kind.startsWith('mastery-sign:')){const m=iso(o.x+1,o.y+1),z=zoom*.53,seed=FarmCrops.SEEDS[o.kind.slice('mastery-sign:'.length)];ctx.save();ctx.translate(m.x,m.y);ctx.scale(z,z);ctx.fillStyle='rgba(48,65,20,.22)';ctx.beginPath();ctx.ellipse(0,0,13,4,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#70401d';ctx.fillRect(-3,-27,6,27);ctx.fillStyle='#bd8546';ctx.fillRect(-2,-27,2,25);if(normalizeOrientation(o.orientation)===1)ctx.transform(1,.17,0,1,0,0);else ctx.transform(1,-.17,0,1,0,0);const g=ctx.createLinearGradient(0,-45,0,-16);g.addColorStop(0,'#ffe0a0');g.addColorStop(.45,'#c98b46');g.addColorStop(1,'#98602e');ctx.fillStyle=g;ctx.strokeStyle='#69401f';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(-24,-45,48,29,4);ctx.fill();ctx.stroke();ctx.strokeStyle='#f6cc78';ctx.lineWidth=1.5;ctx.strokeRect(-21,-42,42,23);ctx.textAlign='center';ctx.fillStyle='#fff0a0';ctx.font='bold 11px sans-serif';ctx.fillText('★★★',0,-32);ctx.font='14px sans-serif';ctx.fillText(seed?.icon||'🌱',0,-19);ctx.restore();return;}
 
  if(o.kind==='plot'&&o.fertilized){drawItemBase(o);const d=dims(o),m=iso(o.x+d.w/2,o.y+d.h/2);ctx.save();ctx.fillStyle='#ffe16b';ctx.font=`${Math.max(12,16*zoom)}px sans-serif`;ctx.textAlign='center';ctx.fillText('✦',m.x,m.y-8*zoom);ctx.restore();return}
@@ -504,7 +506,7 @@ const OC_MASTERY_LIMITS=Object.freeze({strawberry:[500,1000,3750],eggplant:[200,
 let ocMasteryProgress={};
 for(const k of Object.keys(OC_MASTERY_LIMITS)){if(!FarmCrops.SEEDS[k])continue;const id='mastery-sign:'+k;defs.set(id,{id,name:FarmCrops.SEEDS[k].name+' Mastery Sign',w:2,h:2,group:'Διακόσμηση'});}
 function ocSignOwned(id){return objects.some(o=>o.kind===id)||storedItems.some(o=>o.kind===id)}
-function ocPlaceSign(id){if(!window.OCCropMastery.signs().some(s=>s.id===id)||ocSignOwned(id))return false;updateTool('place');storagePickId='gift:'+id;show('🏆 Διάλεξε ελεύθερη θέση');return true}
+function ocPlaceSign(id){if(!(window.OCCropMastery.signs().some(s=>s.id===id)||(id==='strawberry-market-stall'&&profileMode==='creative'))||ocSignOwned(id))return false;updateTool('place');storagePickId='gift:'+id;show('🏆 Διάλεξε ελεύθερη θέση');return true}
 
 function ocMasteryLoad(v){return Object.fromEntries(Object.entries(v||{}).filter(([k,n])=>Object.hasOwn(OC_MASTERY_LIMITS,k)&&Number.isSafeInteger(n)&&n>=0))}
 function ocMasteryStars(k){if(profileMode==='creative'&&Object.hasOwn(OC_MASTERY_LIMITS,k))return 3;let n=ocMasteryProgress[k]||0,t=0;for(const limit of OC_MASTERY_LIMITS[k]||[]){if(n<limit)break;n-=limit;t++}return t}
@@ -519,7 +521,8 @@ window.OCPollination={active(k){return (ocPollinated[k]||0)>Date.now()},until(k)
 function ocPollinate(k,f,now){if(!f||!k||window.OCPollination.active(k))return false;const n=Math.max(0,...objects.filter(o=>ocBeeComplete(o)&&o.queenBee).map(o=>o.honeybees||0));if(!n||Math.random()>=0.05*Math.min(200,n)/200)return false;ocPollinated[k]=now+172800000;return true;}
 
 function ocGiftNormalize(v){return Number.isSafeInteger(v)&&v>=0?v:0}
-window.OCGiftBox={get count(){return ocGiftCount},get creative(){return profileMode==='creative'},use(){return window.OCFertilizeAll()},place:ocPlaceSign,items(){return [...(ocGiftCount>0?[{id:'fertilize-all',name:'Fertilize All',quantity:ocGiftCount,type:'consumable'}]:[]),...window.OCCropMastery.signs().filter(sign=>!ocSignOwned(sign.id)).map(sign=>({...sign,quantity:1,type:'decoration',placeable:true}))]}};
+defs.set('strawberry-market-stall',{id:'strawberry-market-stall',name:'Strawberry Market Stall',w:3,h:2,group:'Κτίρια'});
+window.OCGiftBox={get count(){return ocGiftCount},get creative(){return profileMode==='creative'},use(){return window.OCFertilizeAll()},place:ocPlaceSign,items(){return [...(profileMode==='creative'&&!ocSignOwned('strawberry-market-stall')?[{id:'strawberry-market-stall',name:'Strawberry Market Stall (Test)',quantity:1,type:'decoration',placeable:true}]:[]),...(ocGiftCount>0?[{id:'fertilize-all',name:'Fertilize All',quantity:ocGiftCount,type:'consumable'}]:[]),...window.OCCropMastery.signs().filter(sign=>!ocSignOwned(sign.id)).map(sign=>({...sign,quantity:1,type:'decoration',placeable:true}))]}};
 function save(){
  const beforeCoins=coins,beforeXp=xp,beforeClaims={...v70RewardClaims};
  try{
@@ -720,7 +723,7 @@ function storeObject(id){
 }
 function placeFromStorage(p){
  if(!storagePickId)return false;
- const gift=storagePickId.startsWith('gift:');const kind=gift?storagePickId.slice(5):null;const item=gift?(window.OCCropMastery.signs().some(s=>s.id===kind)&&!ocSignOwned(kind)?{id:storagePickId,kind,orientation:0}:null):storedItems.find(x=>x.id===storagePickId);if(!item){storagePickId=null;show('Το αντικείμενο δεν υπάρχει στην αποθήκη');return true}
+ const gift=storagePickId.startsWith('gift:');const kind=gift?storagePickId.slice(5):null;const item=gift?((window.OCCropMastery.signs().some(s=>s.id===kind)||(kind==='strawberry-market-stall'&&profileMode==='creative'))&&!ocSignOwned(kind)?{id:storagePickId,kind,orientation:0}:null):storedItems.find(x=>x.id===storagePickId);if(!item){storagePickId=null;show('Το αντικείμενο δεν υπάρχει στην αποθήκη');return true}
  if(!p){show('Επίλεξε σημείο μέσα στη φάρμα');return true}
  // Respect the saved orientation and the 4×4 plot alignment on return.
  const base=anchor(p,item.kind);if(!base)return true;
