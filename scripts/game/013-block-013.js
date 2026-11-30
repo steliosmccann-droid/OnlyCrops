@@ -6,6 +6,7 @@
 const {ROWS,WIKI_VERIFIED,REVIEW}=window.FarmGridCatalog;
 const defs=new Map(),cv=document.querySelector('#game'),ctx=cv.getContext('2d'),sel=document.querySelector('#catalog'),readout=document.querySelector('#readout'),notice=document.querySelector('#notice'),status=document.querySelector('#status');
 for(const [group,items] of ROWS){const og=document.createElement('optgroup');og.label=group;for(const [id,name,w,h] of items){defs.set(id,{id,name,w,h,group});const op=document.createElement('option');op.value=id;op.textContent=`${name} · ${w}×${h}${REVIEW.has(id)?' ⚠︎ πηγές διαφωνούν':WIKI_VERIFIED.has(id)?' ✓ πηγή':''}`;og.append(op)}sel.append(og)}sel.value='apple';
+defs.set('beehive',{id:'beehive',name:'Beehive Foundation',w:4,h:4,group:'Κτίρια'});{const op=document.createElement('option');op.value='beehive';op.textContent='Beehive Foundation · 4×4';sel.append(op)}
 const N=72,OPEN=48,UNITW=15.5,UNITH=8;
 const ASSET_PLOT_WIDTH=4*UNITW;
 const assetPlotWidth=()=>ASSET_PLOT_WIDTH*zoom;const NORMAL_SAVE_KEY='classic-farm-normal-v36-v1';
@@ -374,7 +375,7 @@ function refreshPlayerHud(){
 const FV_RESALE_RATE=5;
 const FV_CLASSIC_COIN_PRICES=Object.freeze({
  hay:100,apple:325,chicken:400,sheep:700,cow:300,pig:1000,
- 'pink-hay':125, 'tool-shed':14000,'red-barn':40000,
+ beehive:5000,'pink-hay':125, 'tool-shed':14000,'red-barn':40000,
  fence:300,tractor:5000,'pink-tractor':5000,'lucky-tractor':5000,
  silo:20000,
  // V32 additions: historical classic prices (NOT guessed).
@@ -400,7 +401,7 @@ const FV_CLASSIC_COIN_PRICES=Object.freeze({
  'axe-block':500,pump:800,telephone:900,light:1200,'hedge-gate':1600,
  'iron-bench':2500,'shoe-house':100000,'holiday-tree':10,'classic-lodge':800000
 });
-const FV_MARKET_BUY_XP=Object.freeze({hay:5,apple:5,chicken:5,cow:3,sheep:7,pig:10,'pink-hay':5,'tool-shed':140,'red-barn':400,cherry:2,coop:50,greenhouse:1000,windmill:1000,villa:10000,silo:200,bbq:10,bike:5,hedge:6,'green-fence':6,'stone-mailbox':5,'hay-wagon':800,'barrel-wagon':40,pond:50,
+const FV_MARKET_BUY_XP=Object.freeze({beehive:10,hay:5,apple:5,chicken:5,cow:3,sheep:7,pig:10,'pink-hay':5,'tool-shed':140,'red-barn':400,cherry:2,coop:50,greenhouse:1000,windmill:1000,villa:10000,silo:200,bbq:10,bike:5,hedge:6,'green-fence':6,'stone-mailbox':5,'hay-wagon':800,'barrel-wagon':40,pond:50,
  'ticket-booth':40,carnival:120,'wood-fence':5,'black-fence':6,'pink-fence':6,'blue-fence':6,
  'blue-hay':5,'red-hay':5,seeder:300,harvester:300,combine:5000,picnic:10,wood:5});
 let pendingSellId=null;
@@ -411,6 +412,7 @@ function saleBuyInfo(obj){
  return {buy,temporary:false,source:'verified-catalog'};
 }
 function salePrice(obj){
+ if(obj?.kind==='beehive')return obj.marketTest?0:250;
  if(obj?.marketTest)return 0;
  const info=saleBuyInfo(obj);
  if(info)return Math.floor(info.buy*FV_RESALE_RATE/100);
@@ -516,7 +518,7 @@ function save(){
  }
 }
 
-function sanitize(items){const good=[],rejected=[];for(const item of items){if(!item||!defs.has(item.kind)||!Number.isInteger(item.x)||!Number.isInteger(item.y)){rejected.push(item);continue}const orientation=normalizeOrientation(item.orientation);const d=dims({...item,orientation}),a={x:item.x,y:item.y,w:d.w,h:d.h};if(a.x< -1||a.y< -1||a.x+a.w>OPEN+1||a.y+a.h>OPEN+1||(item.kind==='plot'&&(a.x<0||a.y<0||a.x+a.w>OPEN||a.y+a.h>OPEN||a.x%4||a.y%4))||good.some(o=>overlaps(a,footprint(o)))){rejected.push(item);continue}good.push({id:good.length+1,x:a.x,y:a.y,kind:item.kind,...(orientation?{orientation}:{}),...(item.marketTest===true?{marketTest:true}:{}),...(V36_HARVEST[item.kind]&&Number.isFinite(item.harvestReadyAt)&&item.harvestReadyAt>0?{harvestReadyAt:item.harvestReadyAt,harvestCount:Number.isInteger(item.harvestCount)?Math.max(0,item.harvestCount):0}:{}),...(item.kind in STORAGE_BUILDINGS&&Number.isInteger(item.storageLevel)?{storageLevel:Math.max(0,Math.min(2,item.storageLevel))}:{}),...(item.kind==='plot'?{soil:item.soil==='fallow'?'fallow':'ready',...(item.soil!=='fallow'&&item.fertilized===true?{fertilized:true}:{}),...(item.crop&&FarmCrops.SEEDS[item.crop.seed]&&Number.isFinite(item.crop.plantedAt)?{crop:{seed:item.crop.seed,plantedAt:item.crop.plantedAt,...(Number.isFinite(item.crop.witherAt)&&item.crop.witherAt>=item.crop.plantedAt?{witherAt:item.crop.witherAt}:{})}}:{})}:{})})}return {good,rejected}}
+function sanitize(items){const good=[],rejected=[];for(const item of items){if(!item||!defs.has(item.kind)||!Number.isInteger(item.x)||!Number.isInteger(item.y)){rejected.push(item);continue}const orientation=normalizeOrientation(item.orientation);const d=dims({...item,orientation}),a={x:item.x,y:item.y,w:d.w,h:d.h};if(a.x< -1||a.y< -1||a.x+a.w>OPEN+1||a.y+a.h>OPEN+1||(item.kind==='plot'&&(a.x<0||a.y<0||a.x+a.w>OPEN||a.y+a.h>OPEN||a.x%4||a.y%4))||good.some(o=>overlaps(a,footprint(o)))){rejected.push(item);continue}good.push({id:good.length+1,x:a.x,y:a.y,kind:item.kind,...(item.kind==='beehive'?{beeMaterials:Object.fromEntries(['smoker','beeswax','board','nail','brick'].map(k=>[k,Math.max(0,Math.min(10,Number.isInteger(item.beeMaterials?.[k])?item.beeMaterials[k]:k==='smoker'?1:0))]))}:{}),...(orientation?{orientation}:{}),...(item.marketTest===true?{marketTest:true}:{}),...(V36_HARVEST[item.kind]&&Number.isFinite(item.harvestReadyAt)&&item.harvestReadyAt>0?{harvestReadyAt:item.harvestReadyAt,harvestCount:Number.isInteger(item.harvestCount)?Math.max(0,item.harvestCount):0}:{}),...(item.kind in STORAGE_BUILDINGS&&Number.isInteger(item.storageLevel)?{storageLevel:Math.max(0,Math.min(2,item.storageLevel))}:{}),...(item.kind==='plot'?{soil:item.soil==='fallow'?'fallow':'ready',...(item.soil!=='fallow'&&item.fertilized===true?{fertilized:true}:{}),...(item.crop&&FarmCrops.SEEDS[item.crop.seed]&&Number.isFinite(item.crop.plantedAt)?{crop:{seed:item.crop.seed,plantedAt:item.crop.plantedAt,...(Number.isFinite(item.crop.witherAt)&&item.crop.witherAt>=item.crop.plantedAt?{witherAt:item.crop.witherAt}:{})}}:{})}:{})})}return {good,rejected}}
 // V18 Classic Storage: data belongs to current farm's save, not a global Gift Box.
 const STORAGE_BUILDINGS=Object.freeze({
  'red-barn':6,'tool-shed':2,'pink-barn':20,'black-barn':20,'blue-barn':20,
@@ -545,6 +547,7 @@ function barnUpgradeCreative(id){
 const STORAGE_MACHINES=new Set(['tractor','pink-tractor','lucky-tractor','seeder','harvester','combine']);
 const STORAGE_FIXED=new Set(['storage-cellar']);
 function storageEligible(o){
+ if(o?.kind==='beehive')return false;
  if(!o||!defs.has(o.kind)||o.kind==='plot'||o.kind in STORAGE_BUILDINGS||STORAGE_FIXED.has(o.kind)||STORAGE_MACHINES.has(o.kind))return false;
  const group=defs.get(o.kind).group||'';
  return !group.startsWith('Οχήματα');
@@ -1247,7 +1250,7 @@ function executeFarmAction(px,py){if(storagePickId)return placeFromStorage(pick(
 if(tool==='remove'){const o=hit(p);if(!o){label('Δεν υπάρχει αντικείμενο.',false);return}if(!canRemoveStorageBuilding(o)){show('📦 Χρειάζεται πρώτα να αδειάσει η αποθήκη');return}snapshot();objects=objects.filter(x=>x.id!==o.id);save();refreshStatus();label(`Αφαιρέθηκε: ${dims(o).name}`,true);show('Αφαιρέθηκε: '+dims(o).name);return}
 if(tool==='move'&&!movingId){const o=hit(p);if(!o){label('Δεν υπάρχει αντικείμενο για μετακίνηση.',false);return}movingId=o.id;moveOffset={x:p.x-o.x,y:p.y-o.y};window.FarmClassicTools?.syncRotate();label(`Μετακίνηση ${dims(o).name}: ${ROTATABLE_FENCES.has(o.kind)?'↻ Rotate για περιστροφή ή ':''}επίλεξε νέα θέση.`,null);if(ROTATABLE_FENCES.has(o.kind))show('✓ Επιλέχθηκε '+dims(o).name+' '+dims(o).w+'×'+dims(o).h+' · πάτησε ↻ Rotate');return}
 const id=tool==='move'?objects.find(o=>o.id===movingId)?.kind:sel.value,a=id?anchor(p,id,tool==='move'?moveOffset:{x:0,y:0}):null;if(a&&tool==='move'&&movingId){const movingObj=objects.find(o=>o.id===movingId);if(movingObj&&ROTATABLE_FENCES.has(id)){const d=dims({...movingObj,orientation:previewFenceOrientation(movingObj)});a.w=d.w;a.h=d.h}}const reason=validatePlacement(a,id,tool==='move'?movingId:null);
-if(tool==='test'){info(p);return}if(farmMode==='farm'&&tool==='place'){
+if(tool==='place'&&id==='beehive'&&objects.some(o=>o.kind==='beehive')){show('Μόνο μία κυψέλη ανά φάρμα');return}if(tool==='test'){info(p);return}if(farmMode==='farm'&&tool==='place'){
  if(!id||id!==marketSelected||!['coins','cash','test'].includes(marketPendingCurrency)){
   label('Επίλεξε αντικείμενο από το Market.',false);return;
  }
@@ -1261,7 +1264,7 @@ if(tool==='test'){info(p);return}if(farmMode==='farm'&&tool==='place'){
 }if(tool==='place'&&id==='plot'&&false){label('Χρησιμοποίησε όργωμα.',false);return}if(reason){label(`✕ ${reason}`,false);if(tool==='move')show('↻ Μετακίνηση: '+reason+' · διάλεξε ελεύθερο χώρο');return}
 if(tool==='move'){const o=objects.find(o=>o.id===movingId);if(!o){updateTool('test');return}snapshot();const oldX=o.x,oldY=o.y;o.x=a.x;o.y=a.y;if(v60Animal(o))window.OnlyCropsAnimalMotion?.onMove(o.id,a.x-oldX,a.y-oldY);if(pendingFenceRotation?.id===o.id)o.orientation=pendingFenceRotation.orientation;pendingFenceRotation=null;movingId=null;moveOffset={x:0,y:0};window.FarmClassicTools?.syncRotate();label('✓ Επιτυχημένη μετακίνηση / περιστροφή',true);show('✓ Τοποθετήθηκε · '+dims(o).w+'×'+dims(o).h+' mini blocks')}else{
  snapshot();const currency=marketPendingCurrency,amount=marketPendingPrice;
- objects.push({id:idCounter++,kind:id,x:a.x,y:a.y,...(V36_HARVEST[id]?{harvestReadyAt:Date.now()+V36_HARVEST[id].hours*3600000,harvestCount:0}:{}),...(id==='plot'?{soil:'ready'}:{}),
+ objects.push({id:idCounter++,kind:id,x:a.x,y:a.y,...(id==='beehive'?{beeMaterials:{smoker:1,beeswax:0,board:0,nail:0,brick:0}}:{}),...(V36_HARVEST[id]?{harvestReadyAt:Date.now()+V36_HARVEST[id].hours*3600000,harvestCount:0}:{}),...(id==='plot'?{soil:'ready'}:{}),
   ...(farmMode==='farm'&&currency==='test'?{marketTest:true}:{})});
  if(farmMode==='farm'&&tool==='place'){
   if(currency==='coins')coins-=amount;
@@ -2194,7 +2197,7 @@ let marketPendingCurrency=null,marketPendingPrice=null,marketQaSelected=false;
 const V32_GIFT_ONLY=new Set(['rabbit','duck','goat','fig','avocado',
  'plant','blue-gazing-ball','blue-bike','haystack','log-bench','ladder-bucket','barrel-apples','barrel-grapes']);
 const V33_MYSTERY_ONLY=new Set(['green-tool-shed','striped-rest-tent']);
-const V32_MARKET_META=Object.freeze({
+const V32_MARKET_META=Object.freeze({beehive:{level:1,note:'Foundation · 50 construction materials'}, 
  cow:{level:1},chicken:{level:4,note:'Αρχικά δώρο · διατέθηκε και με Coins'},sheep:{level:7},
  pig:{level:10,note:'Αρχικά δώρο · ορισμένες περίοδοι με Coins'},
  'hay-wagon':{level:18,note:'Διαφορετικές ιστορικές τιμές: 80.000 / 3.000 Coins'},
