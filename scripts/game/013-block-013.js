@@ -499,7 +499,7 @@ let ocGiftCount=0;
 let ocPollinated={};
 let ocBushels={};
 function ocBushelLoad(v){return Object.fromEntries(Object.entries(v||{}).filter(([k,n])=>Object.hasOwn(FarmCrops.SEEDS,k)&&Number.isSafeInteger(n)&&n>0))}
-function ocCollectBushel(k,pollinated){if(!k||Math.random()>=(pollinated?0.2:0.1))return false;ocBushels[k]=(ocBushels[k]||0)+1;return true}
+function ocCollectBushel(k,pollinated,fertilized){const chance=(pollinated?0.2:0.1)+(fertilized?0.1:0);if(!k||Math.random()>=chance)return false;ocBushels[k]=(ocBushels[k]||0)+1;return true}
 window.OCBushels={inventory(){return {...ocBushels}}};
 function ocPollinationLoad(v){return Object.fromEntries(Object.entries(v||{}).filter(([k,t])=>Object.hasOwn(FarmCrops.SEEDS,k)&&Number.isFinite(t)&&t>Date.now()))}
 window.OCPollination={active(k){return (ocPollinated[k]||0)>Date.now()},until(k){return ocPollinated[k]||0}};
@@ -1289,7 +1289,7 @@ function executeFarmAction(px,py){if(storagePickId)return placeFromStorage(pick(
  if(!result.ok){show('✕ '+result.reason);return}
  if(tool==='seed'&&plot.crop)plot.crop.ocPollinated=window.OCPollination.active(plot.crop.seed);
  history.push(before);if(history.length>40)history.shift();
- coins=wallet.coins;xp=wallet.xp;const v68CropRewards=tool==='harvest'?v68RecordHarvest('crop',v68CropKind):[];const ocNewSeed=tool==='harvest'&&ocPollinate(v68CropKind,ocWasFertilized,now);if(ocNewSeed)v68CropRewards.push('🐝 Pollinated Seeds · 48h');if(tool==='harvest'&&ocCollectBushel(v68CropKind,ocWasPollinated))v68CropRewards.push('🌾 +1 Bushel · '+(ocBushels[v68CropKind]||0)+' total');save();refreshStatus();dirty=true;
+ coins=wallet.coins;xp=wallet.xp;const v68CropRewards=tool==='harvest'?v68RecordHarvest('crop',v68CropKind):[];const ocNewSeed=tool==='harvest'&&ocPollinate(v68CropKind,ocWasFertilized,now);if(ocNewSeed)v68CropRewards.push('🐝 Pollinated Seeds · 48h');if(tool==='harvest'&&ocCollectBushel(v68CropKind,ocWasPollinated,ocWasFertilized))v68CropRewards.push('🌾 +1 Bushel · '+(ocBushels[v68CropKind]||0)+' total');save();refreshStatus();dirty=true;
  show((tool==='seed'?`🌱 Σπορά: −${result.cost} 🪙 · +${result.xp} XP`:`🌾 Συγκομιδή: +${result.reward} 🪙${result.xp?' · +'+result.xp+' XP':''}`)+(v68CropRewards.length?' • '+v68CropRewards.join(' • '):''));return;
  }
  if(tool==='plow'){const oldPlot=plotAt(p);if(oldPlot?.crop&&FarmCrops.stage(oldPlot.crop)==='withered'){oldPlot.crop=null;delete oldPlot.fertilized;oldPlot.soil='fallow'}const operation=FarmPlowing.plan({x:p.x,y:p.y,items:objects,coins,grid:gridEngine});if(!operation.ok){label('✕ '+operation.reason,false);show('✕ '+operation.reason);return}snapshot();const state={items:objects,coins,xp,nextId:idCounter};if(!FarmPlowing.apply(state,operation)){history.pop();label('Αποτυχία οργώματος',false);return}coins=state.coins;xp=state.xp;idCounter=state.nextId;save();refreshStatus();label(`✓ Όργωμα: −15 🪙 · +1 XP · ${operation.type==='replow'?'Ξαναόργωμα':'Νέο χωράφι'}`,true);show('−15 🪙   +1 XP');return}
