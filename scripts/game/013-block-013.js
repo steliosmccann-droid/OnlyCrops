@@ -2637,6 +2637,7 @@ function updateMarketUI(){
   else if(item.gift){price.textContent='🎁 Διαθέσιμο ως δώρο'}
   else{price.textContent='❔ Τιμή μη επιβεβαιωμένη'}
   info.append(title,price,details);
+  if(item.seed&&!item.archiveOnly){const mastery=document.createElement('small');const limits=OC_MASTERY_LIMITS[item.seedId];const stars=ocMasteryStars(item.seedId);const progress=ocMasteryProgress[item.seedId]||0;mastery.style.cssText='display:block;color:#a66b00;font-weight:700;white-space:normal';if(!limits)mastery.textContent='Mastery: μη διαθέσιμα όρια';else if(farmLevel().level<10)mastery.textContent='🔒 Mastery · Level 10';else{const previous=limits.slice(0,stars).reduce((a,b)=>a+b,0);mastery.textContent='★'.repeat(stars)+'☆'.repeat(3-stars)+' · '+(stars===3?'Mastered':(progress-previous).toLocaleString('el-GR')+' / '+limits[stars].toLocaleString('el-GR'));}info.append(mastery);}
   const source=item.source || V32_SOURCE_LINKS[item.id] ||
    (item.price!==null||item.cash!==null ?
       (item.category==='decorations'?'https://farmvillehelper.yolasite.com/decoration.php':
