@@ -546,6 +546,25 @@ function barnUpgradeCreative(id){
 // Existing V17 inventory entries remain readable/returnable; only NEW storing is restricted.
 const STORAGE_MACHINES=new Set(['tractor','pink-tractor','lucky-tractor','seeder','harvester','combine']);
 const STORAGE_FIXED=new Set(['storage-cellar']);
+function ocBeeConstruction(obj){
+ if(!objects.includes(obj)||obj.kind!=='beehive')return;
+ const keys=['smoker','beeswax','board','nail','brick'],names=['Smoker','Beeswax','Wooden Board','Nail','Brick'];
+ obj.beeMaterials??={smoker:1,beeswax:0,board:0,nail:0,brick:0};
+ document.getElementById('ocBeeConstruction')?.remove();
+ const overlay=document.createElement('div');overlay.id='ocBeeConstruction';overlay.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#0007;display:grid;place-items:center;padding:16px';
+ const panel=document.createElement('div');panel.style.cssText='background:#fff3d5;color:#50351d;border:3px solid #9a642e;border-radius:16px;padding:16px;width:min(100%,380px);max-height:80vh;overflow:auto;box-sizing:border-box';overlay.append(panel);document.body.append(overlay);
+ function render(){
+ const total=keys.reduce((n,k)=>n+obj.beeMaterials[k],0);
+ panel.innerHTML='<h2 style="margin:0 0 8px">🐝 Beehive Construction</h2><b>'+total+'/50 · '+total*2+'%</b><progress style="width:100%" max="50" value="'+total+'"></progress>';
+ function btn(label,fn,disabled=false){const b=document.createElement('button');b.textContent=label;b.disabled=disabled;b.style.cssText='padding:10px;border:1px solid #9a642e;border-radius:8px;background:#ffe0a2;color:#50351d;margin:4px';b.onclick=fn;return b}
+ function add(k,all=false){if(!objects.includes(obj))return overlay.remove();const old={...obj.beeMaterials},oldCash=cashSpent;const cost=all?50-total:1;if(cost<=0||(!all&&old[k]>=10))return;if(profileMode!=='creative'&&availableFarmCash()<cost){show('Δεν έχεις αρκετά Cash');return}if(all)keys.forEach(k=>obj.beeMaterials[k]=10);else obj.beeMaterials[k]++;if(profileMode!=='creative')cashSpent+=cost;if(!save()){obj.beeMaterials=old;cashSpent=oldCash;return}dirty=true;render()}
+ keys.forEach((k,i)=>{const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;justify-content:space-between';const label=document.createElement('span');label.textContent=names[i]+' · '+obj.beeMaterials[k]+'/10';row.append(label,btn(profileMode==='creative'?'+1':'+1 · 1 Cash',()=>add(k),obj.beeMaterials[k]>=10));panel.append(row)});
+ if(total<50)panel.append(btn('Complete Now · '+(profileMode==='creative'?'Free':(50-total)+' Cash'),()=>add(null,true)));
+ else panel.append(document.createTextNode('✓ Construction Complete'));
+ panel.append(btn('Close',()=>overlay.remove()));
+ }
+ render();
+}
 function storageEligible(o){
  if(o?.kind==='beehive')return false;
  if(!o||!defs.has(o.kind)||o.kind==='plot'||o.kind in STORAGE_BUILDINGS||STORAGE_FIXED.has(o.kind)||STORAGE_MACHINES.has(o.kind))return false;
@@ -3069,6 +3088,13 @@ window.__farmGridTest={gridDiagnostics,get items(){return objects.map(o=>({...o}
   contextTarget={id:obj.id,px,py};
   $('fvContextRotate').disabled=!ROTATABLE_FENCES.has(obj.kind);
   $('fvContextStore').disabled=!storageFitsAfterRemoval(obj);
+  $('fvContextStore').style.display=obj.kind==='beehive'?'none':'';
+  let build=$('ocBeeBuild');
+  if(!build){build=document.createElement('button');build.id='ocBeeBuild';build.type='button';$('fvContextStore').before(build)}
+  build.style.display=obj.kind==='beehive'?'':'none';
+  build.textContent='🐝 Build';
+  build.onclick=()=>{close();ocBeeConstruction(obj)};
+
   $('fvContextSell').disabled=salePrice(obj)===null||!canRemoveStorageBuilding(obj);
   $('fvContextSell').textContent=salePrice(obj)===null?'🪙 Sell (χωρίς τιμή)':'🪙 Sell · +'+salePrice(obj).toLocaleString('el-GR');
   $('fvContextTitle').textContent=defs.get(obj.kind)?.name||(obj.kind==='plot'?'Χωράφι':obj.kind);
