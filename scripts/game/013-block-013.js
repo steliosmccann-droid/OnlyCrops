@@ -303,7 +303,7 @@ if(o.crop){const d=FarmCrops.SEEDS[o.crop.seed];if(d){const stage=FarmCrops.stag
 return}if(o.kind==='apple'){if(!drawAssetObject('apple',o))tree(o);return}if(o.kind==='hay'){if(!drawAssetObject('hay',o))bale(o);return}if(drawAssetObject(o.kind,o))return; // Other objects shown as footprints until graphics are supplied.
 shape(p,'#b48a57b0','#71502d',1.6);const mid=iso(a.x+a.w/2,a.y+a.h/2),txt=ocBeeComplete(o)?'Beehive':d.name.split(' · ')[0];ctx.fillStyle='#442d1a';ctx.font=`bold ${Math.max(9,Math.min(13,10*zoom))}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt.length>18?txt.slice(0,17)+'…':txt,mid.x,mid.y-3,Math.max(33,(a.w+a.h)*UNITW*zoom*.45));ctx.fillText(`${d.w}×${d.h}`,mid.x,mid.y+9,Math.max(20,(a.w+a.h)*UNITW*zoom*.45))}
 function drawItem(o){
- if(o.kind.startsWith('mastery-sign:')){const m=iso(o.x+1,o.y+1),z=zoom;ctx.save();ctx.translate(m.x,m.y);ctx.scale(z,z);ctx.fillStyle='#70401d';ctx.fillRect(-3,-25,6,25);ctx.fillStyle='#b97835';ctx.fillRect(-24,-43,48,25);ctx.strokeStyle='#70401d';ctx.lineWidth=2;ctx.strokeRect(-24,-43,48,25);ctx.fillStyle='#ffe16b';ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('★★★',0,-32);ctx.font='10px sans-serif';ctx.fillText(FarmCrops.SEEDS[o.kind.slice(12)]?.icon||'🌱',0,-21);ctx.restore();return;}
+ if(o.kind.startsWith('mastery-sign:')){const m=iso(o.x+1,o.y+1),z=zoom*.53,seed=FarmCrops.SEEDS[o.kind.slice('mastery-sign:'.length)];ctx.save();ctx.translate(m.x,m.y);ctx.scale(z,z);ctx.fillStyle='rgba(48,65,20,.22)';ctx.beginPath();ctx.ellipse(0,0,13,4,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#70401d';ctx.fillRect(-3,-27,6,27);ctx.fillStyle='#bd8546';ctx.fillRect(-2,-27,2,25);if(normalizeOrientation(o.orientation)===1)ctx.transform(1,.17,0,1,0,0);else ctx.transform(1,-.17,0,1,0,0);const g=ctx.createLinearGradient(0,-45,0,-16);g.addColorStop(0,'#ffe0a0');g.addColorStop(.45,'#c98b46');g.addColorStop(1,'#98602e');ctx.fillStyle=g;ctx.strokeStyle='#69401f';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(-24,-45,48,29,4);ctx.fill();ctx.stroke();ctx.strokeStyle='#f6cc78';ctx.lineWidth=1.5;ctx.strokeRect(-21,-42,42,23);ctx.textAlign='center';ctx.fillStyle='#fff0a0';ctx.font='bold 11px sans-serif';ctx.fillText('★★★',0,-32);ctx.font='14px sans-serif';ctx.fillText(seed?.icon||'🌱',0,-19);ctx.restore();return;}
 
  if(o.kind==='plot'&&o.fertilized){drawItemBase(o);const d=dims(o),m=iso(o.x+d.w/2,o.y+d.h/2);ctx.save();ctx.fillStyle='#ffe16b';ctx.font=`${Math.max(12,16*zoom)}px sans-serif`;ctx.textAlign='center';ctx.fillText('✦',m.x,m.y-8*zoom);ctx.restore();return}
 
@@ -731,7 +731,7 @@ function placeFromStorage(p){
   ...(item.orientation?{orientation:item.orientation}:{}),...(item.marketTest?{marketTest:true}:{}),
   ...(item.kind==='plot'?{soil:item.soil==='fallow'?'fallow':'ready',...(storageCropPayload(item)?{crop:storageCropPayload(item)}:{})}:{})});
  storedItems=storedItems.filter(x=>x.id!==item.id);storagePickId=null;save();refreshStatus();refreshStorageUI();dirty=true;
- updateTool(farmMode==='farm'?'multi':'test');show('✓ Το αντικείμενο επέστρεψε στη φάρμα χωρίς κόστος');return true;
+ updateTool(farmMode==='farm'?'multi':'test');show(gift?'✓ Mastery Sign τοποθετήθηκε':'✓ Το αντικείμενο επέστρεψε στη φάρμα χωρίς κόστος');return true;
 }
 
 // V21: storage restoration needs no second, undisclosed tap on the canvas.
