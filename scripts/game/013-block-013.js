@@ -498,6 +498,8 @@ function replenishCreativeProfile(){
 let ocGiftCount=0;
 let ocPollinated={};
 let ocBushels={};
+const OC_MASTERY_LIMITS=Object.freeze({strawberry:[500,1000,3750],eggplant:[200,400,600],wheat:[500,1000,1500],soybean:[300,600,900],peanut:[275,550,825],squash:[200,400,600],lilac:[450,900,1350],pumpkin:[500,1000,1500],peppermint:[500,1000,1500],spinach:[300,600,900],artichoke:[125,250,375],rice:[400,400,2000],raspberry:[1500,3000,4500],daffodil:[200,400,600],cotton:[150,300,450],cranberry:[450,650,2900],chickpea:[400,800,1200],pepper:[425,850,1275],rhubarb:[480,960,1440],sunflower:[575,1150,1725]});
+window.OCCropMastery={limits(k){return OC_MASTERY_LIMITS[k]?.slice()||null},coverage(){return Object.keys(FarmCrops.SEEDS).map(k=>({seed:k,verified:!!OC_MASTERY_LIMITS[k]}))}};
 function ocBushelLoad(v){return Object.fromEntries(Object.entries(v||{}).filter(([k,n])=>Object.hasOwn(FarmCrops.SEEDS,k)&&Number.isSafeInteger(n)&&n>0))}
 function ocCollectBushel(k,pollinated,fertilized){const chance=(pollinated?0.2:0.1)+(fertilized?0.1:0);if(!k||Math.random()>=chance)return false;ocBushels[k]=(ocBushels[k]||0)+1;return true}
 window.OCBushels={inventory(){return {...ocBushels}}};
