@@ -301,7 +301,7 @@ function drawItemBase(o){const d=dims(o),a=footprint(o),p=polygon(a.x,a.y,a.w,a.
  drawPlotSoil(o, p);
 if(o.crop){const d=FarmCrops.SEEDS[o.crop.seed];if(d){const stage=FarmCrops.stage(o.crop);const progress=Math.min(1,Math.max(0,(Date.now()-o.crop.plantedAt)/d.grow));const mid=iso(a.x+2,a.y+2),z=zoom;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`${Math.max(14,20*z)}px system-ui`;ctx.globalAlpha=stage==='withered'?.45:1;if(stage==='withered'||(stage==='growing'&&progress<.35)){ctx.fillText(stage==='withered'?'🥀':'🌱',mid.x,mid.y-7*z)}else if(!drawAssetCrop(o.crop.seed,mid,stage))ctx.fillText(stage==='growing'&&progress<.65?'🌿':d.icon,mid.x,mid.y-7*z);ctx.globalAlpha=1;}}
 return}if(o.kind==='apple'){if(!drawAssetObject('apple',o))tree(o);return}if(o.kind==='hay'){if(!drawAssetObject('hay',o))bale(o);return}if(drawAssetObject(o.kind,o))return; // Other objects shown as footprints until graphics are supplied.
-shape(p,'#b48a57b0','#71502d',1.6);const mid=iso(a.x+a.w/2,a.y+a.h/2),txt=d.name.split(' · ')[0];ctx.fillStyle='#442d1a';ctx.font=`bold ${Math.max(9,Math.min(13,10*zoom))}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt.length>18?txt.slice(0,17)+'…':txt,mid.x,mid.y-3,Math.max(33,(a.w+a.h)*UNITW*zoom*.45));ctx.fillText(`${d.w}×${d.h}`,mid.x,mid.y+9,Math.max(20,(a.w+a.h)*UNITW*zoom*.45))}
+shape(p,'#b48a57b0','#71502d',1.6);const mid=iso(a.x+a.w/2,a.y+a.h/2),txt=ocBeeComplete(o)?'Beehive':d.name.split(' · ')[0];ctx.fillStyle='#442d1a';ctx.font=`bold ${Math.max(9,Math.min(13,10*zoom))}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt.length>18?txt.slice(0,17)+'…':txt,mid.x,mid.y-3,Math.max(33,(a.w+a.h)*UNITW*zoom*.45));ctx.fillText(`${d.w}×${d.h}`,mid.x,mid.y+9,Math.max(20,(a.w+a.h)*UNITW*zoom*.45))}
 function drawItem(o){
  if(o.kind==='plot'&&o.fertilized){drawItemBase(o);const d=dims(o),m=iso(o.x+d.w/2,o.y+d.h/2);ctx.save();ctx.fillStyle='#ffe16b';ctx.font=`${Math.max(12,16*zoom)}px sans-serif`;ctx.textAlign='center';ctx.fillText('✦',m.x,m.y-8*zoom);ctx.restore();return}
 
@@ -518,7 +518,7 @@ function save(){
  }
 }
 
-function sanitize(items){const good=[],rejected=[];for(const item of items){if(!item||!defs.has(item.kind)||!Number.isInteger(item.x)||!Number.isInteger(item.y)){rejected.push(item);continue}const orientation=normalizeOrientation(item.orientation);const d=dims({...item,orientation}),a={x:item.x,y:item.y,w:d.w,h:d.h};if(a.x< -1||a.y< -1||a.x+a.w>OPEN+1||a.y+a.h>OPEN+1||(item.kind==='plot'&&(a.x<0||a.y<0||a.x+a.w>OPEN||a.y+a.h>OPEN||a.x%4||a.y%4))||good.some(o=>overlaps(a,footprint(o)))){rejected.push(item);continue}good.push({id:good.length+1,x:a.x,y:a.y,kind:item.kind,...(item.kind==='beehive'?{beeMaterials:Object.fromEntries(['smoker','beeswax','board','nail','brick'].map(k=>[k,Math.max(0,Math.min(10,Number.isInteger(item.beeMaterials?.[k])?item.beeMaterials[k]:k==='smoker'?1:0))]))}:{}),...(orientation?{orientation}:{}),...(item.marketTest===true?{marketTest:true}:{}),...(V36_HARVEST[item.kind]&&Number.isFinite(item.harvestReadyAt)&&item.harvestReadyAt>0?{harvestReadyAt:item.harvestReadyAt,harvestCount:Number.isInteger(item.harvestCount)?Math.max(0,item.harvestCount):0}:{}),...(item.kind in STORAGE_BUILDINGS&&Number.isInteger(item.storageLevel)?{storageLevel:Math.max(0,Math.min(2,item.storageLevel))}:{}),...(item.kind==='plot'?{soil:item.soil==='fallow'?'fallow':'ready',...(item.soil!=='fallow'&&item.fertilized===true?{fertilized:true}:{}),...(item.crop&&FarmCrops.SEEDS[item.crop.seed]&&Number.isFinite(item.crop.plantedAt)?{crop:{seed:item.crop.seed,plantedAt:item.crop.plantedAt,...(Number.isFinite(item.crop.witherAt)&&item.crop.witherAt>=item.crop.plantedAt?{witherAt:item.crop.witherAt}:{})}}:{})}:{})})}return {good,rejected}}
+function sanitize(items){const good=[],rejected=[];for(const item of items){if(!item||!defs.has(item.kind)||!Number.isInteger(item.x)||!Number.isInteger(item.y)){rejected.push(item);continue}const orientation=normalizeOrientation(item.orientation);const d=dims({...item,orientation}),a={x:item.x,y:item.y,w:d.w,h:d.h};if(a.x< -1||a.y< -1||a.x+a.w>OPEN+1||a.y+a.h>OPEN+1||(item.kind==='plot'&&(a.x<0||a.y<0||a.x+a.w>OPEN||a.y+a.h>OPEN||a.x%4||a.y%4))||good.some(o=>overlaps(a,footprint(o)))){rejected.push(item);continue}good.push({id:good.length+1,x:a.x,y:a.y,kind:item.kind,...(ocBeeComplete(item)&&item.queenBee===true?{queenBee:true}:{}),...(item.kind==='beehive'?{beeMaterials:Object.fromEntries(['smoker','beeswax','board','nail','brick'].map(k=>[k,Math.max(0,Math.min(10,Number.isInteger(item.beeMaterials?.[k])?item.beeMaterials[k]:k==='smoker'?1:0))]))}:{}),...(orientation?{orientation}:{}),...(item.marketTest===true?{marketTest:true}:{}),...(V36_HARVEST[item.kind]&&Number.isFinite(item.harvestReadyAt)&&item.harvestReadyAt>0?{harvestReadyAt:item.harvestReadyAt,harvestCount:Number.isInteger(item.harvestCount)?Math.max(0,item.harvestCount):0}:{}),...(item.kind in STORAGE_BUILDINGS&&Number.isInteger(item.storageLevel)?{storageLevel:Math.max(0,Math.min(2,item.storageLevel))}:{}),...(item.kind==='plot'?{soil:item.soil==='fallow'?'fallow':'ready',...(item.soil!=='fallow'&&item.fertilized===true?{fertilized:true}:{}),...(item.crop&&FarmCrops.SEEDS[item.crop.seed]&&Number.isFinite(item.crop.plantedAt)?{crop:{seed:item.crop.seed,plantedAt:item.crop.plantedAt,...(Number.isFinite(item.crop.witherAt)&&item.crop.witherAt>=item.crop.plantedAt?{witherAt:item.crop.witherAt}:{})}}:{})}:{})})}return {good,rejected}}
 // V18 Classic Storage: data belongs to current farm's save, not a global Gift Box.
 const STORAGE_BUILDINGS=Object.freeze({
  'red-barn':6,'tool-shed':2,'pink-barn':20,'black-barn':20,'blue-barn':20,
@@ -546,6 +546,7 @@ function barnUpgradeCreative(id){
 // Existing V17 inventory entries remain readable/returnable; only NEW storing is restricted.
 const STORAGE_MACHINES=new Set(['tractor','pink-tractor','lucky-tractor','seeder','harvester','combine']);
 const STORAGE_FIXED=new Set(['storage-cellar']);
+function ocBeeComplete(o){return o?.kind==='beehive'&&['smoker','beeswax','board','nail','brick'].every(k=>o.beeMaterials?.[k]===10)}
 function ocBeeConstruction(obj){
  if(!objects.includes(obj)||obj.kind!=='beehive')return;
  const keys=['smoker','beeswax','board','nail','brick'],names=['Smoker','Beeswax','Wooden Board','Nail','Brick'];
@@ -560,7 +561,7 @@ function ocBeeConstruction(obj){
  function add(k,all=false){if(!objects.includes(obj))return overlay.remove();const old={...obj.beeMaterials},oldCash=cashSpent;const cost=all?50-total:1;if(cost<=0||(!all&&old[k]>=10))return;if(profileMode!=='creative'&&availableFarmCash()<cost){show('Δεν έχεις αρκετά Cash');return}if(all)keys.forEach(k=>obj.beeMaterials[k]=10);else obj.beeMaterials[k]++;if(profileMode!=='creative')cashSpent+=cost;if(!save()){obj.beeMaterials=old;cashSpent=oldCash;return}dirty=true;render()}
  keys.forEach((k,i)=>{const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;justify-content:space-between';const label=document.createElement('span');label.textContent=names[i]+' · '+obj.beeMaterials[k]+'/10';row.append(label,btn(profileMode==='creative'?'+1':'+1 · 1 Cash',()=>add(k),obj.beeMaterials[k]>=10));panel.append(row)});
  if(total<50)panel.append(btn('Complete Now · '+(profileMode==='creative'?'Free':(50-total)+' Cash'),()=>add(null,true)));
- else panel.append(document.createTextNode('✓ Construction Complete'));
+ else {panel.innerHTML='<h2>🐝 Beehive</h2><p>✓ Construction Complete</p><p>Queen Bee: '+(obj.queenBee?'1/1':'0/1')+'</p>';if(!obj.queenBee)panel.append(btn('Get Queen Bee · '+(profileMode==='creative'?'Free':'10 Cash'),()=>{if(!objects.includes(obj)||obj.queenBee||!ocBeeComplete(obj))return;if(profileMode!=='creative'&&availableFarmCash()<10){show('Δεν έχεις αρκετά Cash');return}const oldCash=cashSpent;obj.queenBee=true;if(profileMode!=='creative')cashSpent+=10;if(!save()){delete obj.queenBee;cashSpent=oldCash;return}dirty=true;render()}));else panel.append(document.createTextNode('✓ Queen Bee installed · Colony ready for workers'));}
  panel.append(btn('Close',()=>overlay.remove()));
  }
  render();
@@ -3092,7 +3093,8 @@ window.__farmGridTest={gridDiagnostics,get items(){return objects.map(o=>({...o}
   let build=$('ocBeeBuild');
   if(!build){build=document.createElement('button');build.id='ocBeeBuild';build.type='button';$('fvContextStore').before(build)}
   build.style.display=obj.kind==='beehive'?'':'none';
-  build.textContent='🐝 Build';
+  build.textContent=ocBeeComplete(obj)?'🐝 Look Inside':'🐝 Build';
+  if(ocBeeComplete(obj))$('fvContextTitle').textContent='Beehive';
   build.onclick=()=>{close();ocBeeConstruction(obj)};
 
   $('fvContextSell').disabled=salePrice(obj)===null||!canRemoveStorageBuilding(obj);
