@@ -493,12 +493,15 @@ function replenishCreativeProfile(){
   xp=CREATIVE_COINS;
  }
 }
+let ocGiftCount=0;
+function ocGiftNormalize(v){return Number.isSafeInteger(v)&&v>=0?v:0}
+window.OCGiftBox={get count(){return ocGiftCount},get creative(){return profileMode==='creative'},use(){return window.OCFertilizeAll()}};
 function save(){
  const beforeCoins=coins,beforeXp=xp,beforeClaims={...v70RewardClaims};
  try{
   replenishCreativeProfile();
   const ribbonAwards=v70GrantNewRewards();
-  const payload=JSON.stringify({version:21,objects,idCounter,coins,xp,cashSpent,storedItems,farmName,animalMastery:v64Mastery,animalRibbonCount:v64RibbonCount,animalRibbonTier:v64RibbonTier,animalNoahTier:v65NoahTier,ribbonStats:v68RibbonStats,ribbonRewardClaims:v70RewardClaims});
+  const payload=JSON.stringify({version:21,ocGiftCount,objects,idCounter,coins,xp,cashSpent,storedItems,farmName,animalMastery:v64Mastery,animalRibbonCount:v64RibbonCount,animalRibbonTier:v64RibbonTier,animalNoahTier:v65NoahTier,ribbonStats:v68RibbonStats,ribbonRewardClaims:v70RewardClaims});
   localStorage.setItem(STORAGE,payload);
   if(localStorage.getItem(STORAGE)!==payload)throw Error('Readback mismatch');
   if(farmMode==='farm'){lastFarmSaveOK=true;lastFarmSaveAt=Date.now();lastFarmSaveError='';}
@@ -851,7 +854,7 @@ document.getElementById('fvBarnManualReset').onclick=()=>{barnManualAnswers[farm
 refreshBarnManualChecks();
 
 
-function load(){v64LoadProgress(null);v68LoadProgress(null);v70LoadRewardClaims(null);try{const current=JSON.parse(localStorage.getItem(STORAGE)||'null');if(current?.version===21&&Array.isArray(current.objects)){const res=sanitize(current.objects);objects=res.good;idCounter=objects.length+1;coins=Number.isFinite(current.coins)?Math.max(0,current.coins):1000;xp=Number.isFinite(current.xp)?Math.max(0,current.xp):0;cashSpent=Number.isSafeInteger(current.cashSpent)?Math.max(0,current.cashSpent):0;storedItems=sanitizeStored(current.storedItems);farmName=sanitizeFarmName(current.farmName);v64LoadProgress(current);v68LoadProgress(current);v70LoadRewardClaims(current);return}
+function load(){ocGiftCount=0;v64LoadProgress(null);v68LoadProgress(null);v70LoadRewardClaims(null);try{const current=JSON.parse(localStorage.getItem(STORAGE)||'null');if(current?.version===21&&Array.isArray(current.objects)){ocGiftCount=ocGiftNormalize(current.ocGiftCount);const res=sanitize(current.objects);objects=res.good;idCounter=objects.length+1;coins=Number.isFinite(current.coins)?Math.max(0,current.coins):1000;xp=Number.isFinite(current.xp)?Math.max(0,current.xp):0;cashSpent=Number.isSafeInteger(current.cashSpent)?Math.max(0,current.cashSpent):0;storedItems=sanitizeStored(current.storedItems);farmName=sanitizeFarmName(current.farmName);v64LoadProgress(current);v68LoadProgress(current);v70LoadRewardClaims(current);return}
 return; // Creative canvas is isolated from old farm saves.
 const v20=JSON.parse(localStorage.getItem('classic-farm-attempt2-v20')||'null');
 if(v20?.version===20&&Array.isArray(v20.objects)){const res=sanitize(v20.objects);objects=res.good;idCounter=Math.max(Number.isInteger(v20.idCounter)?v20.idCounter:1,...objects.map(o=>o.id+1),1);coins=Number.isFinite(v20.coins)?Math.max(0,v20.coins):1000;xp=Number.isFinite(v20.xp)?Math.max(0,v20.xp):0;if(res.rejected.length)localStorage.setItem(STORAGE+'-rejected-backup',JSON.stringify(res.rejected));save();return}
@@ -1228,7 +1231,7 @@ function v36CollectObject(o,now=Date.now()){
 }
 window.FV3026HarvestV36={migrate:v36MigrateTimers,get supported(){return Object.keys(V36_HARVEST)},status:id=>v36HarvestStatus(objects.find(o=>o.id===id)),collect:id=>v36CollectObject(objects.find(o=>o.id===id)),get objects(){return objects.filter(o=>v36HarvestData(o)).map(o=>({id:o.id,kind:o.kind,...v36HarvestStatus(o),count:o.harvestCount||0}))}};
 
-window.OCFertilizeAll=function(){if(profileMode!=='creative'&&farmLevel().level<5){show('🔒 Χρειάζεται Level 5');return 0}if(profileMode!=='creative'){show('Fertilize All: διαθέσιμο για δοκιμή στο Creative');return 0}const eligible=objects.filter(o=>o.kind==='plot'&&o.soil==='ready'&&!o.fertilized&&(!o.crop||!['withered','invalid'].includes(FarmCrops.stage(o.crop))));if(!eligible.length){show('Δεν υπάρχουν διαθέσιμα χωράφια');return 0}snapshot();let n=0;for(const o of eligible)if(FarmCrops.fertilize(o).ok)n++;save();refreshStatus();dirty=true;show('✦ Fertilize All: '+n);return n};
+window.OCFertilizeAll=function(){if(profileMode!=='creative'&&farmLevel().level<5){show('🔒 Χρειάζεται Level 5');return 0}if(profileMode!=='creative'&&ocGiftCount<1){show('Gift Box: δεν έχεις Fertilize All');return 0}const eligible=objects.filter(o=>o.kind==='plot'&&o.soil==='ready'&&!o.fertilized&&(!o.crop||!['withered','invalid'].includes(FarmCrops.stage(o.crop))));if(!eligible.length){show('Δεν υπάρχουν διαθέσιμα χωράφια');return 0}let n=0;const changed=[];for(const o of eligible)if(FarmCrops.fertilize(o).ok){n++;changed.push(o)}if(!n)return 0;const paid=profileMode!=='creative';if(paid)ocGiftCount--;if(!save()){if(paid)ocGiftCount++;for(const o of changed)delete o.fertilized;dirty=true;return 0}history=[];refreshStatus();dirty=true;show('✦ Fertilize All: '+n);return n};
 function executeFarmAction(px,py){if(storagePickId)return placeFromStorage(pick(px,py));const touched=tool==='move'&&!movingId?animalAt(px,py):null;const p=touched?gridCell(px,py):pick(px,py);hover=p;dirty=true;if(!p){label('Εκτός χάρτη',false);return}if(tool==='seed'||tool==='harvest'){
  const plot=plotAt(p);if(!plot){show('Χρειάζεσαι οργωμένο χωράφι');return}
  if(tool==='seed'&&profileMode!=='creative'&&farmLevel().level<(FarmCrops.SEEDS[seedSelect.value]?.level??1)){show('🔒 Χρειάζεται Level '+FarmCrops.SEEDS[seedSelect.value].level);return}
@@ -2871,7 +2874,7 @@ farmSaveStatus();
    // V41: A failed browser write must never be reported as a successful restore.
    // Keep a complete in-memory rollback; do not mutate the other farm/profile.
    const previous={objects,idCounter,coins,xp,cashSpent,storedItems,farmName,lastLevelShown,history};
-   objects=checked.good;idCounter=Math.max(1,...objects.map(o=>o.id+1));coins=data.farm.coins;xp=data.farm.xp;cashSpent=Number.isSafeInteger(data.farm.cashSpent)?Math.max(0,data.farm.cashSpent):0;replenishCreativeProfile();storedItems=sanitizeStored(data.farm.storedItems);farmName=sanitizeFarmName(data.farm.farmName);lastLevelShown=null;
+   ocGiftCount=ocGiftNormalize(data.farm.ocGiftCount);objects=checked.good;idCounter=Math.max(1,...objects.map(o=>o.id+1));coins=data.farm.coins;xp=data.farm.xp;cashSpent=Number.isSafeInteger(data.farm.cashSpent)?Math.max(0,data.farm.cashSpent):0;replenishCreativeProfile();storedItems=sanitizeStored(data.farm.storedItems);farmName=sanitizeFarmName(data.farm.farmName);lastLevelShown=null;
    if(!save()){
     objects=previous.objects;idCounter=previous.idCounter;coins=previous.coins;xp=previous.xp;cashSpent=previous.cashSpent;storedItems=previous.storedItems;farmName=previous.farmName;lastLevelShown=previous.lastLevelShown;history=previous.history;
     updateFarmNameUI();refreshStorageUI();refreshStatus();renderCropWindow();dirty=true;
