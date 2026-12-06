@@ -1,0 +1,538 @@
+{
+  "schema": "only-crops-historical-catalog-v1",
+  "game": "Only Crops",
+  "referencePeriod": "2009-2020",
+  "batch": "04",
+  "scope": "Storage barn variants for art production; not exhaustive; no live Market changes",
+  "existingReference": {
+    "suggestedGameId": "red-barn",
+    "name": "Red Barn",
+    "originalFarmVilleGrid": {
+      "width": 8,
+      "height": 6
+    },
+    "costCoins": 40000,
+    "unlockLevel": 1,
+    "purchaseXP": 400,
+    "sellCoins": 2000,
+    "storageCapacityByLevel": [
+      6,
+      11,
+      18
+    ],
+    "sourceUrls": [
+      "https://www.supercheats.com/guides/farmville/farm-storage-buildings",
+      "https://farmvillehelper.yolasite.com/buildings.php"
+    ],
+    "notes": "Existing ID in level-unlocks.json; not a new entry or overwrite."
+  },
+  "entries": [
+    {
+      "id": "reference:pink-barn",
+      "suggestedGameId": "pink-barn",
+      "name": "Pink Barn",
+      "category": "buildings",
+      "subcategory": "storage-barn",
+      "firstAvailableYear": null,
+      "grid": null,
+      "originalFarmVilleGrid": {
+        "width": 8,
+        "height": 6
+      },
+      "acquisition": "Market; historical price",
+      "costCoins": null,
+      "costCash": 27,
+      "unlockLevel": 1,
+      "purchaseXP": 800,
+      "sellCoins": 4000,
+      "storageCapacityByLevel": [
+        20,
+        25,
+        32
+      ],
+      "harvestTime": null,
+      "harvestCoins": null,
+      "status": "historical-reference-only",
+      "spriteStatus": "missing",
+      "mechanicsStatus": "not-implemented",
+      "suggestedSpriteFilename": "pink-barn.png",
+      "sourceUrl": "https://www.supercheats.com/guides/farmville/farm-storage-buildings",
+      "additionalSourceUrls": [
+        "https://farmvillehelper.yolasite.com/buildings.php"
+      ],
+      "notes": "Historical values only; OnlyCrops grid conversion and live currency mapping not approved. Null means not verified."
+    },
+    {
+      "id": "reference:black-barn",
+      "suggestedGameId": "black-barn",
+      "name": "Black Barn",
+      "category": "buildings",
+      "subcategory": "storage-barn",
+      "firstAvailableYear": null,
+      "grid": null,
+      "originalFarmVilleGrid": {
+        "width": 8,
+        "height": 6
+      },
+      "acquisition": "Market; historical price",
+      "costCoins": null,
+      "costCash": 27,
+      "unlockLevel": 1,
+      "purchaseXP": 800,
+      "sellCoins": 4000,
+      "storageCapacityByLevel": [
+        20,
+        25,
+        32
+      ],
+      "harvestTime": null,
+      "harvestCoins": null,
+      "status": "historical-reference-only",
+      "spriteStatus": "missing",
+      "mechanicsStatus": "not-implemented",
+      "suggestedSpriteFilename": "black-barn.png",
+      "sourceUrl": "https://www.supercheats.com/guides/farmville/farm-storage-buildings",
+      "additionalSourceUrls": [
+        "https://farmvillehelper.yolasite.com/buildings.php"
+      ],
+      "notes": "Historical values only; OnlyCrops grid conversion and live currency mapping not approved. Null means not verified."
+    },
+    {
+      "id": "reference:blue-barn",
+      "suggestedGameId": "blue-barn",
+      "name": "Blue Barn",
+      "category": "buildings",
+      "subcategory": "storage-barn",
+      "firstAvailableYear": null,
+      "grid": null,
+      "originalFarmVilleGrid": {
+        "width": 8,
+        "height": 6
+      },
+      "acquisition": "Market; historical price",
+      "costCoins": null,
+      "costCash": 27,
+      "unlockLevel": 1,
+      "purchaseXP": 800,
+      "sellCoins": 4000,
+      "storageCapacityByLevel": [
+        20,
+        25,
+        32
+      ],
+      "harvestTime": null,
+      "harvestCoins": null,
+      "status": "historical-reference-only",
+      "spriteStatus": "missing",
+      "mechanicsStatus": "not-implemented",
+      "suggestedSpriteFilename": "blue-barn.png",
+      "sourceUrl": "https://www.supercheats.com/guides/farmville/farm-storage-buildings",
+      "additionalSourceUrls": [
+        "https://farmvillehelper.yolasite.com/buildings.php"
+      ],
+      "notes": "Historical values only; OnlyCrops grid conversion and live currency mapping not approved. Null means not verified."
+    },
+    {
+      "id": "reference:white-barn",
+      "suggestedGameId": "white-barn",
+      "name": "White Barn",
+      "category": "buildings",
+      "subcategory": "storage-barn",
+      "firstAvailableYear": null,
+      "grid": null,
+      "originalFarmVilleGrid": {
+        "width": 8,
+        "height": 6
+      },
+      "acquisition": "Market; historical price",
+      "costCoins": null,
+      "costCash": 27,
+      "unlockLevel": 1,
+      "purchaseXP": 800,
+      "sellCoins": 4000,
+      "storageCapacityByLevel": [
+        20,
+        25,
+        32
+      ],
+      "harvestTime": null,
+      "harvestCoins": null,
+      "status": "historical-reference-only",
+      "spriteStatus": "missing",
+      "mechanicsStatus": "not-implemented",
+      "suggestedSpriteFilename": "white-barn.png",
+      "sourceUrl": "https://www.supercheats.com/guides/farmville/farm-storage-buildings",
+      "additionalSourceUrls": [
+        "https://farmvillehelper.yolasite.com/buildings.php"
+      ],
+      "notes": "Historical values only; OnlyCrops grid conversion and live currency mapping not approved. Null means not verified."
+    },
+    {
+      "id": "reference:groovy-barn",
+      "suggestedGameId": "groovy-barn",
+      "name": "Groovy Barn",
+      "category": "buildings",
+      "subcategory": "storage-barn",
+      "firstAvailableYear": null,
+      "grid": null,
+      "originalFarmVilleGrid": {
+        "width": 8,
+        "height": 6
+      },
+      "acquisition": "Market; historical price",
+      "costCoins": null,
+      "costCash": 27,
+      "unlockLevel": 1,
+      "purchaseXP": 800,
+      "sellCoins": 4000,
+      "storageCapacityByLevel": [
+        20,
+        25,
+        32
+      ],
+      "harvestTime": null,
+      "harvestCoins": null,
+      "status": "historical-reference-only",
+      "spriteStatus": "missing",
+      "mechanicsStatus": "not-implemented",
+      "suggestedSpriteFilename": "groovy-barn.png",
+      "sourceUrl": "https://www.supercheats.com/guides/farmville/farm-storage-buildings",
+      "additionalSourceUrls": [
+        "https://farmvillehelper.yolasite.com/buildings.php"
+      ],
+      "notes": "Historical values only; OnlyCrops grid conversion and live currency mapping not approved. Null means not verified."
+    },
+    {
+      "id": "reference:weathered-barn",
+      "suggestedGameId": "weathered-barn",
+      "name": "Weathered Barn",
+      "category": "buildings",
+      "subcategory": "storage-barn",
+      "firstAvailableYear": null,
+      "grid": null,
+      "originalFarmVilleGrid": {
+        "width": 8,
+        "height": 6
+      },
+      "acquisition": "Market; historical price",
+      "costCoins": null,
+      "costCash": 27,
+      "unlockLevel": 1,
+      "purchaseXP": 800,
+      "sellCoins": 4000,
+      "storageCapacityByLevel": [
+        20,
+        25,
+        32
+      ],
+      "harvestTime": null,
+      "harvestCoins": null,
+      "status": "historical-reference-only",
+      "spriteStatus": "missing",
+      "mechanicsStatus": "not-implemented",
+      "suggestedSpriteFilename": "weathered-barn.png",
+      "sourceUrl": "https://www.supercheats.com/guides/farmville/farm-storage-buildings",
+      "additionalSourceUrls": [
+        "https://farmvillehelper.yolasite.com/buildings.php"
+      ],
+      "notes": "Historical values only; OnlyCrops grid conversion and live currency mapping not approved. Null means not verified."
+    },
+    {
+      "id": "reference:cowprint-barn",
+      "suggestedGameId": "cowprint-barn",
+      "name": "Cowprint Barn",
+      "category": "buildings",
+      "subcategory": "storage-barn",
+      "firstAvailableYear": null,
+      "grid": null,
+      "originalFarmVilleGrid": {
+        "width": 8,
+        "height": 6
+      },
+      "acquisition": "Historical Market; alternate event price 28 Farm Cash reported separately",
+      "costCoins": null,
+      "costCash": 32,
+      "unlockLevel": 1,
+      "purchaseXP": 850,
+      "sellCoins": 4250,
+      "storageCapacityByLevel": [
+        20,
+        25,
+        32
+      ],
+      "harvestTime": null,
+      "harvestCoins": null,
+      "status": "historical-reference-only",
+      "spriteStatus": "missing",
+      "mechanicsStatus": "not-implemented",
+      "suggestedSpriteFilename": "cowprint-barn.png",
+      "sourceUrl": "https://farmville.fandom.com/wiki/Storage",
+      "additionalSourceUrls": [
+        "https://www.supercheats.com/guides/farmville/farm-storage-buildings",
+        "https://farmvillehelper.yolasite.com/buildings.php",
+        "https://algoentremanos.com/guia-farmville/farmville-edificios-buildings/"
+      ],
+      "notes": "Historical values only; OnlyCrops grid conversion and live currency mapping not approved. Null means not verified."
+    },
+    {
+      "id": "reference:modern-barn",
+      "suggestedGameId": "modern-barn",
+      "name": "Modern Barn",
+      "category": "buildings",
+      "subcategory": "storage-barn",
+      "firstAvailableYear": null,
+      "grid": null,
+      "originalFarmVilleGrid": null,
+      "acquisition": "Historical storage building; acquisition unverified",
+      "costCoins": null,
+      "costCash": null,
+      "unlockLevel": null,
+      "purchaseXP": null,
+      "sellCoins": null,
+      "storageCapacityByLevel": [
+        22,
+        27,
+        34
+      ],
+      "harvestTime": null,
+      "harvestCoins": null,
+      "status": "historical-reference-only",
+      "spriteStatus": "missing",
+      "mechanicsStatus": "not-implemented",
+      "suggestedSpriteFilename": "modern-barn.png",
+      "sourceUrl": "https://farmville.fandom.com/wiki/Storage",
+      "additionalSourceUrls": [
+        "https://www.supercheats.com/guides/farmville/farm-storage-buildings"
+      ],
+      "notes": "Historical values only; OnlyCrops grid conversion and live currency mapping not approved. Null means not verified."
+    },
+    {
+      "id": "reference:adobe-barn",
+      "suggestedGameId": "adobe-barn",
+      "name": "Adobe Barn",
+      "category": "buildings",
+      "subcategory": "storage-barn",
+      "firstAvailableYear": null,
+      "grid": null,
+      "originalFarmVilleGrid": {
+        "width": 7,
+        "height": 7
+      },
+      "acquisition": "Southwestern event Market",
+      "costCoins": null,
+      "costCash": 28,
+      "unlockLevel": 1,
+      "purchaseXP": 800,
+      "sellCoins": 4400,
+      "storageCapacityByLevel": [
+        22,
+        27,
+        34
+      ],
+      "harvestTime": null,
+      "harvestCoins": null,
+      "status": "historical-reference-only",
+      "spriteStatus": "missing",
+      "mechanicsStatus": "not-implemented",
+      "suggestedSpriteFilename": "adobe-barn.png",
+      "sourceUrl": "https://farmville.fandom.com/wiki/Storage",
+      "additionalSourceUrls": [
+        "https://www.supercheats.com/guides/farmville/farm-storage-buildings",
+        "https://farmvillehelper.yolasite.com/buildings.php"
+      ],
+      "notes": "Historical values only; OnlyCrops grid conversion and live currency mapping not approved. Null means not verified."
+    },
+    {
+      "id": "reference:japanese-barn",
+      "suggestedGameId": "japanese-barn",
+      "name": "Japanese Barn",
+      "category": "buildings",
+      "subcategory": "storage-barn",
+      "firstAvailableYear": null,
+      "grid": null,
+      "originalFarmVilleGrid": null,
+      "acquisition": "Completed for Farm Cash; constructible kit for Coins; separate purchase options",
+      "costCoins": 5000,
+      "costCash": 50,
+      "unlockLevel": null,
+      "purchaseXP": null,
+      "sellCoins": null,
+      "storageCapacityByLevel": [
+        20,
+        25,
+        30
+      ],
+      "harvestTime": null,
+      "harvestCoins": null,
+      "status": "historical-reference-only",
+      "spriteStatus": "missing",
+      "mechanicsStatus": "not-implemented",
+      "suggestedSpriteFilename": "japanese-barn.png",
+      "sourceUrl": "https://farmville.fandom.com/wiki/Storage",
+      "additionalSourceUrls": [
+        "https://www.supercheats.com/guides/farmville/farm-storage-buildings",
+        "https://farmville4u.wordpress.com/2010/06/25/japanese-barn/"
+      ],
+      "notes": "Historical values only; OnlyCrops grid conversion and live currency mapping not approved. Null means not verified."
+    },
+    {
+      "id": "reference:shamrock-barn",
+      "suggestedGameId": "shamrock-barn",
+      "name": "Shamrock Barn",
+      "category": "buildings",
+      "subcategory": "storage-barn",
+      "firstAvailableYear": null,
+      "grid": null,
+      "originalFarmVilleGrid": {
+        "width": 8,
+        "height": 6
+      },
+      "acquisition": "St. Patrick's Day event Market",
+      "costCoins": null,
+      "costCash": 30,
+      "unlockLevel": 1,
+      "purchaseXP": 820,
+      "sellCoins": 4100,
+      "storageCapacityByLevel": [
+        22,
+        27,
+        34
+      ],
+      "harvestTime": null,
+      "harvestCoins": null,
+      "status": "historical-reference-only",
+      "spriteStatus": "missing",
+      "mechanicsStatus": "not-implemented",
+      "suggestedSpriteFilename": "shamrock-barn.png",
+      "sourceUrl": "https://farmville.fandom.com/wiki/Storage",
+      "additionalSourceUrls": [
+        "https://www.supercheats.com/guides/farmville/farm-storage-buildings",
+        "https://farmvillehelper.yolasite.com/buildings.php"
+      ],
+      "notes": "Historical values only; OnlyCrops grid conversion and live currency mapping not approved. Null means not verified."
+    },
+    {
+      "id": "reference:swiss-barn",
+      "suggestedGameId": "swiss-barn",
+      "name": "Swiss Barn",
+      "category": "buildings",
+      "subcategory": "storage-barn",
+      "firstAvailableYear": null,
+      "grid": null,
+      "originalFarmVilleGrid": null,
+      "acquisition": "Historical storage building; acquisition unverified",
+      "costCoins": null,
+      "costCash": null,
+      "unlockLevel": null,
+      "purchaseXP": null,
+      "sellCoins": null,
+      "storageCapacityByLevel": [
+        22,
+        27,
+        34
+      ],
+      "harvestTime": null,
+      "harvestCoins": null,
+      "status": "historical-reference-only",
+      "spriteStatus": "missing",
+      "mechanicsStatus": "not-implemented",
+      "suggestedSpriteFilename": "swiss-barn.png",
+      "sourceUrl": "https://farmville.fandom.com/wiki/Storage",
+      "additionalSourceUrls": [
+        "https://www.supercheats.com/guides/farmville/farm-storage-buildings"
+      ],
+      "notes": "Historical values only; OnlyCrops grid conversion and live currency mapping not approved. Null means not verified."
+    },
+    {
+      "id": "reference:tuscan-barn",
+      "suggestedGameId": "tuscan-barn",
+      "name": "Tuscan Barn",
+      "category": "buildings",
+      "subcategory": "storage-barn",
+      "firstAvailableYear": null,
+      "grid": null,
+      "originalFarmVilleGrid": null,
+      "acquisition": "Historical storage building; acquisition unverified",
+      "costCoins": null,
+      "costCash": null,
+      "unlockLevel": null,
+      "purchaseXP": null,
+      "sellCoins": null,
+      "storageCapacityByLevel": [
+        22,
+        27,
+        34
+      ],
+      "harvestTime": null,
+      "harvestCoins": null,
+      "status": "historical-reference-only",
+      "spriteStatus": "missing",
+      "mechanicsStatus": "not-implemented",
+      "suggestedSpriteFilename": "tuscan-barn.png",
+      "sourceUrl": "https://farmville.fandom.com/wiki/Storage",
+      "additionalSourceUrls": [
+        "https://www.supercheats.com/guides/farmville/farm-storage-buildings"
+      ],
+      "notes": "Historical values only; OnlyCrops grid conversion and live currency mapping not approved. Null means not verified."
+    },
+    {
+      "id": "reference:provencal-barn",
+      "suggestedGameId": "provencal-barn",
+      "name": "Provencal Barn",
+      "category": "buildings",
+      "subcategory": "storage-barn",
+      "firstAvailableYear": null,
+      "grid": null,
+      "originalFarmVilleGrid": {
+        "width": 8,
+        "height": 6
+      },
+      "acquisition": "French Chateau event Market; upgrade values not verified",
+      "costCoins": null,
+      "costCash": 30,
+      "unlockLevel": 1,
+      "purchaseXP": 450,
+      "sellCoins": 2250,
+      "storageCapacityByLevel": [
+        22,
+        null,
+        null
+      ],
+      "harvestTime": null,
+      "harvestCoins": null,
+      "status": "historical-reference-only",
+      "spriteStatus": "missing",
+      "mechanicsStatus": "not-implemented",
+      "suggestedSpriteFilename": "provencal-barn.png",
+      "sourceUrl": "https://farmvillehelper.yolasite.com/buildings.php",
+      "additionalSourceUrls": [],
+      "notes": "Historical values only; OnlyCrops grid conversion and live currency mapping not approved. Null means not verified."
+    },
+    {
+      "id": "reference:german-barn",
+      "suggestedGameId": "german-barn",
+      "name": "German Barn",
+      "category": "buildings",
+      "subcategory": "storage-barn",
+      "firstAvailableYear": null,
+      "grid": null,
+      "originalFarmVilleGrid": null,
+      "acquisition": "Named in historical guide; details require corroboration",
+      "costCoins": null,
+      "costCash": null,
+      "unlockLevel": null,
+      "purchaseXP": null,
+      "sellCoins": null,
+      "storageCapacityByLevel": null,
+      "harvestTime": null,
+      "harvestCoins": null,
+      "status": "historical-reference-only",
+      "spriteStatus": "missing",
+      "mechanicsStatus": "not-implemented",
+      "suggestedSpriteFilename": "german-barn.png",
+      "sourceUrl": "https://www.gameyum.com/farmville/89058-buildings-your-guide-to-becoming-an-architect/",
+      "additionalSourceUrls": [],
+      "notes": "Historical values only; OnlyCrops grid conversion and live currency mapping not approved. Null means not verified."
+    }
+  ]
+}
