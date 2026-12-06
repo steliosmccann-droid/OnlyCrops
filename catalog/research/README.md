@@ -4,11 +4,15 @@
 
 Research index of missing items from the original FarmVille; this **does not** add playable objects or change Market, grid, saves, sprite engine, or gameplay. The game remains CP20.7.
 
-## Research staging totals: 76 entries (Batch 01: 43 + Batch 02: 15 + Batch 03: 18)
+## Research staging totals: 91 entries (Batch 01: 43 + Batch 02: 15 + Batch 03: 18 + Batch 04: 15)
 
 Batch 02 covers verified named items across 2012, 2013, 2014, 2015 and 2018, including the location/event exclusive Treasure Tides entries. It remains an incomplete historical collection, not a claim that all 2009–2020 objects were found.
 
 Data: [Batch 02 JSON](farmville-2009-2020-missing-batch-02.json).
+
+## Batch 04 — 15 storage barn variants for art production
+
+Data: [Batch 04 JSON](farmville-2009-2020-missing-batch-04.json). Includes classic color variants and themed barns, historical prices/capacities/footprints where documented, proposed sprite filenames, and a separate existing Red Barn reference. German Barn is name-only pending corroboration. Historical grid dimensions are separate from the unapproved OnlyCrops grid mapping. No live Market, save, server or currency changes. Not an exhaustive 2009–2020 list.
 
 ## Batch 03 — 18 quest-documented historical entries
 
