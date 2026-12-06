@@ -93,6 +93,13 @@ function ellipse(x,y,rx,ry,color){ctx.beginPath();ctx.ellipse(x,y,Math.max(1,rx)
 // V50: fine soft, original hand-drawn grassy surface. Cosmetic terrain only.
 // V52: visual terrain separation only; no grid, occupancy or gameplay changes.
 let fv52FarmGrassPattern=null,fv52OuterGrassPattern=null,fv55LockedGrassPattern=null;
+let approvedGrassPattern=null;
+const approvedGrassImage=new Image();
+approvedGrassImage.onload=()=>{
+ approvedGrassPattern=ctx.createPattern(approvedGrassImage,'repeat');
+ dirty=true;
+};
+approvedGrassImage.src='assets/terrain/grass-03.png';
 function fv52MakeGrass(base,darkA,darkB,lightA,lightB){
  // V57: fine hand-drawn lawn texture inspired by 2009 casual farming art.
  // Strictly cosmetic: V56 palette, terrain boundaries, grid and camera stay intact.
@@ -159,7 +166,7 @@ function drawGround(){
  const whole=polygon(-1,-1,N+2,N+2);
  fillPatternPolygon(whole,fv55LockedGrass());
  const playable=polygon(-1,-1,OPEN+2,OPEN+2);
- fillPatternPolygon(playable,fv52FarmGrass());
+ fillPatternPolygon(playable,approvedGrassPattern||fv52FarmGrass());
  // Gentle continuous outline of the usable farm, no internal V-shaped bands.
  ctx.save();
  ctx.beginPath();ctx.moveTo(playable[0].x,playable[0].y);
