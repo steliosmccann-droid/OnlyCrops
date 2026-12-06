@@ -4,11 +4,15 @@
 
 Research index of missing items from the original FarmVille; this **does not** add playable objects or change Market, grid, saves, sprite engine, or gameplay. The game remains CP20.7.
 
-## Research staging totals: 91 entries (Batch 01: 43 + Batch 02: 15 + Batch 03: 18 + Batch 04: 15)
+## Research staging totals: 106 entries (Batch 01: 43 + Batch 02: 15 + Batch 03: 18 + Batch 04: 15 + Batch 05: 15)
 
 Batch 02 covers verified named items across 2012, 2013, 2014, 2015 and 2018, including the location/event exclusive Treasure Tides entries. It remains an incomplete historical collection, not a claim that all 2009–2020 objects were found.
 
 Data: [Batch 02 JSON](farmville-2009-2020-missing-batch-02.json).
+
+## Batch 05 — 15 storage shed variants for art production
+
+Data: [Batch 05 JSON](farmville-2009-2020-missing-batch-05.json). Nine variants have documented full storage capacities, one has initial capacity only and five are name-only references. The existing Tool Shed is separate and not counted. Cowprint Shed has conflicting historical Farm Cash prices (24/28), so neither is chosen. Deluxe Tool Shed appears only once. Garden Shed (flower storage) and Garden Tool Shed (crafting) are separate building types, not part of this batch. No live Market, grid or currency changes.
 
 ## Batch 04 — 15 storage barn variants for art production
 
