@@ -4,11 +4,15 @@
 
 Research index of missing items from the original FarmVille; this **does not** add playable objects or change Market, grid, saves, sprite engine, or gameplay. The game remains CP20.7.
 
-## Research staging totals: 157 entries (Batch 01: 43 + Batch 02: 15 + Batch 03: 18 + Batch 04: 15 + Batch 05: 15 + Batch 06: 11 + Batch 07: 21 + Batch 08: 9 + Batch 09: 10)
+## Research staging totals: 207 entries (Batch 01: 43 + Batch 02: 15 + Batch 03: 18 + Batch 04: 15 + Batch 05: 15 + Batch 06: 11 + Batch 07: 21 + Batch 08: 9 + Batch 09: 10 + Batch 10: 50)
 
 Batch 02 covers verified named items across 2012, 2013, 2014, 2015 and 2018, including the location/event exclusive Treasure Tides entries. It remains an incomplete historical collection, not a claim that all 2009–2020 objects were found.
 
 Data: [Batch 02 JSON](farmville-2009-2020-missing-batch-02.json).
+
+## Batch 10 — 50 trees, crops, animals and decorations
+
+Data: [Batch 10 JSON](farmville-2009-2020-missing-batch-10.json). New research entries: 14 trees, 4 crops, 24 animals, 8 decorations. Existing crop archive references: 17, not counted as new. Historical harvest hours are explicit; quest rewards are not item prices. No live Market changes. Alias and runtime ID review is required before activation.
 
 ## Batch 09 — 10 castle and palace references
 
