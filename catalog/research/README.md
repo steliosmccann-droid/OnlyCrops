@@ -4,11 +4,15 @@
 
 Research index of missing items from the original FarmVille; this **does not** add playable objects or change Market, grid, saves, sprite engine, or gameplay. The game remains CP20.7.
 
-## Research staging totals: 106 entries (Batch 01: 43 + Batch 02: 15 + Batch 03: 18 + Batch 04: 15 + Batch 05: 15)
+## Research staging totals: 117 entries (Batch 01: 43 + Batch 02: 15 + Batch 03: 18 + Batch 04: 15 + Batch 05: 15 + Batch 06: 11)
 
 Batch 02 covers verified named items across 2012, 2013, 2014, 2015 and 2018, including the location/event exclusive Treasure Tides entries. It remains an incomplete historical collection, not a claim that all 2009–2020 objects were found.
 
 Data: [Batch 02 JSON](farmville-2009-2020-missing-batch-02.json).
+
+## Batch 06 — 11 farmhouse and residential home references
+
+Data: [Batch 06 JSON](farmville-2009-2020-missing-batch-06.json). Four named farmhouse variants and seven related homes; classic Farm House is an existing reference, not counted. Cottages, mansions and manor houses are kept separate. Three homes are name-only references; other fields remain null where evidence is missing. Historical prices and footprints are not live game values. No live Market, grid or currency changes.
 
 ## Batch 05 — 15 storage shed variants for art production
 
