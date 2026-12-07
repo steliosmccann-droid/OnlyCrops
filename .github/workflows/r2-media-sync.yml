@@ -1,0 +1,60 @@
+name: Sync approved game media to Cloudflare R2
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Preview uploads without changing the bucket
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths:
+      - 'Assets/**'
+      - 'assets/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: onlycrops-r2-media
+  cancel-in-progress: false
+
+jobs:
+  sync-media:
+    if: github.ref == 'refs/heads/main' && vars.R2_SYNC_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Sync media only (preserve existing paths)
+        shell: bash
+        env:
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$R2_ACCOUNT_ID" =~ ^[a-fA-F0-9]{32}$ ]] || [[ -z "$AWS_ACCESS_KEY_ID" || -z "$AWS_SECRET_ACCESS_KEY" ]]; then
+            echo "::error::Configure R2_ACCOUNT_ID and the two R2 credentials in GitHub Actions settings."
+            exit 1
+          fi
+          endpoint="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          flags=(--endpoint-url "$endpoint" --no-follow-symlinks --no-progress --exclude "*")
+          for ext in png jpg jpeg webp avif gif svg mp3 ogg wav m4a webm mp4; do
+            flags+=(--include "*.$ext" --include "*.${ext^^}")
+          done
+          if [[ "$DRY_RUN" == "true" ]]; then flags+=(--dryrun); fi
+          for directory in Assets assets; do
+            if [[ -d "$directory" ]]; then
+              aws s3 sync "$directory/" "s3://onlycrops-assets/$directory/" "${flags[@]}"
+            fi
+          done
+          echo "Media synchronization finished. No remote deletions were requested."
