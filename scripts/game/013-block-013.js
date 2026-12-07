@@ -378,6 +378,7 @@ function refreshPlayerHud(){
 // These represent selected historical periods; a later special-items database will hold exceptions.
 const FV_RESALE_RATE=5;
 const FV_CLASSIC_COIN_PRICES=Object.freeze({
+ lemon:475,lime:750,peach:500,plum:350,
  hay:100,apple:325,chicken:400,sheep:700,cow:300,pig:1000,
  beehive:5000,'pink-hay':125, 'tool-shed':14000,'red-barn':40000,
  fence:300,tractor:5000,'pink-tractor':5000,'lucky-tractor':5000,
@@ -405,7 +406,7 @@ const FV_CLASSIC_COIN_PRICES=Object.freeze({
  'axe-block':500,pump:800,telephone:900,light:1200,'hedge-gate':1600,
  'iron-bench':2500,'shoe-house':100000,'holiday-tree':10,'classic-lodge':800000
 });
-const FV_MARKET_BUY_XP=Object.freeze({beehive:10,hay:5,apple:5,chicken:5,cow:3,sheep:7,pig:10,'pink-hay':5,'tool-shed':140,'red-barn':400,cherry:2,coop:50,greenhouse:1000,windmill:1000,villa:10000,silo:200,bbq:10,bike:5,hedge:6,'green-fence':6,'stone-mailbox':5,'hay-wagon':800,'barrel-wagon':40,pond:50,
+const FV_MARKET_BUY_XP=Object.freeze({lemon:5,lime:7,peach:5,plum:5,beehive:10,hay:5,apple:5,chicken:5,cow:3,sheep:7,pig:10,'pink-hay':5,'tool-shed':140,'red-barn':400,cherry:2,coop:50,greenhouse:1000,windmill:1000,villa:10000,silo:200,bbq:10,bike:5,hedge:6,'green-fence':6,'stone-mailbox':5,'hay-wagon':800,'barrel-wagon':40,pond:50,
  'ticket-booth':40,carnival:120,'wood-fence':5,'black-fence':6,'pink-fence':6,'blue-fence':6,
  'blue-hay':5,'red-hay':5,seeder:300,harvester:300,combine:5000,picnic:10,wood:5});
 let pendingSellId=null;
@@ -2259,7 +2260,7 @@ let marketPendingCurrency=null,marketPendingPrice=null,marketQaSelected=false;
 const V32_GIFT_ONLY=new Set(['rabbit','duck','goat','fig','avocado',
  'plant','blue-gazing-ball','blue-bike','haystack','log-bench','ladder-bucket','barrel-apples','barrel-grapes']);
 const V33_MYSTERY_ONLY=new Set(['green-tool-shed','striped-rest-tent']);
-const V32_MARKET_META=Object.freeze({beehive:{level:1,note:'Foundation · 50 construction materials'}, 
+const V32_MARKET_META=Object.freeze({lemon:{level:7},lime:{level:10},peach:{level:4},plum:{level:2},beehive:{level:1,note:'Foundation · 50 construction materials'}, 
  cow:{level:1},chicken:{level:4,note:'Αρχικά δώρο · διατέθηκε και με Coins'},sheep:{level:7},
  pig:{level:10,note:'Αρχικά δώρο · ορισμένες περίοδοι με Coins'},
  'hay-wagon':{level:18,note:'Διαφορετικές ιστορικές τιμές: 80.000 / 3.000 Coins'},
