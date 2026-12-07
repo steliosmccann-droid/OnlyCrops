@@ -2,13 +2,17 @@
 
 ## Purpose
 
-Research index of missing items from the original FarmVille; this **does not** add playable objects or change Market, grid, saves, sprite engine, or gameplay. The game remains CP20.7.
+Research index of missing items from the original FarmVille; this **does not** add playable objects or change Market, grid, saves, sprite engine, or gameplay. Batch 11 additionally records separate client-code promotions; earlier research files remain historical snapshots.
 
-## Research staging totals: 207 entries (Batch 01: 43 + Batch 02: 15 + Batch 03: 18 + Batch 04: 15 + Batch 05: 15 + Batch 06: 11 + Batch 07: 21 + Batch 08: 9 + Batch 09: 10 + Batch 10: 50)
+## Research staging totals: 239 entries (Batch 01: 43 + Batch 02: 15 + Batch 03: 18 + Batch 04: 15 + Batch 05: 15 + Batch 06: 11 + Batch 07: 21 + Batch 08: 9 + Batch 09: 10 + Batch 10: 50 + Batch 11: 32)
 
 Batch 02 covers verified named items across 2012, 2013, 2014, 2015 and 2018, including the location/event exclusive Treasure Tides entries. It remains an incomplete historical collection, not a claim that all 2009–2020 objects were found.
 
 Data: [Batch 02 JSON](farmville-2009-2020-missing-batch-02.json).
+
+## Batch 11 — 32 new research entries and 29 runtime promotions
+
+Data: [Batch 11 JSON](farmville-2009-2020-missing-batch-11.json). {"buildings":3,"trees":7,"crops":6,"animals":11,"decorations":5}. Separately, 25 existing archived crops and four existing research trees (lemon, lime, peach, plum) were promoted to GitHub main client code with documented economy and timers. Standalone module tests passed; browser deployment and server/database not verified. New historical entries are not yet playable. Existing crop references not counted twice. Prior batch status fields describe their original staging state.
 
 ## Batch 10 — 50 trees, crops, animals and decorations
 
