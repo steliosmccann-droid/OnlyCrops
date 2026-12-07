@@ -4,6 +4,10 @@
 (function(){
 'use strict';
 const CATALOG=Object.freeze({
+ lemon:{hours:72,coins:41,product:"Lemon",type:'tree'},
+ lime:{hours:120,coins:75,product:"Lime",type:'tree'},
+ peach:{hours:96,coins:47,product:"Peach",type:'tree'},
+ plum:{hours:72,coins:30,product:"Plum",type:'tree'},
  cow:{hours:24,coins:6,product:'Γάλα',type:'animal'},
  chicken:{hours:24,coins:8,product:'Αυγά',type:'animal'},
  sheep:{hours:72,coins:28,product:'Μαλλί',type:'animal'},
