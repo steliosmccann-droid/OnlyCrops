@@ -4,11 +4,15 @@
 
 Research index of missing items from the original FarmVille; this **does not** add playable objects or change Market, grid, saves, sprite engine, or gameplay. The game remains CP20.7.
 
-## Research staging totals: 117 entries (Batch 01: 43 + Batch 02: 15 + Batch 03: 18 + Batch 04: 15 + Batch 05: 15 + Batch 06: 11)
+## Research staging totals: 138 entries (Batch 01: 43 + Batch 02: 15 + Batch 03: 18 + Batch 04: 15 + Batch 05: 15 + Batch 06: 11 + Batch 07: 21)
 
 Batch 02 covers verified named items across 2012, 2013, 2014, 2015 and 2018, including the location/event exclusive Treasure Tides entries. It remains an incomplete historical collection, not a claim that all 2009–2020 objects were found.
 
 Data: [Batch 02 JSON](farmville-2009-2020-missing-batch-02.json).
+
+## Batch 07 — 21 cottage references
+
+Data: [Batch 07 JSON](farmville-2009-2020-missing-batch-07.json). Black Cottage is an existing reference, not counted. Cottage Deluxe has conflicting historical footprints, Adobe Cottage has a documented later price, and a same-name Lighthouse Cove Cottage offer is not counted twice. Functional crafting and constructible event cottages are excluded for separate research. Category-only entries have unverified fields. No live Market, grid or currency changes.
 
 ## Batch 06 — 11 farmhouse and residential home references
 
